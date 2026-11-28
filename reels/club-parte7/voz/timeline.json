@@ -1,0 +1,17 @@
+{
+  "source": "voz/marcos-eleven-v4.mp3",
+  "note": "Toma de ElevenLabs (Marcos The Agent, eleven_v4), 28/11. Tiempos medidos con silencedetect; marks = g2 (nuestros dos goles), v1/v2 (las dos voleas, en la palabra 'volea'), tie (dos a dos).",
+  "tl": {
+    "s01": [0.0, 2.84],
+    "s02": [3.13, 4.46],
+    "s03": [4.78, 8.68],
+    "s04": [9.00, 11.69],
+    "s05": [11.99, 15.04],
+    "s06": [15.46, 16.43],
+    "s07": [16.79, 19.45],
+    "s08": [19.76, 21.14],
+    "s09": [21.52, 25.84],
+    "s10": [26.15, 27.011]
+  },
+  "marks": {"g2": [6.35, 7.4], "v1": 11.2, "v2": 13.0, "tie": 14.35}
+}

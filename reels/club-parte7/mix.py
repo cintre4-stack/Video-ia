@@ -100,7 +100,7 @@ for v in (V1, V2):                                                  # their gola
     add(fx, S["kick"], v - 0.35, 0.9)
     add(fx, S["boom"], v, 0.7)
     add(fx, S["groan"], v + 0.05, 0.4)
-add(fx, S["boom"], V2 + 0.5, 0.5)                                   # 2-2
+add(fx, S["boom"], MK.get("tie", V2 + 0.5), 0.5)                    # 2-2
 add(fx, S["whistle-final"], cuts[3] + (cuts[4] - cuts[3]) - 0.2, 0.4)
 add(fx, S["boom"], cuts[5] + 0.4, 0.7)                              # $10.534
 add(fx, S["heartbeat"], cuts[6], 0.8)                               # 1 day

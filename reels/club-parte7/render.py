@@ -514,15 +514,15 @@ def confetti(canvas, lt):
 
 # ---------------------------------------------------------------- subtitles (word by word, Part 1 style)
 SUBS = {  # (text, weight) chunks; the weight is roughly the seconds each chunk is spoken, pauses included
-    "s01": [("¡*SEMIFINAL!*", 1.0), ("Nos toca el *REAL* *GALLOS.*", 1.6)],
+    "s01": [("¡*SEMIFINAL!*", 1.35), ("Nos toca el *REAL* *GALLOS.*", 1.5)],
     "s02": [("Salimos con nuestro *ONCE.*", 1)],
-    "s03": [("Y empezamos fuerte...", 1.3), ("¡*GOL!* ¡Y *OTRO* *GOL!* ¡*DOS* *A* *CERO!*", 2.4)],
-    "s04": [("Pero el *REAL* *GALLOS...*", 1.2), ("¡*GOLAZO* de *VOLEA!*", 1.4)],
-    "s05": [("¡Y *OTRO* *GOLAZO* de *VOLEA!*", 1.8), ("¡*DOS* *A* *DOS!*", 1.0)],
+    "s03": [("Y empezamos fuerte...", 1.4), ("¡*GOL!* ¡Y *OTRO* *GOL!* ¡*DOS* *A* *CERO!*", 2.5)],
+    "s04": [("Pero el *REAL* *GALLOS...*", 1.45), ("¡*GOLAZO* de *VOLEA!*", 1.25)],
+    "s05": [("¡Y *OTRO* *GOLAZO* de *VOLEA!*", 2.35), ("¡*DOS* *A* *DOS!*", 0.7)],
     "s06": [("Nos vemos en la *VUELTA.*", 1)],
-    "s07": [("Pero nos faltan *$10.534*", 2.4), ("*DÓLARES.*", 0.8)],
+    "s07": [("Pero nos faltan *$10.534*", 2.2), ("*DÓLARES.*", 0.5)],
     "s08": [("Y solo nos queda *1* *DÍA.*", 1)],
-    "s09": [("Cada *LIKE,* *$1.* Cada *COMENTARIO,* *$10.*", 2.6), ("¡Y cada *SUSCRIPCIÓN,* *$100!*", 1.6)],
+    "s09": [("Cada *LIKE,* *$1.*", 1.3), ("Cada *COMENTARIO,* *$10.*", 1.35), ("¡Y cada *SUSCRIPCIÓN,* *$100!*", 1.55)],
     "s10": [("¡*COMENTA* *YA!*", 1)],
 }
 SUBSZ = 64
@@ -690,8 +690,9 @@ def sc_volea1(c, lt, t, dur):
 
 def sc_volea2(c, lt, t, dur):
     sc_volea(c, lt, t, dur, MARKS["v2"])
-    if t >= MARKS["v2"] + 0.5:
-        paste(c, stamp("2 - 2", "¡EMPATE!", RED), 540, 700, ease_back((t - MARKS["v2"] - 0.5) / 0.3), rot=4)
+    tie = MARKS.get("tie", MARKS["v2"] + 0.5)
+    if t >= tie:
+        paste(c, stamp("2 - 2", "¡EMPATE!", RED), 540, 700, ease_back((t - tie) / 0.3), rot=4)
 
 
 def sc_vuelta(c, lt, t, dur):
@@ -720,9 +721,9 @@ def sc_timer(c, lt, t, dur):
 
 def sc_rates(c, lt, t, dur):
     meter(c, RAISED, goal=GOAL_MONEY, label="MEJORAS")
-    ta = frac("s09", 0.05) - START["rates"]
-    tb = frac("s09", 0.35) - START["rates"]
-    tc = frac("s09", 0.65) - START["rates"]
+    ta = frac("s09", 0.02) - START["rates"]
+    tb = frac("s09", 0.30) - START["rates"]
+    tc = frac("s09", 0.64) - START["rates"]
     if lt > ta:
         paste(c, rate_card("like"), 1300 - 560 * ease_out((lt - ta) / 0.3), 420, 1, rot=-3)
     if lt > tb:
