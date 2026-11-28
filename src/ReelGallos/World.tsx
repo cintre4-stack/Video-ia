@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { isBg, isFg, useLayer, useShadowCaster } from "./layer";
 
 export const PITCH_W = 40;
 export const PITCH_L = 64;
@@ -25,7 +26,7 @@ const pitchTexture = (() => {
     const g = c.getContext("2d")!;
     const stripes = 12;
     for (let i = 0; i < stripes; i++) {
-      g.fillStyle = i % 2 ? "#3FA34D" : "#4CB55A";
+      g.fillStyle = i % 2 ? "#3C9A45" : "#45A84E";
       g.fillRect(0, (i * c.height) / stripes, c.width, c.height / stripes + 1);
     }
     g.strokeStyle = "rgba(255,255,255,0.92)";
@@ -60,18 +61,36 @@ const pitchTexture = (() => {
   };
 })();
 
-export const Pitch: React.FC = () => {
+/** Ground. The sharp layer only covers [zMin, zMax] so blurred trees/stands beyond stay visible. */
+export const Pitch: React.FC<{ zMin?: number; zMax?: number; xHalf?: number }> = ({ zMin = -37, zMax = 37, xHalf = 23 }) => {
+  const layer = useLayer();
   const tex = useMemo(() => pitchTexture(), []);
+  const geo = useMemo(() => {
+    const g = new THREE.PlaneGeometry(xHalf * 2, zMax - zMin, 1, 1);
+    // plane lies in XY before the -90deg X rotation: local y = -world z
+    const p = g.attributes.position as THREE.BufferAttribute;
+    const uv = g.attributes.uv as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i);
+      const z = -(p.getY(i)) + (zMin + zMax) / 2;
+      uv.setXY(i, (x + PITCH_W / 2) / PITCH_W, 1 - (z + PITCH_L / 2) / PITCH_L);
+    }
+    uv.needsUpdate = true;
+    return g;
+  }, [zMin, zMax, xHalf]);
   return (
     <>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.01, 0]}>
-        <planeGeometry args={[220, 220]} />
-        <meshStandardMaterial color="#2F7E3B" roughness={1} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[PITCH_W, PITCH_L]} />
-        <meshStandardMaterial map={tex} roughness={0.95} />
-      </mesh>
+      {isBg(layer) && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
+          <planeGeometry args={[260, 260]} />
+          <meshStandardMaterial color="#2E7A35" roughness={1} />
+        </mesh>
+      )}
+      {isFg(layer) && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, (zMin + zMax) / 2]} geometry={geo} receiveShadow castShadow={false}>
+          <meshStandardMaterial map={tex} roughness={0.95} />
+        </mesh>
+      )}
     </>
   );
 };
@@ -91,9 +110,11 @@ export const Goal: React.FC<{ z: number; bulge?: number; bulgeX?: number; bulgeY
     return g;
   }, [bulge, bulgeX, bulgeY]);
   const post = "#F5F5F5";
+  const caster = useShadowCaster();
+  if (!isFg(useLayer())) return null;
   const netMat = <meshBasicMaterial color="#FFFFFF" wireframe transparent opacity={0.55} />;
   return (
-    <group position={[0, 0, z]} rotation={[0, dir < 0 ? 0 : Math.PI, 0]}>
+    <group ref={caster} position={[0, 0, z]} rotation={[0, dir < 0 ? 0 : Math.PI, 0]}>
       {[-GOAL_W / 2, GOAL_W / 2].map((x) => (
         <mesh key={x} position={[x, GOAL_H / 2, 0]}>
           <cylinderGeometry args={[0.1, 0.1, GOAL_H, 12]} />
@@ -137,6 +158,7 @@ export const Stand: React.FC<{
 }> = ({ position, rotY = 0, length = 40, rows = 7, seed = 7, frame = 0, excite = 0 }) => {
   const bodies = useRef<THREE.InstancedMesh>(null);
   const heads = useRef<THREE.InstancedMesh>(null);
+  const layer = useLayer();
   const spots = useMemo(() => {
     const r = rand(seed);
     const out: { x: number; y: number; z: number; c: string; ph: number }[] = [];
@@ -166,6 +188,7 @@ export const Stand: React.FC<{
       if (im.instanceColor) im.instanceColor.needsUpdate = true;
     }
   }, [spots, frame, excite]);
+  if (!isBg(layer)) return null;
   return (
     <group position={position} rotation={[0, rotY, 0]}>
       {Array.from({ length: rows }).map((_, row) => (
@@ -210,6 +233,7 @@ const glowTexture = (() => {
 
 export const Floodlight: React.FC<{ position: [number, number, number] }> = ({ position }) => {
   const tex = useMemo(() => glowTexture(), []);
+  if (!isBg(useLayer())) return null;
   return (
     <group position={position}>
       <mesh position={[0, 9, 0]}>
@@ -227,7 +251,9 @@ export const Floodlight: React.FC<{ position: [number, number, number] }> = ({ p
   );
 };
 
-export const Tree: React.FC<{ position: [number, number, number]; s?: number }> = ({ position, s = 1 }) => (
+export const Tree: React.FC<{ position: [number, number, number]; s?: number }> = ({ position, s = 1 }) => {
+  if (!isBg(useLayer())) return null;
+  return (
   <group position={position} scale={s}>
     <mesh position={[0, 0.6, 0]}>
       <cylinderGeometry args={[0.25, 0.3, 1.2, 6]} />
@@ -241,6 +267,7 @@ export const Tree: React.FC<{ position: [number, number, number]; s?: number }> 
     ))}
   </group>
 );
+};
 
 /** Trees behind both goals, floodlights in the corners, stands on the long sides. */
 export const Stadium: React.FC<{ frame?: number; excite?: number; trees?: boolean }> = ({ frame = 0, excite = 0, trees = true }) => {
@@ -272,11 +299,43 @@ export const Stadium: React.FC<{ frame?: number; excite?: number; trees?: boolea
   );
 };
 
-export const Lights: React.FC<{ dim?: number; warm?: boolean }> = ({ dim = 1, warm }) => (
-  <>
-    <hemisphereLight args={[warm ? "#FFD9C2" : "#DCE6FF", "#2B4A2E", 1.1 * dim]} />
-    <directionalLight position={[8, 20, 12]} intensity={2.2 * dim} color={warm ? "#FFE2C4" : "#FFF6E8"} />
-    <directionalLight position={[-10, 12, -8]} intensity={0.8 * dim} color="#BFD0FF" />
-    <ambientLight intensity={0.35 * dim} />
-  </>
-);
+export const Lights: React.FC<{ dim?: number; warm?: boolean; focus?: [number, number, number]; shadows?: boolean }> = ({
+  dim = 1,
+  warm,
+  focus = [0, 0, 0],
+  shadows,
+}) => {
+  const key = useRef<THREE.DirectionalLight>(null);
+  useLayoutEffect(() => {
+    const l = key.current;
+    if (!l) return;
+    l.target.position.set(focus[0], 0, focus[2]);
+    l.target.updateMatrixWorld();
+    const c = l.shadow.camera;
+    c.left = -14;
+    c.right = 14;
+    c.top = 14;
+    c.bottom = -14;
+    c.near = 1;
+    c.far = 80;
+    c.updateProjectionMatrix();
+  });
+  return (
+    <>
+      <hemisphereLight args={[warm ? "#FFD2B8" : "#B9C8FF", "#1E3A22", 0.55 * dim]} />
+      <directionalLight
+        ref={key}
+        position={[focus[0] + 9, 22, focus[2] + 10]}
+        intensity={3.2 * dim}
+        color={warm ? "#FFDDBB" : "#FFF3E0"}
+        castShadow={shadows}
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+        shadow-bias={-0.0004}
+        shadow-radius={6}
+      />
+      <directionalLight position={[focus[0] - 12, 10, focus[2] - 10]} intensity={0.9 * dim} color={warm ? "#FF9A7A" : "#9FB6FF"} />
+      <ambientLight intensity={0.18 * dim} />
+    </>
+  );
+};

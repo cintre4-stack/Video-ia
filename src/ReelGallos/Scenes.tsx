@@ -25,6 +25,7 @@ import {
 } from "./Hud";
 import { C, DISPLAY, KIT } from "./theme";
 import { CAPTIONS, G1_NET, G2_NET, LEAD, V1_NET, V2_VOLLEY, V, captionStarts, wordAt } from "./timeline";
+import { LayerCtx, isFg, useLayer, type Layer } from "./layer";
 import { Goal, Lights, Pitch, Stadium, Stand, Tree } from "./World";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -39,20 +40,40 @@ const Shot: React.FC<{ cam: Cam; children: React.ReactNode; overlay?: React.Reac
   filter,
   dim = 1,
   sunset,
-}) => (
-  <AbsoluteFill>
-    {sunset ? <SunsetBackdrop /> : <SkyBackdrop />}
-    <AbsoluteFill style={{ filter }}>
-      <ThreeCanvas width={1080} height={1920} flat gl={{ antialias: true }}>
+}) => {
+  const fogArgs: [string, number, number] = [sunset ? "#B8556A" : "#0E1636", sunset ? 22 : 26, sunset ? 85 : 110];
+  const layer = (l: Layer, extra?: React.ReactNode) => (
+    <ThreeCanvas width={1080} height={1920} shadows={l === "fg" ? "percentage" : false} gl={{ antialias: true }}>
+      <LayerCtx.Provider value={l}>
         <Rig cam={cam} />
-        <Lights dim={dim} warm={sunset} />
-        <fog attach="fog" args={[sunset ? "#C25A55" : "#0C1433", sunset ? 30 : 40, sunset ? 90 : 120]} />
+        <Lights dim={dim} warm={sunset} focus={cam.look} shadows={l === "fg"} />
+        <fog attach="fog" args={fogArgs} />
         {children}
-      </ThreeCanvas>
+        {extra}
+      </LayerCtx.Provider>
+    </ThreeCanvas>
+  );
+  return (
+    <AbsoluteFill>
+      {sunset ? <SunsetBackdrop /> : <SkyBackdrop />}
+      <AbsoluteFill style={{ filter }}>
+        {/* far layer: stands, trees, floodlights — soft focus like the series */}
+        <AbsoluteFill style={{ filter: "blur(4px) saturate(0.9)" }}>{layer("bg")}</AbsoluteFill>
+        <AbsoluteFill>{layer("fg")}</AbsoluteFill>
+      </AbsoluteFill>
+      {!sunset && (
+        <AbsoluteFill
+          style={{
+            background:
+              "radial-gradient(circle at 4% 13%, rgba(255,255,240,0.55) 0%, rgba(255,255,240,0.18) 9%, rgba(255,255,240,0) 22%)",
+          }}
+        />
+      )}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)" }} />
+      {overlay}
     </AbsoluteFill>
-    {overlay}
-  </AbsoluteFill>
-);
+  );
+};
 
 const Tag: React.FC<{ cam: Cam; num: number; at: V3; from?: number; size?: number }> = ({ cam, num, at, from = 0, size = 1 }) => {
   const frame = useCurrentFrame();
@@ -93,20 +114,30 @@ const bannerTexture = (() => {
 /** Coach in front of a packed stand with the red FC STUAT board behind him. */
 const CoachSet: React.FC<{ frame: number; children: React.ReactNode; excite?: number }> = ({ frame, children, excite = 0 }) => {
   const banner = useMemo(() => bannerTexture(), []);
+  const fg = isFg(useLayer());
   return (
     <>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
-        <planeGeometry args={[60, 30]} />
-        <meshStandardMaterial color="#4CB55A" roughness={1} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, -1.6]}>
-        <planeGeometry args={[60, 0.15]} />
-        <meshBasicMaterial color="#FFFFFF" />
-      </mesh>
-      <mesh position={[0, 0.65, -4.2]}>
-        <boxGeometry args={[30, 1.3, 0.2]} />
-        <meshBasicMaterial map={banner} />
-      </mesh>
+      {fg ? (
+        <>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 5.2]} receiveShadow castShadow={false}>
+            <planeGeometry args={[60, 19]} />
+            <meshStandardMaterial color="#45A84E" roughness={1} />
+          </mesh>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, -1.6]}>
+            <planeGeometry args={[60, 0.15]} />
+            <meshStandardMaterial color="#FFFFFF" />
+          </mesh>
+          <mesh position={[0, 0.65, -4.2]} receiveShadow>
+            <boxGeometry args={[30, 1.3, 0.2]} />
+            <meshStandardMaterial map={banner} roughness={0.8} />
+          </mesh>
+        </>
+      ) : (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]}>
+          <planeGeometry args={[120, 120]} />
+          <meshStandardMaterial color="#2E7A35" roughness={1} />
+        </mesh>
+      )}
       <Stand position={[0, 0, -7.5]} length={40} rows={6} seed={21} frame={frame} excite={excite} />
       {children}
     </>
@@ -154,7 +185,7 @@ export const SceneHook: React.FC = () => {
         </>
       }
     >
-      <Pitch />
+      <Pitch zMin={-13} />
       <TreeLine z={-16} />
       <Goal z={-14} />
       {TEAM_BEHIND.map(([n, x, z], i) => (
@@ -717,7 +748,7 @@ export const SceneComenta: React.FC = () => {
         </>
       }
     >
-      <Pitch />
+      <Pitch zMin={-11} />
       <TreeLine z={-14} />
       <Goal z={-12} />
       <Coach talk={talking(f, LEAD, V.s11)} armR={0.1} armRz={1.5 + Math.sin(f * 0.3) * 0.12} armL={0.2} armLz={0.25} face="smile" rotY={-0.15} />

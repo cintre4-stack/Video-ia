@@ -120,7 +120,7 @@ export const Caption: React.FC<{ text: string; starts: number[]; offset: number;
             key={i}
             style={{
               display: "inline-block",
-              marginRight: size * 0.25,
+              marginRight: size * 0.3,
               fontFamily: DISPLAY,
               fontSize: size,
               color: hl ? C.gold : "white",

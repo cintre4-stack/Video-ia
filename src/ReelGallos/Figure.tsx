@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
+import { isFg, useLayer, useShadowCaster } from "./layer";
 import type { Kit } from "./theme";
 
 const SKIN = "#F2CBA8";
@@ -116,6 +117,8 @@ export const Player: React.FC<{
   gloves?: boolean;
 }> = ({ kit, number, pos = [0, 0, 0], pose = {}, face = "flat", talk = 0, look = [0, 0], comb, scale = 1, gloves }) => {
   const numTex = useMemo(() => (number ? numberTexture(String(number), kit.num) : null), [number, kit.num]);
+  const caster = useShadowCaster();
+  const layer = useLayer();
   const hand = gloves ? "#FF8A1F" : SKIN;
   const shoe = (
     <mesh position={[0, -0.02, 0.06]} scale={[0.15, 0.12, 0.24]}>
@@ -130,12 +133,13 @@ export const Player: React.FC<{
     </mesh>
   );
   const browAngle = face === "angry" ? 0.45 : face === "sad" ? -0.4 : 0;
+  if (!isFg(layer)) return null;
   return (
-    <group position={pos} scale={scale} rotation={[pose.rotX ?? 0, pose.rotY ?? 0, pose.rotZ ?? 0]}>
-      {/* blob shadow */}
-      <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={1 - Math.min(0.6, (pose.lift ?? 0) * 0.5)}>
-        <circleGeometry args={[0.55, 24]} />
-        <meshBasicMaterial color="#000000" transparent opacity={0.28} depthWrite={false} />
+    <group ref={caster} position={pos} scale={scale} rotation={[pose.rotX ?? 0, pose.rotY ?? 0, pose.rotZ ?? 0]}>
+      {/* contact shadow */}
+      <mesh name="blob" castShadow={false} position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={1 - Math.min(0.6, (pose.lift ?? 0) * 0.5)}>
+        <circleGeometry args={[0.5, 24]} />
+        <meshBasicMaterial color="#000000" transparent opacity={0.22} depthWrite={false} />
       </mesh>
       <group position={[0, pose.lift ?? 0, 0]}>
         {/* legs */}
@@ -271,12 +275,15 @@ export const Coach: React.FC<{
   bob?: number;
 }> = ({ pos = [0, 0, 0], rotY = 0, talk = 0, face = "flat", armR = 0, armRz = 0.1, armL = 0, armLz = 0.1, worried = 0, bob = 0 }) => {
   const NAVY = "#1F2550";
+  const caster = useShadowCaster();
+  const layer = useLayer();
+  if (!isFg(layer)) return null;
   const BR = 0.7;
   const happy = face === "smile" || face === "open";
   const mouthOpen = Math.max(talk, face === "open" ? 0.8 : face === "o" ? 0.5 : 0);
   return (
-    <group position={pos} rotation={[0, rotY, 0]}>
-      <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+    <group ref={caster} position={pos} rotation={[0, rotY, 0]}>
+      <mesh name="blob" castShadow={false} position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[0.8, 24]} />
         <meshBasicMaterial color="#000000" transparent opacity={0.25} depthWrite={false} />
       </mesh>
@@ -396,8 +403,11 @@ export const Coach: React.FC<{
   );
 };
 
-export const Ball: React.FC<{ pos: [number, number, number]; spin?: number; r?: number }> = ({ pos, spin = 0, r = 0.2 }) => (
-  <group position={pos} rotation={[spin, spin * 0.7, 0]}>
+export const Ball: React.FC<{ pos: [number, number, number]; spin?: number; r?: number }> = ({ pos, spin = 0, r = 0.2 }) => {
+  const caster = useShadowCaster();
+  if (!isFg(useLayer())) return null;
+  return (
+  <group ref={caster} position={pos} rotation={[spin, spin * 0.7, 0]}>
     <mesh>
       <icosahedronGeometry args={[r, 1]} />
       <meshStandardMaterial color="#F7F7F7" roughness={0.4} flatShading />
@@ -408,3 +418,4 @@ export const Ball: React.FC<{ pos: [number, number, number]; spin?: number; r?: 
     </mesh>
   </group>
 );
+};
