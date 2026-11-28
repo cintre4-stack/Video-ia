@@ -223,7 +223,41 @@ export const Player: React.FC<{
   );
 };
 
-/** The coach: beanie, mustache, big nose, red tracksuit jacket. */
+/** The coach (matches the series design): navy beanie with a thick cuff, ears, thick brows,
+ * big dark eyes, round nose, wide mustache, red tracksuit with high collar and cream stripes. */
+const COACH_SKIN = "#D9A574";
+const COACH_RED = "#E1261C";
+const CREAM = "#EED7AE";
+const BROWN = "#4A2A1C";
+
+const onBody = (r: number, az: number, el: number): [number, number, number] => [
+  r * Math.sin(az) * Math.cos(el),
+  r * Math.sin(el),
+  r * Math.cos(az) * Math.cos(el),
+];
+
+const CoachArm: React.FC<{ side: -1 | 1; swing: number; raise: number }> = ({ side, swing, raise }) => {
+  const elbow = 0.2 + 0.55 * Math.min(1, raise / 2.2);
+  return (
+    <group position={[side * 0.66, 1.62, 0]} rotation={[-swing, 0, side * (0.3 + raise)]}>
+      <mesh position={[0, -0.2, 0]}>
+        <capsuleGeometry args={[0.15, 0.3, 6, 12]} />
+        <Mat color={COACH_RED} rough={0.6} />
+      </mesh>
+      <group position={[0, -0.42, 0]} rotation={[0, 0, -side * elbow]}>
+        <mesh position={[0, -0.18, 0]}>
+          <capsuleGeometry args={[0.14, 0.26, 6, 12]} />
+          <Mat color={COACH_RED} rough={0.6} />
+        </mesh>
+        <mesh position={[0, -0.42, 0]}>
+          <sphereGeometry args={[0.17, 16, 12]} />
+          <Mat color={COACH_SKIN} rough={0.7} />
+        </mesh>
+      </group>
+    </group>
+  );
+};
+
 export const Coach: React.FC<{
   pos?: [number, number, number];
   rotY?: number;
@@ -236,113 +270,126 @@ export const Coach: React.FC<{
   worried?: number;
   bob?: number;
 }> = ({ pos = [0, 0, 0], rotY = 0, talk = 0, face = "flat", armR = 0, armRz = 0.1, armL = 0, armLz = 0.1, worried = 0, bob = 0 }) => {
-  const JACKET = "#C81E25";
-  const PANTS = "#1E2A5A";
-  const BEANIE = "#22306B";
+  const NAVY = "#1F2550";
+  const BR = 0.7;
+  const happy = face === "smile" || face === "open";
+  const mouthOpen = Math.max(talk, face === "open" ? 0.8 : face === "o" ? 0.5 : 0);
   return (
     <group position={pos} rotation={[0, rotY, 0]}>
+      <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[0.8, 24]} />
+        <meshBasicMaterial color="#000000" transparent opacity={0.25} depthWrite={false} />
+      </mesh>
       <group position={[0, bob, 0]}>
+        {/* legs + shoes */}
         {([-1, 1] as const).map((side) => (
-          <group key={side} position={[side * 0.2, 0.7, 0]}>
-            <Limb
-              len={0.48}
-              r={0.15}
-              color={PANTS}
-              end={
-                <mesh position={[0, -0.02, 0.07]} scale={[0.18, 0.13, 0.27]}>
-                  <sphereGeometry args={[1, 14, 10]} />
-                  <Mat color={SHOE} rough={0.3} />
-                </mesh>
-              }
-            />
+          <group key={side} position={[side * 0.27, 0, 0]}>
+            <mesh position={[0, 0.42, 0]}>
+              <cylinderGeometry args={[0.19, 0.19, 0.62, 18]} />
+              <Mat color={NAVY} rough={0.8} />
+            </mesh>
+            <mesh position={[0, 0.12, 0.06]} scale={[0.24, 0.15, 0.32]}>
+              <sphereGeometry args={[1, 16, 12]} />
+              <Mat color="#2B1712" rough={0.35} />
+            </mesh>
           </group>
         ))}
-        <mesh position={[0, 1.2, 0]} scale={[1.05, 1.1, 0.9]}>
-          <sphereGeometry args={[0.58, 28, 20]} />
-          <Mat color={JACKET} rough={0.65} />
-        </mesh>
-        {/* zipper + white stripes */}
-        <mesh position={[0, 1.2, 0.52]} scale={[0.03, 0.5, 0.02]}>
-          <boxGeometry args={[1, 1, 1]} />
-          <Mat color="#EDEDED" />
-        </mesh>
-        {[-0.28, 0.28].map((x) => (
-          <mesh key={x} position={[x, 1.16, 0.46]} rotation={[0, x > 0 ? 0.5 : -0.5, 0]} scale={[0.025, 0.55, 0.02]}>
-            <boxGeometry args={[1, 1, 1]} />
-            <Mat color="#EDEDED" />
-          </mesh>
-        ))}
-        {([-1, 1] as const).map((side) => (
-          <group
-            key={side}
-            position={[side * 0.55, 1.5, 0]}
-            rotation={[-(side < 0 ? armL : armR), 0, side * (0.25 + (side < 0 ? armLz : armRz))]}
-          >
-            <Limb
-              len={0.5}
-              r={0.13}
-              color={JACKET}
-              end={
-                <mesh>
-                  <sphereGeometry args={[0.14, 12, 10]} />
-                  <Mat color={SKIN} />
-                </mesh>
-              }
-            />
-          </group>
-        ))}
-        <group position={[0, 2.22, 0]}>
+        {/* round jacket body */}
+        <group position={[0, 1.22, 0]} scale={[1, 1.02, 0.92]}>
           <mesh>
-            <sphereGeometry args={[0.62, 32, 24]} />
-            <Mat color="#E9BC97" rough={0.7} />
+            <sphereGeometry args={[BR, 36, 28]} />
+            <Mat color={COACH_RED} rough={0.6} />
           </mesh>
-          {/* beanie */}
-          <mesh rotation={[-0.15, 0, 0]}>
-            <sphereGeometry args={[0.66, 32, 16, 0, Math.PI * 2, 0, 1.22]} />
-            <Mat color={BEANIE} rough={0.9} />
-          </mesh>
-          <mesh position={[0, 0.2, 0.03]} rotation={[Math.PI / 2 - 0.15, 0, 0]}>
-            <torusGeometry args={[0.6, 0.08, 10, 32]} />
-            <Mat color={BEANIE} rough={0.9} />
-          </mesh>
-          <mesh position={[0, 0.7, -0.08]}>
-            <sphereGeometry args={[0.1, 12, 10]} />
-            <Mat color="#B32020" />
-          </mesh>
-          {/* eyes */}
-          {([-1, 1] as const).map((side) => (
-            <group key={side} position={[side * 0.22, 0.04, 0.52]}>
-              <mesh scale={[0.15, 0.17, 0.08]}>
-                <sphereGeometry args={[1, 16, 12]} />
-                <Mat color="#FFFFFF" rough={0.3} />
-              </mesh>
-              <mesh position={[0, -0.01, 0.06]} scale={[0.09, 0.1, 0.04]}>
-                <sphereGeometry args={[1, 12, 10]} />
-                <Mat color="#2C5AA8" rough={0.2} />
-              </mesh>
-              <mesh position={[0, -0.01, 0.09]} scale={[0.05, 0.055, 0.03]}>
-                <sphereGeometry args={[1, 12, 10]} />
-                <Mat color="#0A0A0A" rough={0.2} />
-              </mesh>
-              <mesh position={[0, 0.2, 0.06]} rotation={[0, 0, side * (-0.15 - worried * 0.45)]} scale={[0.17, 0.04, 0.04]}>
-                <boxGeometry args={[1, 1, 1]} />
-                <Mat color={HAIR} />
+          {/* zipper + two side stripes, following the body */}
+          {[-0.42, 0, 0.42].map((az) => (
+            <group key={az} rotation={[0, az - Math.PI / 2, 0]}>
+              <mesh rotation={[0, 0, -0.95]}>
+                <torusGeometry args={[BR + 0.004, 0.034, 10, 48, 1.85]} />
+                <Mat color={CREAM} rough={0.9} emissive="#3A3020" />
               </mesh>
             </group>
           ))}
-          {/* nose */}
-          <mesh position={[0, -0.12, 0.62]} scale={[0.12, 0.11, 0.1]}>
-            <sphereGeometry args={[1, 14, 10]} />
-            <Mat color="#E59F82" />
+          {/* round badge (left chest) and pocket slit (right chest) */}
+          <mesh position={onBody(BR, -0.36, 0.3)} rotation={[-0.3, -0.36, 0]} scale={[0.13, 0.13, 0.03]}>
+            <sphereGeometry args={[1, 18, 10]} />
+            <Mat color="#D9B47E" />
           </mesh>
-          {/* mustache */}
+          <mesh position={onBody(BR, 0.46, 0.18)} rotation={[-0.18, 0.46, 0]} scale={[0.13, 0.025, 0.02]}>
+            <boxGeometry args={[1, 1, 1]} />
+            <Mat color="#151515" />
+          </mesh>
+        </group>
+        {/* high collar */}
+        <mesh position={[0, 1.88, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.24, 0.1, 10, 24]} />
+          <Mat color={COACH_RED} rough={0.6} />
+        </mesh>
+        <CoachArm side={-1} swing={armL} raise={armLz} />
+        <CoachArm side={1} swing={armR} raise={armRz} />
+        {/* head */}
+        <group position={[0, 2.5, 0]}>
+          <mesh>
+            <sphereGeometry args={[0.68, 36, 28]} />
+            <Mat color={COACH_SKIN} rough={0.75} />
+          </mesh>
           {([-1, 1] as const).map((side) => (
-            <mesh key={side} position={[side * 0.12, -0.24, 0.6]} rotation={[0, 0, side * 1.25]} scale={[0.06, 0.15, 0.05]}>
-              <sphereGeometry args={[1, 12, 10]} />
-              <Mat color={HAIR} />
+            <mesh key={side} position={[side * 0.66, -0.02, 0]} scale={[0.1, 0.17, 0.13]}>
+              <sphereGeometry args={[1, 14, 10]} />
+              <Mat color={COACH_SKIN} rough={0.75} />
             </mesh>
           ))}
-          <Mouth face={face} talk={talk} y={-0.38} z={0.55} />
+          {/* beanie: dome + thick cuff */}
+          <mesh>
+            <sphereGeometry args={[0.715, 36, 18, 0, Math.PI * 2, 0, 1.2]} />
+            <Mat color={NAVY} rough={0.85} />
+          </mesh>
+          <mesh position={[0, 0.27, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.66, 0.11, 12, 40]} />
+            <Mat color="#1A1F45" rough={0.85} />
+          </mesh>
+          {/* eyes */}
+          {([-1, 1] as const).map((side) => (
+            <group key={side} position={[side * 0.24, -0.02, 0.56]}>
+              <mesh scale={[0.17, 0.19, 0.09]}>
+                <sphereGeometry args={[1, 18, 14]} />
+                <Mat color="#FAFAF5" rough={0.3} />
+              </mesh>
+              <mesh position={[0, -0.01, 0.06]} scale={[0.125, 0.135, 0.05]}>
+                <sphereGeometry args={[1, 14, 10]} />
+                <Mat color="#120C0A" rough={0.15} />
+              </mesh>
+              <mesh position={[0.035, 0.04, 0.105]}>
+                <sphereGeometry args={[0.025, 8, 6]} />
+                <meshBasicMaterial color="#FFFFFF" />
+              </mesh>
+              {/* thick brow */}
+              <mesh
+                position={[0, 0.24 + (happy ? 0.02 : 0), 0.08]}
+                rotation={[0, 0, side * (-0.12 - worried * 0.4)]}
+                scale={[0.16, 0.055, 0.06]}
+              >
+                <sphereGeometry args={[1, 14, 8]} />
+                <Mat color={BROWN} />
+              </mesh>
+            </group>
+          ))}
+          {/* round nose */}
+          <mesh position={[0, -0.2, 0.68]}>
+            <sphereGeometry args={[0.15, 18, 14]} />
+            <Mat color="#E2A07E" rough={0.6} />
+          </mesh>
+          {/* wide mustache */}
+          {([-1, 1] as const).map((side) => (
+            <mesh key={side} position={[side * 0.15, -0.33, 0.6]} rotation={[0, side * 0.35, side * -0.12]} scale={[0.21, 0.09, 0.09]}>
+              <sphereGeometry args={[1, 16, 10]} />
+              <Mat color={BROWN} rough={0.8} />
+            </mesh>
+          ))}
+          {/* mouth */}
+          <mesh position={[0, -0.47, 0.57]} scale={[0.1, 0.08 + mouthOpen * 0.05, 0.07]}>
+            <sphereGeometry args={[1, 16, 12]} />
+            <Mat color="#E27565" rough={0.5} />
+          </mesh>
         </group>
       </group>
     </group>
