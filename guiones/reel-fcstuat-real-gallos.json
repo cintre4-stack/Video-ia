@@ -2,19 +2,58 @@
   "title": "FC STUAT vs Real Gallos — Semifinal ida (Parte 7)",
   "voice": "wfwG5A1z7UhZfYQ68gAv",
   "lines": [
-    ["s01", "¡Parte siete! Semifinal contra el Real Gallos."],
-    ["s02", "Salimos con todo nuestro once..."],
-    ["s03", "¡Y gol! ¡Uno a cero!"],
-    ["s04", "¡Y otro más! ¡Dos a cero!"],
-    ["s05", "Pero el Real Gallos... despertó."],
-    ["s06", "¡Golazo de volea! Dos a uno."],
-    ["s07", "Y en el último minuto... ¡otra volea! ¡Dos a dos!"],
-    ["s08", "Tranquilos, muchachos. Nos vemos en la vuelta."],
-    ["s09", "Pero nos faltan diez mil quinientos treinta y cuatro dólares... y solo nos queda un día."],
-    ["s10", "Cada like, un dólar. Cada comentario, diez. ¡Y cada suscripción, cien dólares!"]
+    [
+      "s01",
+      "¡Parte siete! ¡Estamos en semifinales!"
+    ],
+    [
+      "s01b",
+      "Y nos tocó... el Real Gallos."
+    ],
+    [
+      "s02",
+      "Salimos con todo nuestro once..."
+    ],
+    [
+      "s03",
+      "¡Y gol! ¡Uno a cero!"
+    ],
+    [
+      "s04",
+      "¡Y otro más! ¡Dos a cero!"
+    ],
+    [
+      "s05",
+      "Pero el Real Gallos... despertó."
+    ],
+    [
+      "s06",
+      "¡Golazo de volea! Dos a uno."
+    ],
+    [
+      "s07",
+      "Y en el último minuto... ¡otra volea! ¡Dos a dos!"
+    ],
+    [
+      "s08",
+      "Tranquilos, muchachos. Nos vemos en la vuelta."
+    ],
+    [
+      "s09",
+      "Pero nos faltan diez mil quinientos treinta y cuatro dólares... y solo nos queda un día."
+    ],
+    [
+      "s10",
+      "Cada like, un dólar. Cada comentario, diez. ¡Y cada suscripción, cien dólares!"
+    ],
+    [
+      "s11",
+      "¡Comenta ya! Nos vemos en la vuelta."
+    ]
   ],
   "captions": {
-    "s01": "¡PARTE 7! Semifinal contra el REAL GALLOS.",
+    "s01": "¡PARTE 7! ¡Estamos en SEMIFINALES!",
+    "s01b": "Y nos tocó... el REAL GALLOS.",
     "s02": "Salimos con TODO nuestro once...",
     "s03": "¡Y GOL! ¡Uno a cero!",
     "s04": "¡Y otro más! ¡DOS A CERO!",
@@ -23,6 +62,7 @@
     "s07": "Y en el último minuto... ¡OTRA VOLEA! ¡DOS A DOS!",
     "s08": "Tranquilos, muchachos. Nos vemos en la VUELTA.",
     "s09": "Pero nos faltan $10.534... y solo nos queda ¡1 DÍA!",
-    "s10": "Cada LIKE, $1. Cada COMENTARIO, $10. ¡Y cada SUSCRIPCIÓN, $100!"
+    "s10": "Cada LIKE, $1. Cada COMENTARIO, $10. ¡Y cada SUSCRIPCIÓN, $100!",
+    "s11": "¡COMENTA YA! Nos vemos en la VUELTA."
   }
 }

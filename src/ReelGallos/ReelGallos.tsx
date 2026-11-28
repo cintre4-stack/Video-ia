@@ -7,6 +7,8 @@ import React from "react";
 import { AbsoluteFill, interpolate, Sequence, staticFile, useVideoConfig } from "remotion";
 import {
   SceneCoach,
+  SceneComenta,
+  SceneMatchup,
   SceneCta,
   SceneGallos,
   SceneGoal1,
@@ -48,6 +50,14 @@ export const ReelGallos: React.FC = () => {
           <SceneHook />
           <Voice id="s01" from={LEAD} />
           <Sfx name="whistle" from={2} volume={0.35} />
+          <Sfx name="roar" from={0} volume={0.35} />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Transition presentation={fade()} timing={tr} />
+        <TransitionSeries.Sequence name="1b Semifinal vs Real Gallos" durationInFrames={S.matchup}>
+          <SceneMatchup />
+          <Whoosh />
+          <Voice id="s01b" from={LEAD} />
+          <Sfx name="boom" from={4} volume={0.3} />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition presentation={slide({ direction: "from-right" })} timing={tr} />
         <TransitionSeries.Sequence name="2 Nuestro once" durationInFrames={S.lineup}>
@@ -116,6 +126,12 @@ export const ReelGallos: React.FC = () => {
         <TransitionSeries.Sequence name="10 Like / comentario / suscripción" durationInFrames={S.cta}>
           <SceneCta />
           <Voice id="s10" from={LEAD} />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Transition presentation={fade()} timing={tr} />
+        <TransitionSeries.Sequence name="11 ¡Comenta ya!" durationInFrames={S.comenta}>
+          <SceneComenta />
+          <Sfx name="roar" from={0} volume={0.3} />
+          <Voice id="s11" from={LEAD} />
         </TransitionSeries.Sequence>
       </TransitionSeries>
       <Audio

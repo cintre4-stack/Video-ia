@@ -123,7 +123,7 @@ export const Goal: React.FC<{ z: number; bulge?: number; bulgeX?: number; bulgeY
   );
 };
 
-const CROWD_COLORS = ["#C8232C", "#C8232C", "#E8C43A", "#2747A8", "#1D1D24", "#8A2E8C", "#2C8A4B", "#D96A1E", "#EDEDED"];
+const CROWD_COLORS = ["#8E1F27", "#A3232C", "#7A1C22", "#2A3A7A", "#1F2A26", "#55306E", "#2F6A40", "#9C8A2E", "#3A3A46"];
 
 /** A grandstand of toy fans. Built along x, facing +z, at the given transform. */
 export const Stand: React.FC<{
@@ -141,7 +141,7 @@ export const Stand: React.FC<{
     const r = rand(seed);
     const out: { x: number; y: number; z: number; c: string; ph: number }[] = [];
     for (let row = 0; row < rows; row++) {
-      for (let x = -length / 2; x < length / 2; x += 0.95) {
+      for (let x = -length / 2; x < length / 2; x += 1.15) {
         if (r() < 0.12) continue;
         out.push({ x: x + r() * 0.3, y: 0.55 + row * 0.75, z: -row * 1.1, c: CROWD_COLORS[Math.floor(r() * CROWD_COLORS.length)], ph: r() * 6 });
       }
@@ -153,10 +153,10 @@ export const Stand: React.FC<{
     const col = new THREE.Color();
     spots.forEach((s, i) => {
       const hop = excite * Math.max(0, Math.sin(frame * 0.45 + s.ph)) * 0.35;
-      m.makeScale(1, 1, 1).setPosition(s.x, s.y + hop + 0.35, s.z);
+      m.makeScale(1, 1, 1).setPosition(s.x, s.y + hop + 0.5, s.z);
       bodies.current?.setMatrixAt(i, m);
       bodies.current?.setColorAt(i, col.set(s.c));
-      m.makeScale(1, 1, 1).setPosition(s.x, s.y + hop + 0.95, s.z);
+      m.makeScale(1, 1, 1).setPosition(s.x, s.y + hop + 1.15, s.z);
       heads.current?.setMatrixAt(i, m);
       heads.current?.setColorAt(i, col.set(i % 5 === 0 ? "#B98A67" : i % 3 ? "#3A2A22" : "#E8C1A0"));
     });
@@ -179,11 +179,11 @@ export const Stand: React.FC<{
         <meshStandardMaterial color="#151935" roughness={1} />
       </mesh>
       <instancedMesh ref={bodies} args={[undefined, undefined, spots.length]}>
-        <capsuleGeometry args={[0.26, 0.4, 4, 8]} />
+        <capsuleGeometry args={[0.2, 0.6, 4, 8]} />
         <meshStandardMaterial roughness={0.7} />
       </instancedMesh>
       <instancedMesh ref={heads} args={[undefined, undefined, spots.length]}>
-        <sphereGeometry args={[0.24, 10, 8]} />
+        <sphereGeometry args={[0.19, 10, 8]} />
         <meshStandardMaterial roughness={0.8} />
       </instancedMesh>
     </group>
@@ -272,10 +272,10 @@ export const Stadium: React.FC<{ frame?: number; excite?: number; trees?: boolea
   );
 };
 
-export const Lights: React.FC<{ dim?: number }> = ({ dim = 1 }) => (
+export const Lights: React.FC<{ dim?: number; warm?: boolean }> = ({ dim = 1, warm }) => (
   <>
-    <hemisphereLight args={["#DCE6FF", "#2B4A2E", 1.1 * dim]} />
-    <directionalLight position={[8, 20, 12]} intensity={2.2 * dim} color="#FFF6E8" />
+    <hemisphereLight args={[warm ? "#FFD9C2" : "#DCE6FF", "#2B4A2E", 1.1 * dim]} />
+    <directionalLight position={[8, 20, 12]} intensity={2.2 * dim} color={warm ? "#FFE2C4" : "#FFF6E8"} />
     <directionalLight position={[-10, 12, -8]} intensity={0.8 * dim} color="#BFD0FF" />
     <ambientLight intensity={0.35 * dim} />
   </>

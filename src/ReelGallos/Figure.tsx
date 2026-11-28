@@ -237,14 +237,14 @@ const onBody = (r: number, az: number, el: number): [number, number, number] => 
 ];
 
 const CoachArm: React.FC<{ side: -1 | 1; swing: number; raise: number }> = ({ side, swing, raise }) => {
-  const elbow = 0.2 + 0.55 * Math.min(1, raise / 2.2);
+  const elbow = 0.08 + 0.6 * Math.min(1, raise / 2.2);
   return (
     <group position={[side * 0.66, 1.62, 0]} rotation={[-swing, 0, side * (0.3 + raise)]}>
       <mesh position={[0, -0.2, 0]}>
         <capsuleGeometry args={[0.15, 0.3, 6, 12]} />
         <Mat color={COACH_RED} rough={0.6} />
       </mesh>
-      <group position={[0, -0.42, 0]} rotation={[0, 0, -side * elbow]}>
+      <group position={[0, -0.42, 0]} rotation={[0, 0, side * elbow]}>
         <mesh position={[0, -0.18, 0]}>
           <capsuleGeometry args={[0.14, 0.26, 6, 12]} />
           <Mat color={COACH_RED} rough={0.6} />

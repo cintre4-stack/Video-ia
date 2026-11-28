@@ -50,6 +50,7 @@ export const V2_VOLLEY = LEAD + wordAt("s07", 5); // "¡otra volea!"
 
 export const SCENE_FRAMES = {
   hook: Math.max(84, LEAD + V.s01 + TAIL),
+  matchup: Math.max(80, LEAD + V.s01b + TAIL),
   lineup: Math.max(118, LEAD + V.s02 + TAIL),
   goal1: G1_NET + V.s03 + 26,
   goal2: G2_NET + V.s04 + 22,
@@ -58,7 +59,8 @@ export const SCENE_FRAMES = {
   volley2: Math.max(V2_VOLLEY + 70, LEAD + V.s07 + TAIL + 10),
   coach: LEAD + V.s08 + TAIL + 6,
   money: LEAD + V.s09 + TAIL + 30,
-  cta: LEAD + V.s10 + 40,
+  cta: LEAD + V.s10 + 20,
+  comenta: LEAD + V.s11 + 40,
 };
 
 export const REEL_GALLOS_FRAMES =

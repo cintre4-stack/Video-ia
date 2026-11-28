@@ -102,8 +102,8 @@ export const Caption: React.FC<{ text: string; starts: number[]; offset: number;
   text,
   starts,
   offset,
-  y = 1480,
-  size = 74,
+  y = 1530,
+  size = 56,
 }) => {
   const frame = useCurrentFrame() - offset;
   const words = text.split(" ");
@@ -315,6 +315,104 @@ export const CtaCard: React.FC<{ icon: React.ReactNode; label: string; value: st
       {icon}
       <span style={{ fontSize: 54, color: C.ink }}>{label} =</span>
       <span style={{ fontSize: 70, color: "#18B24B", textShadow: textStroke(3, "#0B5A24") }}>{value}</span>
+    </div>
+  );
+};
+
+export const SunsetBackdrop: React.FC = () => (
+  <AbsoluteFill style={{ background: "linear-gradient(180deg, #3B2063 0%, #6A2C6E 30%, #B8434F 58%, #F07A3A 78%, #FFB15A 100%)" }} />
+);
+
+const CONF_COLORS = ["#FFD23F", "#E0222B", "#3BD16F", "#2F7BEA", "#FFFFFF", "#F28A1E"];
+
+export const Confetti: React.FC<{ from?: number; count?: number }> = ({ from = 0, count = 70 }) => {
+  const frame = useCurrentFrame() - from;
+  if (frame < 0) return null;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {Array.from({ length: count }).map((_, i) => {
+        const r = (k: number) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+        const speed = 5 + r(1) * 7;
+        const y = ((r(2) * 2200 + frame * speed) % 2100) - 120;
+        const x = r(3) * 1080 + Math.sin(frame * 0.05 + i) * 30;
+        return (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: x,
+              top: y,
+              width: 12 + r(4) * 10,
+              height: 6 + r(5) * 5,
+              background: CONF_COLORS[i % CONF_COLORS.length],
+              transform: `rotate(${frame * (4 + r(6) * 8) + i * 40}deg)`,
+              opacity: 0.95,
+            }}
+          />
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/** Text-only team shield (no real crest). */
+export const Shield: React.FC<{ top: string; bottom: string; color: string; x: number; y: number; at: number; dark?: boolean }> = ({
+  top,
+  bottom,
+  color,
+  x,
+  y,
+  at,
+}) => {
+  const p = usePop(at, 10);
+  const shape = "polygon(0% 0%, 100% 0%, 100% 62%, 50% 100%, 0% 62%)";
+  return (
+    <div style={{ position: "absolute", left: x, top: y, width: 300, height: 340, transform: `translate(-50%,-50%) scale(${p})` }}>
+      <div style={{ position: "absolute", inset: 0, background: "white", clipPath: shape }} />
+      <div
+        style={{
+          position: "absolute",
+          inset: 12,
+          background: color,
+          clipPath: shape,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          paddingTop: 34,
+          fontFamily: DISPLAY,
+          color: "white",
+          textShadow: textStroke(3),
+          lineHeight: 0.95,
+        }}
+      >
+        <div style={{ fontSize: 96 }}>{top}</div>
+        <div style={{ fontSize: 58 }}>{bottom}</div>
+      </div>
+    </div>
+  );
+};
+
+export const ResultCard: React.FC<{ title: string; score: string; at: number; y: number }> = ({ title, score, at, y }) => {
+  const frame = useCurrentFrame();
+  const p = usePop(at, 10);
+  if (frame < at) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: 540,
+        top: y,
+        transform: `translate(-50%,-50%) rotate(-4deg) scale(${p})`,
+        background: "white",
+        border: `7px solid ${C.red}`,
+        borderRadius: 18,
+        padding: "10px 60px 4px",
+        textAlign: "center",
+        boxShadow: "0 10px 0 rgba(0,0,0,0.35)",
+      }}
+    >
+      <div style={{ fontFamily: DISPLAY, fontSize: 52, color: C.red }}>{title}</div>
+      <div style={{ fontFamily: DISPLAY, fontSize: 130, lineHeight: 1, color: C.red }}>{score}</div>
     </div>
   );
 };

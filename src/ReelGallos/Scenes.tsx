@@ -7,6 +7,10 @@ import { Ball, Coach, Face, Player, Pose, cheerPose, idlePose, runPose } from ".
 import {
   BigText,
   Caption,
+  Confetti,
+  ResultCard,
+  Shield,
+  SunsetBackdrop,
   CtaCard,
   Flash,
   MoneyBar,
@@ -21,27 +25,28 @@ import {
 } from "./Hud";
 import { C, DISPLAY, KIT } from "./theme";
 import { CAPTIONS, G1_NET, G2_NET, LEAD, V1_NET, V2_VOLLEY, V, captionStarts, wordAt } from "./timeline";
-import { Goal, Lights, Stadium, Stand } from "./World";
+import { Goal, Lights, Pitch, Stadium, Stand, Tree } from "./World";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ip = (f: number, a: number[], b: number[]) => interpolate(f, a, b, clamp);
 
 /* ---------- shared pieces ---------- */
 
-const Shot: React.FC<{ cam: Cam; children: React.ReactNode; overlay?: React.ReactNode; filter?: string; dim?: number }> = ({
+const Shot: React.FC<{ cam: Cam; children: React.ReactNode; overlay?: React.ReactNode; filter?: string; dim?: number; sunset?: boolean }> = ({
   cam,
   children,
   overlay,
   filter,
   dim = 1,
+  sunset,
 }) => (
   <AbsoluteFill>
-    <SkyBackdrop />
+    {sunset ? <SunsetBackdrop /> : <SkyBackdrop />}
     <AbsoluteFill style={{ filter }}>
       <ThreeCanvas width={1080} height={1920} flat gl={{ antialias: true }}>
         <Rig cam={cam} />
-        <Lights dim={dim} />
-        <fog attach="fog" args={["#0C1433", 40, 120]} />
+        <Lights dim={dim} warm={sunset} />
+        <fog attach="fog" args={[sunset ? "#C25A55" : "#0C1433", sunset ? 30 : 40, sunset ? 90 : 120]} />
         {children}
       </ThreeCanvas>
     </AbsoluteFill>
@@ -70,15 +75,15 @@ const bannerTexture = (() => {
   return () => {
     if (t) return t;
     const c = document.createElement("canvas");
-    c.width = 2048;
-    c.height = 160;
+    c.width = 4096;
+    c.height = 176;
     const g = c.getContext("2d")!;
     g.fillStyle = "#D61F27";
     g.fillRect(0, 0, c.width, c.height);
     g.fillStyle = "white";
-    g.font = "bold 110px 'Arial Black', sans-serif";
+    g.font = "bold 118px 'Helvetica Neue', Arial, sans-serif";
     g.textBaseline = "middle";
-    for (let x = 60; x < c.width; x += 700) g.fillText("FC STUAT", x, 84);
+    g.fillText("FC STUAT", c.width * 0.497, 92);
     t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     return t;
@@ -108,30 +113,93 @@ const CoachSet: React.FC<{ frame: number; children: React.ReactNode; excite?: nu
   );
 };
 
-const COACH_CAM: Cam = { pos: [0.9, 2.3, 6.3], look: [0.75, 2.5, 0], fov: 50 };
+const COACH_CAM: Cam = { pos: [1.05, 2.45, 6.8], look: [1.05, 2.45, 0], fov: 50 };
 
 /* ---------- 1. Hook ---------- */
 
+const TEAM_BEHIND: [number, number, number][] = [
+  [2, -3.6, -2.6],
+  [5, -2.2, -3.6],
+  [9, -1.0, -2.4],
+  [10, 1.0, -2.5],
+  [11, 2.3, -3.5],
+  [7, 3.6, -2.5],
+  [4, -4.6, -4.2],
+  [3, 4.7, -4.3],
+];
+
+const TreeLine: React.FC<{ z: number }> = ({ z }) => (
+  <>
+    {Array.from({ length: 22 }).map((_, i) => (
+      <Tree key={i} position={[-26 + i * 2.5 + (i % 3) * 0.6, 0, z - (i % 4) * 1.8]} s={0.9 + (i % 5) * 0.12} />
+    ))}
+  </>
+);
+
 export const SceneHook: React.FC = () => {
   const f = useCurrentFrame();
-  const cam = camMove(f, 0, 80, { ...COACH_CAM, pos: [0.95, 2.35, 7.1] }, COACH_CAM);
+  const cam = camMove(f, 0, 90, { pos: [0, 2.3, 7.6], look: [0, 2.2, 0], fov: 50 }, { pos: [0, 2.3, 6.6], look: [0, 2.25, 0], fov: 50 });
   const talk = talking(f, LEAD, V.s01);
   return (
     <Shot
       cam={cam}
+      sunset
       overlay={
         <>
-          <Scoreboard home={0} away={0} sub="SEMIFINAL · IDA" />
-          <Sticker text="PARTE 7" at={LEAD} x={540} y={350} size={62} />
-          <BigText text="SEMIFINAL" at={LEAD + wordAt("s01", 2)} x={540} y={470} size={120} color={C.gold} />
-          <Sticker text="VS REAL GALLOS" at={LEAD + wordAt("s01", 3)} x={650} y={600} size={58} bg={C.gallos} rotate={-5} />
+          <Confetti />
+          <Sticker text="PARTE 7" at={LEAD} x={540} y={250} size={66} rotate={2} />
+          <BigText text="¡ESTAMOS EN" at={LEAD + wordAt("s01", 2)} x={540} y={370} size={92} color={C.gold} />
+          <BigText text="SEMIFINALES!" at={LEAD + wordAt("s01", 4)} x={540} y={480} size={118} color="white" />
           <Cap id="s01" offset={LEAD} />
         </>
       }
     >
-      <CoachSet frame={f}>
-        <Coach talk={talk} armR={1.2} armRz={0.6 + Math.sin(f * 0.2) * 0.1} />
-      </CoachSet>
+      <Pitch />
+      <TreeLine z={-16} />
+      <Goal z={-14} />
+      {TEAM_BEHIND.map(([n, x, z], i) => (
+        <Player key={n} kit={KIT.stuat} number={n} pos={[x, 0, z]} pose={cheerPose(f, i)} face="open" />
+      ))}
+      <Coach talk={talk} armR={0.2} armRz={2.1 + Math.sin(f * 0.3) * 0.15} armL={0.2} armLz={2.1 + Math.cos(f * 0.3) * 0.15} face="open" bob={Math.abs(Math.sin(f * 0.25)) * 0.12} />
+    </Shot>
+  );
+};
+
+/* ---------- 1b. Matchup card ---------- */
+
+export const SceneMatchup: React.FC = () => {
+  const f = useCurrentFrame();
+  const cam = camMove(f, 0, 70, { pos: [0, 2.2, 10.5], look: [0, 1.4, 0], fov: 46 }, { pos: [0, 2.0, 9.2], look: [0, 1.4, 0], fov: 46 });
+  const rival = LEAD + wordAt("s01b", 4);
+  return (
+    <Shot
+      cam={cam}
+      dim={0.75}
+      overlay={
+        <>
+          <BigText text="SEMIFINAL" at={2} x={540} y={300} size={80} color={C.gold} />
+          <Shield top="FC" bottom="STUAT" color={C.red} x={300} y={600} at={4} />
+          <BigText text="VS" at={LEAD + wordAt("s01b", 2)} x={540} y={640} size={130} color={C.gold} rotate={-6} />
+          <Shield top="REAL" bottom="GALLOS" color={C.gallos} x={790} y={600} at={rival} />
+          <Cap id="s01b" offset={LEAD} />
+        </>
+      }
+    >
+      <Stadium frame={f} />
+      {[3, 4, 5, 6, 7].map((n, i) => (
+        <Player key={n} kit={KIT.stuat} number={n} pos={[-5.2 + i * 1.05, 0, -0.4 * (i % 2)]} pose={idlePose(f, i)} face="smile" />
+      ))}
+      {[7, 8, 9, 10, 11].map((n, i) => (
+        <Player
+          key={n}
+          kit={KIT.gallos}
+          number={n}
+          comb
+          pos={[1.0 + i * 1.05, 0, -0.4 * (i % 2)]}
+          pose={f >= rival ? { ...idlePose(f, i), armLz: 1.4, armRz: 1.4 } : idlePose(f, i)}
+          face="angry"
+        />
+      ))}
     </Shot>
   );
 };
@@ -178,7 +246,7 @@ export const SceneLineup: React.FC = () => {
             }}
           >
             <div style={{ fontFamily: DISPLAY, fontSize: 76, color: C.gold, textShadow: textStroke(3) }}>NUESTRO ONCE</div>
-            <div style={{ fontFamily: DISPLAY, fontSize: 40, color: "white" }}>FC STUAT · semifinal ida</div>
+            <div style={{ fontFamily: DISPLAY, fontSize: 40, color: "white" }}>FC STUAT · ida de semis</div>
           </div>
           <Cap id="s02" offset={LEAD} y={1690} />
         </>
@@ -489,7 +557,7 @@ export const SceneVolley2: React.FC = () => {
 
 export const SceneCoach: React.FC = () => {
   const f = useCurrentFrame();
-  const cam = camMove(f, 0, 90, { ...COACH_CAM, pos: [0.8, 2.3, 5.9] }, { ...COACH_CAM, pos: [0.9, 2.3, 6.5] });
+  const cam = camMove(f, 0, 90, { ...COACH_CAM, pos: [1.05, 2.45, 6.4] }, { ...COACH_CAM, pos: [1.05, 2.45, 7.0] });
   const thumbs = ip(f, [LEAD + wordAt("s08", 2), LEAD + wordAt("s08", 2) + 8], [0, 1]);
   return (
     <Shot
@@ -497,14 +565,14 @@ export const SceneCoach: React.FC = () => {
       overlay={
         <>
           <Scoreboard home={2} away={2} sub="FINAL · IDA" />
-          <BigText text="TRANQUILOS..." at={LEAD} x={540} y={400} size={100} color="white" until={LEAD + wordAt("s08", 2) - 1} />
+          {f < LEAD + wordAt("s08", 2) && <ResultCard title="IDA DE SEMIS" score="2 – 2" at={2} y={440} />}
           <Sticker text={"NOS VEMOS EN\nLA VUELTA"} at={LEAD + wordAt("s08", 2)} x={540} y={470} size={78} rotate={-3} />
           <Cap id="s08" offset={LEAD} />
         </>
       }
     >
       <CoachSet frame={f}>
-        <Coach talk={talking(f, LEAD, V.s08)} armR={0.4 + thumbs * 1.0} armRz={0.2 + thumbs * 0.4} armL={0.2} armLz={0.3} face="smile" />
+        <Coach rotY={0.22} talk={talking(f, LEAD, V.s08)} armR={0.4 + thumbs * 1.0} armRz={0.2 + thumbs * 0.4} armL={0.2} armLz={0.3} face="smile" />
       </CoachSet>
     </Shot>
   );
@@ -518,7 +586,7 @@ export const SceneMoney: React.FC = () => {
   const f = useCurrentFrame();
   const amount = LEAD + wordAt("s09", 3);
   const day = LEAD + wordAt("s09", 14);
-  const cam = camMove(f, 0, 140, COACH_CAM, { ...COACH_CAM, pos: [0.8, 2.25, 5.6] });
+  const cam = camMove(f, 0, 140, COACH_CAM, { ...COACH_CAM, pos: [1.05, 2.45, 6.2] });
   const pulse = f > day ? 1 + Math.sin((f - day) * 0.5) * 0.04 : 1;
   return (
     <Shot
@@ -538,7 +606,7 @@ export const SceneMoney: React.FC = () => {
       }
     >
       <CoachSet frame={f}>
-        <Coach talk={talking(f, LEAD, V.s09)} worried={1} face="sad" armR={0.3} armRz={2.3} armL={0.1} armLz={0.25} />
+        <Coach rotY={0.22} talk={talking(f, LEAD, V.s09)} worried={1} face="sad" armR={0.3} armRz={2.3} armL={0.1} armLz={0.25} />
       </CoachSet>
     </Shot>
   );
@@ -569,7 +637,7 @@ const Bell = () => (
 
 export const SceneCta: React.FC = () => {
   const f = useCurrentFrame();
-  const cam = camMove(f, 0, 160, { ...COACH_CAM, pos: [0.95, 2.3, 6.8] }, { ...COACH_CAM, pos: [0.85, 2.3, 6.2] });
+  const cam = camMove(f, 0, 160, { ...COACH_CAM, pos: [1.05, 2.45, 7.2] }, { ...COACH_CAM, pos: [1.05, 2.45, 6.7] });
   const end = LEAD + V.s10;
   return (
     <Shot
@@ -586,8 +654,74 @@ export const SceneCta: React.FC = () => {
       }
     >
       <CoachSet frame={f} excite={f > end ? 1 : 0.3}>
-        <Coach talk={talking(f, LEAD, V.s10)} armR={0.2} armRz={2.2 + Math.sin(f * 0.25) * 0.15} face={f > end ? "open" : "smile"} bob={f > end ? Math.abs(Math.sin(f * 0.3)) * 0.2 : 0} />
+        <Coach rotY={0.22} talk={talking(f, LEAD, V.s10)} armR={0.2} armRz={2.2 + Math.sin(f * 0.25) * 0.15} face={f > end ? "open" : "smile"} bob={f > end ? Math.abs(Math.sin(f * 0.3)) * 0.2 : 0} />
       </CoachSet>
+    </Shot>
+  );
+};
+
+/* ---------- 11. ¡Comenta ya! ---------- */
+
+const Chip: React.FC<{ icon: React.ReactNode; text: string }> = ({ icon, text }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+    <div style={{ transform: "scale(0.85)", width: 56, height: 50, display: "flex", alignItems: "center", justifyContent: "center" }}>{icon}</div>
+    <span style={{ fontFamily: DISPLAY, fontSize: 50, color: "#18B24B" }}>{text}</span>
+  </div>
+);
+
+export const SceneComenta: React.FC = () => {
+  const f = useCurrentFrame();
+  const cam = camMove(f, 0, 90, { pos: [0, 2.3, 8.6], look: [0, 2.0, 0], fov: 50 }, { pos: [0, 2.3, 7.8], look: [0, 2.0, 0], fov: 50 });
+  const chips = usePop(6, 11);
+  const arrow = Math.sin(f * 0.35) * 14;
+  return (
+    <Shot
+      cam={cam}
+      overlay={
+        <>
+          <Confetti count={45} />
+          <MoneyBar raised={RAISED} goal={14000} at={-60} />
+          <BigText text="¡COMENTA YA!" at={2} x={540} y={330} size={120} color={C.gold} />
+          <div
+            style={{
+              position: "absolute",
+              left: 540,
+              top: 430,
+              transform: `translate(-50%,0) scale(${chips})`,
+              display: "flex",
+              gap: 26,
+              background: "white",
+              borderRadius: 18,
+              padding: "6px 24px",
+              boxShadow: "0 6px 0 rgba(0,0,0,0.35)",
+            }}
+          >
+            <Chip icon={<Heart />} text="$1" />
+            <Chip icon={<Bubble />} text="$10" />
+            <Chip icon={<Bell />} text="$100" />
+          </div>
+          <div
+            style={{
+              position: "absolute",
+              right: 40 - arrow,
+              top: 1230,
+              fontFamily: DISPLAY,
+              fontSize: 64,
+              color: C.gold,
+              textShadow: textStroke(4),
+            }}
+          >
+            AQUÍ →
+          </div>
+          <Cap id="s11" offset={LEAD} />
+        </>
+      }
+    >
+      <Pitch />
+      <TreeLine z={-14} />
+      <Goal z={-12} />
+      <Coach talk={talking(f, LEAD, V.s11)} armR={0.1} armRz={1.5 + Math.sin(f * 0.3) * 0.12} armL={0.2} armLz={0.25} face="smile" rotY={-0.15} />
+      <Ball pos={[1.35, 0.25, 0.5]} spin={f * 0.1} r={0.25} />
     </Shot>
   );
 };
