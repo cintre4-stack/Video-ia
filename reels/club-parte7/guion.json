@@ -1,0 +1,16 @@
+{
+  "lines": [
+    ["s01", "¡Semifinal! Nos toca el Real Gallos."],
+    ["s02", "Salimos con nuestro once."],
+    ["s03", "Y empezamos fuerte. ¡Gol! ¡Y otro gol! ¡Dos a cero!"],
+    ["s04", "Pero el Real Gallos. ¡Golazo de volea!"],
+    ["s05", "¡Y otro golazo de volea! ¡Dos a dos!"],
+    ["s06", "Nos vemos en la vuelta."],
+    ["s07", "Pero nos faltan diez mil quinientos treinta y cuatro dólares."],
+    ["s08", "Y solo nos queda un día."],
+    ["s09", "Cada laik, un dólar. Cada comentario, diez. ¡Y cada suscripción, cien!"],
+    ["s10", "¡Comenta ya!"]
+  ],
+  "speed": {"s01": 0.9, "s03": 0.85, "s04": 0.85, "s05": 0.85, "s09": 0.9, "s10": 0.85},
+  "gap": {"s04": 0.3, "s05": 0.25, "s06": 0.3, "s07": 0.35, "s08": 0.3}
+}
