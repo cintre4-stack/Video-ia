@@ -1,0 +1,78 @@
+{
+  "title": "Los 8 partidos peor arbitrados de la historia (vídeo largo YouTube, 16:9)",
+  "note": "Texto para Piper: nombres extranjeros escritos tal como suenan en español. Los rótulos en pantalla usan la grafía correcta (src/PeoresArbitrajes/beats.ts).",
+  "lines": [
+    ["i01", "Hay partidos que se recuerdan por un golazo. Y hay partidos que se recuerdan por un árbitro."],
+    ["i02", "Penaltis que no existieron, goles fantasma, tarjetas que nadie entiende, y manos que cambiaron Mundiales."],
+    ["i03", "Hoy repasamos los ocho partidos peor arbitrados de la historia del fútbol. Y el número uno todavía duele en Italia."],
+    ["i04", "Antes de empezar: suscríbete, y dinos en comentarios cuál es el robo que más te dolió. Vamos allá."],
+
+    ["a01", "Número ocho. Mundial de Alemania dos mil seis. Croacia contra Australia, en Estútgart. Árbitro: el inglés Gréiam Pol, uno de los mejores del mundo en ese momento."],
+    ["a02", "Partido a muerte por pasar de ronda. Y Pol pierde el control: expulsa a Símich, expulsa a Émerton, y el partido acaba dos a dos."],
+    ["a03", "Pero lo increíble pasa con Yósip Símunich. Minuto sesenta y uno: primera amarilla. Minuto noventa: segunda amarilla. Y Pol, no lo expulsa."],
+    ["a04", "Símunich sigue jugando como si nada. Y tras el pitido final, otra protesta: tercera amarilla. Ahí sí, roja."],
+    ["a05", "¿El motivo del despiste? Símunich nació en Australia. Pol oyó su acento, y apuntó la segunda tarjeta a un jugador australiano."],
+    ["a06", "Tres amarillas a un mismo jugador en un Mundial. Pol nunca volvió a pitar en un gran torneo internacional."],
+
+    ["b01", "Número siete. Mismo Mundial, pocos días después. Octavos de final: Portugal contra Holanda, en Núremberg. Árbitro: el ruso Valentín Ivanov."],
+    ["b02", "Minuto siete. Bulajrús le clava los tacos a Cristiano Ronaldo, que acabaría saliendo entre lágrimas. Solo amarilla. El mensaje estaba claro: aquí se puede pegar."],
+    ["b03", "Maniche marca el uno a cero. Y desde ahí, ya nadie juega al fútbol. Patadas, empujones, tánganas, y un árbitro que solo sabe sacar tarjetas."],
+    ["b04", "Al final: dieciséis amarillas, y cuatro rojas. Costiña, Bulajrús, Deco y Van Bronjorst, a la calle. Récord en la historia de los Mundiales."],
+    ["b05", "La imagen del día: Deco y Van Bronjorst, compañeros en el Barça, expulsados y sentados juntos, viendo el final desde fuera."],
+    ["b06", "La prensa la bautizó como la batalla de Núremberg. Y Blatter, presidente de la FIFA, dijo que el árbitro debería haberse sacado una amarilla a sí mismo."],
+
+    ["c01", "Número seis. Mundial de Sudáfrica dos mil diez. Octavos de final: Inglaterra contra Alemania, en Blumfontéin. Árbitro: el uruguayo Jorge Larrionda."],
+    ["c02", "Alemania gana dos a cero. Ápson recorta en el minuto treinta y siete. Y un minuto después, Lampard dispara desde fuera del área."],
+    ["c03", "El balón pega en el larguero, bota claramente dentro de la portería, y sale. Lo vio todo el estadio. Menos el árbitro, y su asistente."],
+    ["c04", "Habría sido el dos a dos. En cambio, al descanso dos a uno, y Alemania terminó ganando cuatro a uno."],
+    ["c05", "Ironía histórica: en la final del sesenta y seis, Inglaterra ganó a Alemania con un gol que nunca entró. Cuarenta y cuatro años después, el fútbol le devolvió la jugada."],
+    ["c06", "Blatter pidió perdón a Inglaterra. Y dos años después, la FIFA aprobó la tecnología de gol, que debutó en el Mundial de Brasil."],
+
+    ["d01", "Número cinco. Noviembre de dos mil nueve. Repesca para el Mundial de Sudáfrica. Francia contra Irlanda, en el Estadio de Francia. Árbitro: el sueco Martin Ánson."],
+    ["d02", "Francia había ganado uno a cero en Dublín. Pero en la vuelta, Robi Kin marca, y empata la eliminatoria. Prórroga."],
+    ["d03", "Minuto ciento tres. Falta lateral. El balón le cae a Tierrí Anrí, que lo controla con la mano. Dos veces. Y se la pone a Galás. Gol."],
+    ["d04", "Ánson no ve nada. Su asistente, tampoco. Francia va al Mundial. Irlanda se queda en casa."],
+    ["d05", "Anrí admitió la mano después del partido. Irlanda pidió repetirlo, e incluso ser la selección número treinta y tres del Mundial. La FIFA dijo que no."],
+    ["d06", "Años después se supo que la FIFA pagó cinco millones de euros a la federación irlandesa para evitar una demanda. Y Francia, en Sudáfrica, cayó en primera fase, con un motín en el vestuario."],
+
+    ["e01", "Número cuatro. Mundial de México ochenta y seis. Cuartos de final: Argentina contra Inglaterra, en el Estadio Azteca. Árbitro: el tunecino Alí Ben Násser."],
+    ["e02", "Cuatro años después de la guerra de las Malvinas, el partido era mucho más que fútbol."],
+    ["e03", "Minuto cincuenta y uno. Balón bombeado al área. Shilton sale a por él, y Maradona, que mide veinte centímetros menos, llega antes. Con la mano."],
+    ["e04", "Ben Násser mira a su asistente, el búlgaro Bogdan Dóchev. Ninguno pita nada. Gol."],
+    ["e05", "Cuatro minutos después, Maradona marca el gol del siglo. Pero en Inglaterra solo hablan de la mano. Argentina gana dos a uno, y acabaría campeona del mundo."],
+    ["e06", "Y Maradona lo resumió así: fue un poco con la cabeza de Maradona, y otro poco con la mano de Dios."],
+
+    ["f01", "Número tres. Semifinal de la Champions dos mil nueve. Chélsi contra Barcelona, en Stámford Brich. Árbitro: el noruego Tom Henning Óvrebo."],
+    ["f02", "Cero a cero en la ida. En la vuelta, Esien marca un golazo de volea en el minuto nueve. Y empieza la polémica."],
+    ["f03", "Mano de Piqué. Agarrón de Abidal a Drogba. Entrada sobre Malúda. Mano de Eto'o. El Chélsi reclama al menos cuatro penaltis. Óvrebo no pita ninguno."],
+    ["f04", "Para colmo, expulsa a Abidal, por una acción sobre Anelká en la que apenas hubo contacto."],
+    ["f05", "Y en el minuto noventa y tres, Iniesta. Uno a uno. El Barça pasa a la final por el gol fuera de casa."],
+    ["f06", "Drogba persigue al árbitro, y grita a la cámara que es una vergüenza. Óvrebo tuvo que salir escoltado, y recibió amenazas de muerte."],
+
+    ["g01", "Número dos. Mundial de Corea y Japón dos mil dos. Cuartos de final: Corea del Sur contra España, en Guangyu. Árbitro: el egipcio Gamal Al Gandur."],
+    ["g02", "España llegaba como favorita. Y en la segunda parte, marca: gol de Baraja. Anulado, por una falta que nadie vio."],
+    ["g03", "Prórroga, con gol de oro. Joaquín se escapa por la banda y centra. Morientes remata. ¡Gol! Pero no: el linier dice que el balón había salido. La repetición dice que no."],
+    ["g04", "Cero a cero. Penaltis. Falla Joaquín, y Corea, la anfitriona, está en semifinales."],
+    ["g05", "En España todavía se habla del robo de Corea. Pero lo peor de ese Mundial había pasado cuatro días antes."],
+
+    ["h01", "Y el número uno. Mundial dos mil dos. Octavos de final: Corea del Sur contra Italia, en Teyón. Árbitro: el ecuatoriano Báiron Moreno."],
+    ["h02", "Minuto cinco: penalti para Corea. Lo para Bufón. Vieri pone el uno a cero para Italia, y Corea empata en el minuto ochenta y ocho."],
+    ["h03", "Durante todo el partido, Moreno deja pasar patadas y codazos. Zambrota tiene que retirarse lesionado. Pero lo peor llega en la prórroga."],
+    ["h04", "Minuto ciento tres. Totti cae en el área. Para Moreno, es piscinazo: segunda amarilla, y Totti a la calle."],
+    ["h05", "Después, Tomasi se queda solo y marca el gol de oro. Pero el linier levanta la bandera: fuera de juego. No lo era."],
+    ["h06", "Minuto ciento diecisiete. Gol de oro de An Yung Yuan. Italia, eliminada. Y el dueño del Perusa, su club en Italia, anunció que lo despedía por arruinar el fútbol italiano."],
+    ["h07", "¿Y Báiron Moreno? Meses después fue suspendido en Ecuador por un descuento inexplicable. Y en dos mil diez lo detuvieron en Nueva York, con seis kilos de heroína pegados al cuerpo."],
+
+    ["o01", "Ese es nuestro top. Hoy existe el VAR, y aun así, cada fin de semana seguimos discutiendo."],
+    ["o02", "¿Cuál falta en la lista? ¿Cuál te dolió más? Déjalo en comentarios, dale like, y nos vemos en el próximo vídeo."]
+  ],
+  "speed": {
+    "a03": 0.88,
+    "c03": 0.88,
+    "d03": 0.88,
+    "e03": 0.88,
+    "f05": 0.85,
+    "g03": 0.85,
+    "h06": 0.88
+  }
+}
