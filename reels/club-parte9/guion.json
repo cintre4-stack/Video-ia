@@ -1,0 +1,16 @@
+{
+  "lines": [
+    ["s01", "¡Ya somos dos mil doscientos suscriptores!"],
+    ["s02", "Y la fiesta en el estadio... ¡fue una locura!"],
+    ["s03", "Fuegos artificiales, música... ¡y todo el equipo bailando!"],
+    ["s04", "Pero de repente... el entrenador se acordó de algo."],
+    ["s05", "¡Mañana es la final contra el FC Cobras!"],
+    ["s06", "Y nuestro once titular... está cansadísimo por la fiesta."],
+    ["s07", "Así que el entrenador tomó una decisión."],
+    ["s08", "¡Los primeros once comentarios serán el nuevo once titular!"],
+    ["s09", "Para jugar la final... ¡y para jugar en primera!"],
+    ["s10", "¡Comenta ya y sé titular!"]
+  ],
+  "speed": {"s01": 0.85, "s04": 0.95, "s05": 0.9, "s08": 0.9, "s10": 0.85},
+  "gap": {"s02": 0.3, "s03": 0.3, "s04": 0.4, "s05": 0.35, "s06": 0.4, "s07": 0.35, "s08": 0.3, "s09": 0.3, "s10": 0.3}
+}
