@@ -1,0 +1,15 @@
+{
+  "lines": [
+    ["s01", "¡Lo logramos! ¡Juntamos todo el dinero!"],
+    ["s02", "Y remodelamos el estadio. ¡Mírenlo!"],
+    ["s03", "Vuelta de semifinales contra el Real Gallos. ¡Con el estadio lleno!"],
+    ["s04", "Salimos con nuestro once."],
+    ["s05", "Y fue una locura. ¡Gol, gol, gol, gol!"],
+    ["s06", "Seis a seis. Último minuto. ¡Gol! ¡Siete a seis!"],
+    ["s07", "¡Estamos en la final!"],
+    ["s08", "Y el dos de diciembre, ¡habrá fiesta en el estadio!"],
+    ["s09", "Y todos los suscriptores están invitados. ¡Suscríbete y comenta ya!"]
+  ],
+  "speed": {"s01": 0.85, "s02": 0.9, "s05": 0.85, "s06": 0.9, "s07": 0.8, "s09": 0.9},
+  "gap": {"s02": 0.3, "s03": 0.35, "s05": 0.25, "s06": 0.3, "s07": 0.25, "s08": 0.35}
+}

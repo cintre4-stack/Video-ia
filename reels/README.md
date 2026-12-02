@@ -19,3 +19,4 @@ El estilo en una línea: personajes cabezones en 3D low-poly, con gráficos pop 
 | 5 | `club-parte5` | 600 aficionados, mascota osito, copa: 0-5 vs FC Lombrises |
 | 6 | `club-parte6` | Vuelta en su estadio: 6-1, 6-6 global, penales del #10 y a semifinales; meta $14.000 |
 | 7 | `club-parte7` | Semifinal (ida) vs Real Gallos: 2-0, dos golazos de volea y 2-2; faltan $10.534 en 1 día |
+| 8 | `club-parte8` | Estadio nuevo; vuelta de semis vs Real Gallos 7-6 (global 9-8), ¡a la final! y fiesta el 2 de diciembre |
