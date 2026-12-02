@@ -515,14 +515,14 @@ def confetti(canvas, lt):
 # ---------------------------------------------------------------- subtitles (word by word, Part 1 style)
 SUBS = {  # (text, weight) chunks; the weight is roughly the seconds each chunk is spoken, pauses included
     "s01": [("¡Ya somos *2.200* *SUSCRIPTORES!*", 1)],
-    "s02": [("Y la *FIESTA* en el estadio...", 1.3), ("¡fue una *LOCURA!*", 1.0)],
-    "s03": [("*FUEGOS* *ARTIFICIALES,* *MÚSICA...*", 1.6), ("¡y todo el equipo *BAILANDO!*", 1.4)],
-    "s04": [("Pero de *REPENTE...*", 1.0), ("el entrenador se *ACORDÓ* de algo.", 1.5)],
+    "s02": [("Y la *FIESTA* en el estadio...", 1.5), ("¡fue una *LOCURA!*", 1.37)],
+    "s03": [("*FUEGOS* *ARTIFICIALES,* *MÚSICA...*", 2.33), ("¡y todo el equipo *BAILANDO!*", 1.35)],
+    "s04": [("Pero de *REPENTE...*", 1.46), ("el entrenador se *ACORDÓ* de algo.", 1.47)],
     "s05": [("¡*MAÑANA* es la *FINAL*", 1.1), ("contra el *FC* *COBRAS!*", 1.1)],
-    "s06": [("Y nuestro *ONCE* titular...", 1.2), ("está *CANSADÍSIMO* por la fiesta.", 1.3)],
+    "s06": [("Y nuestro *ONCE* titular...", 1.6), ("está *CANSADÍSIMO* por la fiesta.", 1.9)],
     "s07": [("Así que el entrenador tomó una *DECISIÓN.*", 1)],
     "s08": [("¡Los primeros *11* *COMENTARIOS*", 1.4), ("serán el *NUEVO* *ONCE* *TITULAR!*", 1.5)],
-    "s09": [("Para jugar la *FINAL...*", 1.2), ("¡y para jugar en *PRIMERA!*", 1.3)],
+    "s09": [("Para jugar la *FINAL...*", 1.24), ("¡y para jugar en *PRIMERA!*", 1.4)],
     "s10": [("¡*COMENTA* *YA* y sé *TITULAR!*", 1)],
 }
 SUBSZ = 64

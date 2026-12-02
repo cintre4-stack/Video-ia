@@ -1,0 +1,16 @@
+{
+ "source": "voz/marcos-eleven-v4.mp3",
+ "note": "Toma de ElevenLabs (Marcos The Agent, eleven_v4). Frases alineadas por silencios (-35dB): 12 pausas = 9 cambios de frase + 3 pausas internas (s04, s06, s09); pausas cortas en s02 y s03.",
+ "tl": {
+  "s01": [0.0, 2.71],
+  "s02": [2.96, 5.92],
+  "s03": [6.22, 10.04],
+  "s04": [10.54, 13.47],
+  "s05": [13.94, 16.33],
+  "s06": [16.7, 20.17],
+  "s07": [20.61, 22.73],
+  "s08": [23.1, 26.33],
+  "s09": [26.6, 29.24],
+  "s10": [29.56, 31.2]
+ }
+}
