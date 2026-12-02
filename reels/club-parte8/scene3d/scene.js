@@ -835,6 +835,87 @@ function quickGoal(t, g, ours, scorer, n) {
   }
 }
 
+// ---- one goal play per event: {t, ours, kind, who, x0, gx}. kinds: shot dribble freekick header volley penalty
+const EVENTS = MK.ev || [];
+const LEAD = { shot: 1.05, dribble: 1.6, freekick: 1.2, header: 1.25, volley: 1.25, penalty: 1.25 };
+function play(t, ev) {
+  const g = ev.t, ours = ev.ours;
+  const att = ours ? RED_T : GREY_T, def = ours ? GREY_T : RED_T;
+  const dir = ours ? -1 : 1, line = ours ? GOAL_A : GOAL_B, face = ours ? Math.PI : 0;
+  const zAt = d => line - dir * d;                       // a point d units in front of the goal
+  const netZ = line + dir * 0.9, kZ = line - dir * 1.2;
+  const sh = att[ev.who], kp = def[0];
+  const x0 = ev.x0 ?? 0, gx = ev.gx ?? 2.4, kind = ev.kind;
+  ball.visible = true;
+  place(kp, 0, kZ, ours ? 0 : Math.PI); kp.g.scale.setScalar(1.3); kp.pose(t, 0, 0, 0);
+  [1, 2].forEach((j, n) => { const d = def[j]; place(d, (n ? 4 : -4) + Math.sin(t * 2 + j) * 0.4, zAt(6), ours ? 0 : Math.PI); d.g.scale.setScalar(1.3); d.pose(t, 0.4, 0, j); });
+  sh.g.scale.setScalar(1.3);
+  let q = 0;
+  const after = t > g + 0.1;
+  const flight = (x1, z1, y1, x2, dur, curve = 0, lift = 1.8) => {
+    q = clamp01((t - (g - dur)) / dur);
+    ball.position.set(lerp(x1, x2, q) + Math.sin(q * Math.PI) * curve, lerp(y1, 0.9, q) + Math.sin(q * Math.PI) * lift, lerp(z1, netZ, q));
+    if (q >= 1) ball.position.set(x2, 0.35, netZ + dir * 0.5);
+  };
+  if (kind === 'shot' || kind === 'dribble' || kind === 'penalty') {
+    const fd = 0.45, kick = g - fd;
+    const startD = kind === 'dribble' ? 24 : kind === 'penalty' ? 14 : 16.5, kickD = kind === 'penalty' ? 11.8 : 13;
+    const runT = kind === 'dribble' ? 1.15 : kind === 'penalty' ? 0.8 : 0.6;
+    const r = clamp01((t - (kick - runT)) / runT);
+    let sx = lerp(kind === 'penalty' ? -1.5 : x0 - 2, x0, r) + (kind === 'dribble' ? Math.sin(r * Math.PI * 3) * 2.2 : 0);
+    place(sh, sx, zAt(lerp(startD, kickD, r)), face);
+    sh.pose(t, t < kick ? 1 : 0, after ? 1 : 0, 0);
+    if (kind === 'dribble') [3, 4, 5].forEach((j, n) => { // three rivals left behind
+      const d = def[j], dz = 21 - n * 3, passed = r > (n + 1) / 4;
+      place(d, x0 + (n % 2 ? 1.8 : -1.8), zAt(dz), ours ? 0 : Math.PI); d.g.scale.setScalar(1.3); d.pose(t, 0, 0, j);
+      if (passed) { d.g.rotation.z = (n % 2 ? 1 : -1) * 1.2; d.g.position.y = 0.3; }
+    });
+    if (t < kick) ball.position.set(sx + 0.3, 0.35, zAt(lerp(startD, kickD, r) - 0.9));
+    else flight(x0, zAt(kickD - 0.9), 0.35, gx, fd, 0, kind === 'penalty' ? 0.8 : 1.8);
+  } else if (kind === 'freekick') {
+    const fd = 0.7, kick = g - fd, bD = 18;
+    const r = clamp01((t - (kick - 0.5)) / 0.5);
+    place(sh, x0 - 1.5 + 1.2 * r, zAt(bD + 1.6 - 1.2 * r), face);
+    sh.pose(t, t < kick ? 1 : 0, after ? 1 : 0, 0);
+    [3, 4, 5, 6].forEach((j, n) => { const d = def[j]; place(d, x0 * 0.6 + (n - 1.5) * 0.9, zAt(bD - 9), ours ? 0 : Math.PI); d.g.scale.setScalar(1.3); d.pose(t, 0, 0, j); if (t > kick) d.g.position.y = 0.5 * Math.sin(clamp01((t - kick) / 0.4) * Math.PI); });
+    if (t < kick) ball.position.set(x0, 0.35, zAt(bD));
+    else flight(x0, zAt(bD), 0.35, gx, fd, (gx > x0 ? -2.5 : 2.5), 3.2);
+  } else { // header / volley: a cross from the wing
+    const side = ev.side ?? (x0 >= 0 ? 1 : -1), kick = g - 0.35, cs = kick - 0.9, d0 = 8.5;
+    const h = kind === 'header' ? 2.7 : 1.9;
+    const air = Math.sin(clamp01((t - (kick - 0.5)) / 0.9) * Math.PI);
+    const wing = att[7 === ev.who ? 6 : 7];
+    place(wing, -side * 13.5, zAt(d0 + 10.5), face); wing.g.scale.setScalar(1.3); wing.pose(t, 0, 0, 0);
+    place(sh, x0, zAt(d0 + 0.7), face);
+    sh.pose(t, 0, kind === 'volley' ? 0.4 : 0.2, 0);
+    sh.g.position.y = (kind === 'header' ? 1.6 : 1.3) * air;
+    sh.g.rotation.x = (kind === 'header' ? 0.6 : -0.8) * air * dir;
+    if (t < cs) ball.position.set(-side * 13, 0.35, zAt(d0 + 10));
+    else if (t < kick) { const u = (t - cs) / (kick - cs); ball.position.set(lerp(-side * 13, x0, u), lerp(0.35, h, u) + Math.sin(u * Math.PI) * 3, zAt(lerp(d0 + 10, d0, u))); }
+    else flight(x0, zAt(d0), h, gx, 0.35, 0, 0);
+  }
+  ball.rotation.set(t * 8, t * 5, 0);
+  diveKeeper(kp, gx, q, kZ);
+  if (ours) tagCfg = { px: 120, only: [ev.who] };
+  // cameras: ours from behind the play, theirs from behind our goal; crosses from beside the post
+  const ballD = Math.abs(ball.position.z - line);
+  if (kind === 'header' || kind === 'volley') {
+    const side = ev.side ?? (x0 >= 0 ? 1 : -1);
+    if (ours) cam(x0 * 0.5 - 1.0, 4.8, zAt(20), gx * 0.3, 2.0, line, 44);
+    else cam(side * 7.5, 3.9, line + dir * 6, x0 * 0.7, 2.0, zAt(8), 50);
+  } else if (ours) {
+    const sz = kind === 'freekick' ? 18 : kind === 'dribble' ? Math.max(13, Math.min(24, ballD)) : 13;
+    cam(x0 - 1.0, 4.6, zAt(sz + 10), gx * 0.3, 1.4, line, 42);
+  } else cam(gx * 0.3, 7, line + dir * 12, x0, 1.0, zAt(13), 40);
+}
+function goalScene(t, s0, s1) {
+  const evs = EVENTS.filter(e => e.t >= s0 && e.t < s1 + 0.01);
+  if (!evs.length) return;
+  let cur = evs[0];
+  evs.forEach(e => { if (t >= e.t - LEAD[e.kind] - 0.25) cur = e; });
+  play(t, cur);
+}
+
 function shot(name, lt, dur, t) {
   const k = lt / Math.max(dur, 0.1);
   coach.visible = true;
@@ -905,22 +986,21 @@ function shot(name, lt, dur, t) {
       cam(0, 34, PITCH_Z + 50, 0, 0, PITCH_Z + 1, 52);
       break;
     }
-    case 'locura': { // goal after goal, both ends
+    case 'crowd': { // "la afición no paró de cantar"
+      setEnv('night');
+      coach.visible = false;
+      jumpCrowd(t, 2.2);
+      fansShow('all', lt, t, 2);
+      const a = -0.7 + 0.6 * k;
+      cam(Math.sin(a) * 14, 4.5, PITCH_Z + Math.cos(a) * 14, -14, 5, PITCH_Z - 6, 56);
+      break;
+    }
+    default: { // every goal scene: g1 r1 g2 r2 g3 r34 g45 r56 g6 win
       setEnv('night');
       coach.visible = false;
       jumpCrowd(t, 1.2);
-      let cur = 0;
-      MONT.forEach((g, i) => { if (t >= g - 0.22) cur = i; });
-      const ours = MONT_SIDE[cur] === 1;
-      const nOurs = MONT_SIDE.slice(0, cur + 1).filter(x => x).length;
-      quickGoal(t, MONT[cur] ?? 1e9, ours, MONT_SCORERS[(nOurs - 1 + 6) % 6], cur);
-      break;
-    }
-    case 'win': { // 6-6, last minute: our #11 scores the 7-6
-      setEnv('night');
-      coach.visible = false;
-      jumpCrowd(t, t > WIN ? 2 : 0.5);
-      weAttack(t, [WIN], [10]);
+      const sc = cfg.scenes.find(x => x.name === name);
+      goalScene(t, sc.s0, sc.s1);
       break;
     }
     case 'final': { // "¡estamos en la FINAL!": the team and the coach, fireworks

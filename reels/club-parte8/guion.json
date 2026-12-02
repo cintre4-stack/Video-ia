@@ -2,14 +2,23 @@
   "lines": [
     ["s01", "¡Lo logramos! ¡Juntamos todo el dinero!"],
     ["s02", "Y remodelamos el estadio. ¡Mírenlo!"],
-    ["s03", "Vuelta de semifinales contra el Real Gallos. ¡Con el estadio lleno!"],
+    ["s03", "Vuelta de semis contra el Real Gallos. ¡Estadio lleno!"],
     ["s04", "Salimos con nuestro once."],
-    ["s05", "Y fue una locura. ¡Gol, gol, gol, gol!"],
-    ["s06", "Seis a seis. Último minuto. ¡Gol! ¡Siete a seis!"],
-    ["s07", "¡Estamos en la final!"],
-    ["s08", "Y el dos de diciembre, ¡habrá fiesta en el estadio!"],
-    ["s09", "Y todos los suscriptores están invitados. ¡Suscríbete y comenta ya!"]
+    ["s05", "Minuto cinco: el nueve la pone al ángulo. ¡Uno a cero!"],
+    ["s06", "Pero el Real Gallos responde de cabeza. Uno a uno."],
+    ["s07", "Minuto veinte: el diez se lleva a tres. ¡Golazo! ¡Dos a uno!"],
+    ["s08", "Ellos empatan de penal. Dos a dos."],
+    ["s09", "Antes del descanso, el once de tiro libre. ¡Tres a dos!"],
+    ["s10", "Segundo tiempo: ellos meten dos seguidos. ¡Tres a cuatro!"],
+    ["s11", "Pero la afición no paró de cantar."],
+    ["s12", "El siete empata. Y el seis, de volea. ¡Cinco a cuatro!"],
+    ["s13", "¡Cinco a cinco! ¡Y cinco a seis!"],
+    ["s14", "Minuto ochenta y cinco: el nueve otra vez. ¡Seis a seis!"],
+    ["s15", "Último minuto. El once. ¡Gol! ¡Siete a seis!"],
+    ["s16", "¡Estamos en la final!"],
+    ["s17", "Y el dos de diciembre, ¡fiesta en el estadio!"],
+    ["s18", "Y todos los suscriptores están invitados. ¡Suscríbete y comenta ya!"]
   ],
-  "speed": {"s01": 0.85, "s02": 0.9, "s05": 0.85, "s06": 0.9, "s07": 0.8, "s09": 0.9},
-  "gap": {"s02": 0.3, "s03": 0.35, "s05": 0.25, "s06": 0.3, "s07": 0.25, "s08": 0.35}
+  "speed": {"s01": 0.85, "s05": 0.95, "s07": 0.95, "s12": 0.95, "s13": 0.85, "s15": 0.95, "s16": 0.8},
+  "gap": {"s02": 0.3, "s03": 0.3, "s05": 0.3, "s06": 0.3, "s07": 0.3, "s08": 0.3, "s09": 0.3, "s10": 0.35, "s11": 0.3, "s12": 0.3, "s13": 0.3, "s14": 0.3, "s15": 0.35, "s16": 0.25, "s17": 0.35}
 }

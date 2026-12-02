@@ -516,13 +516,22 @@ def confetti(canvas, lt):
 SUBS = {  # (text, weight) chunks; the weight is roughly the seconds each chunk is spoken, pauses included
     "s01": [("¡Lo *LOGRAMOS!*", 1.0), ("¡Juntamos *TODO* el *DINERO!*", 1.5)],
     "s02": [("Y remodelamos el *ESTADIO...*", 1.6), ("¡*MÍRENLO!*", 0.9)],
-    "s03": [("Vuelta de *SEMIFINALES* contra el *REAL* *GALLOS...*", 2.6), ("¡con el estadio *LLENO!*", 1.3)],
+    "s03": [("Vuelta de *SEMIS* contra el *REAL* *GALLOS...*", 2.2), ("¡estadio *LLENO!*", 1.0)],
     "s04": [("Salimos con nuestro *ONCE.*", 1)],
-    "s05": [("Y fue una *LOCURA...*", 1.2), ("¡*GOL,* *GOL,* *GOL,* *GOL!*", 1.6)],
-    "s06": [("*SEIS* *A* *SEIS...* último *MINUTO...*", 2.0), ("¡*GOOOL!* ¡*SIETE* *A* *SEIS!*", 1.6)],
-    "s07": [("¡ESTAMOS EN LA *FINAL!*", 1)],
-    "s08": [("Y el *2* *DE* *DICIEMBRE...*", 1.4), ("¡habrá *FIESTA* en el estadio!", 1.6)],
-    "s09": [("Y *TODOS* los *SUSCRIPTORES* están *INVITADOS.*", 2.3), ("¡*SUSCRÍBETE* y *COMENTA* *YA!*", 1.5)],
+    "s05": [("Minuto *5:* el *9* la pone al *ÁNGULO...*", 2.4), ("¡*1-0!*", 0.8)],
+    "s06": [("Pero el Real Gallos responde de *CABEZA...*", 2.2), ("*1-1.*", 0.8)],
+    "s07": [("Minuto *20:* el *10* se lleva a *TRES...*", 2.3), ("¡*GOLAZO!* ¡*2-1!*", 1.2)],
+    "s08": [("Ellos empatan de *PENAL...*", 1.4), ("*2-2.*", 0.8)],
+    "s09": [("Antes del descanso, el *11* de *TIRO* *LIBRE...*", 2.4), ("¡*3-2!*", 0.8)],
+    "s10": [("Segundo tiempo: ellos meten *DOS* *SEGUIDOS...*", 2.4), ("¡*3-4!*", 0.8)],
+    "s11": [("Pero la afición *NO* *PARÓ* de *CANTAR...*", 1)],
+    "s12": [("El *7* empata...", 1.2), ("y el *6,* de *VOLEA...*", 1.3), ("¡*5-4!*", 0.8)],
+    "s13": [("¡*5-5!*", 0.9), ("¡Y *5-6!*", 0.9)],
+    "s14": [("Minuto *85:* el *9* otra vez...", 2.2), ("¡*6-6!*", 0.8)],
+    "s15": [("Último *MINUTO...* el *11...*", 1.6), ("¡*GOOOL!* ¡*7-6!*", 1.4)],
+    "s16": [("¡ESTAMOS EN LA *FINAL!*", 1)],
+    "s17": [("Y el *2* *DE* *DICIEMBRE...*", 1.4), ("¡*FIESTA* en el estadio!", 1.3)],
+    "s18": [("Y *TODOS* los *SUSCRIPTORES* están *INVITADOS.*", 2.3), ("¡*SUSCRÍBETE* y *COMENTA* *YA!*", 1.5)],
 }
 SUBSZ = 64
 
@@ -586,14 +595,34 @@ def frac(k, f):
     return a + (b - a) * f
 
 
-NAMES = ["hook", "reveal", "lleno", "lineup", "locura", "win", "final", "fiesta", "subs"]
-CUTS = [0.0] + [L(f"s{i:02d}") - 0.12 for i in range(2, 10)] + [TOTAL]
+NAMES = ["hook", "reveal", "lleno", "lineup", "g1", "r1", "g2", "r2", "g3", "r34", "crowd", "g45", "r56", "g6", "win",
+         "final", "fiesta", "subs"]
+CUTS = [0.0] + [L(f"s{i:02d}") - 0.12 for i in range(2, 19)] + [TOTAL]
 SCENES = [(CUTS[i], CUTS[i + 1], n) for i, n in enumerate(NAMES)]
 START = {n: CUTS[i] for i, n in enumerate(NAMES)}
 MARKS = dict(TL.get("marks", {}))
-MARKS.setdefault("mont", [round(frac("s05", 0.4 + 0.55 * i / 11), 3) for i in range(12)])
-MARKS.setdefault("win", round(frac("s06", 0.62), 3))
-MONT_SIDE = [1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0]
+# every goal: line, fraction of the line (default timing), ours, kind, RED_T/GREY_T index, shot x, target x, caption
+EV_DEF = [("s05", 0.62, 1, "shot", 8, -1.5, 2.8, "¡AL ÁNGULO!"),
+          ("s06", 0.62, 0, "header", 9, -2.5, -2.2, "DE CABEZA"),
+          ("s07", 0.72, 1, "dribble", 9, 1.0, -2.5, "¡SE LLEVÓ A TRES!"),
+          ("s08", 0.45, 0, "penalty", 8, 0.0, 2.6, "DE PENAL"),
+          ("s09", 0.78, 1, "freekick", 10, -2.0, 2.7, "¡TIRO LIBRE!"),
+          ("s10", 0.45, 0, "shot", 7, -2.0, 2.4, "GOL DE ELLOS"),
+          ("s10", 0.82, 0, "shot", 9, 1.5, -2.6, "¡DOS SEGUIDOS!"),
+          ("s12", 0.28, 1, "shot", 6, 1.5, -2.4, "¡EMPATAMOS!"),
+          ("s12", 0.78, 1, "volley", 5, 3.0, 2.6, "¡DE VOLEA!"),
+          ("s13", 0.32, 0, "header", 8, 2.5, 2.4, "GOL DE ELLOS"),
+          ("s13", 0.85, 0, "shot", 10, -1.0, -2.7, "GOL DE ELLOS"),
+          ("s14", 0.78, 1, "shot", 8, 0.0, -2.8, "¡OTRA VEZ EL 9!"),
+          ("s15", 0.62, 1, "shot", 10, -1.0, 2.6, "¡GOOOL!")]
+if "ev" not in MARKS:
+    MARKS["ev"] = [{"t": round(frac(l, f), 3), "ours": o, "kind": k, "who": w, "x0": x, "gx": gx}
+                   for l, f, o, k, w, x, gx, _ in EV_DEF]
+CAPS = [e[7] for e in EV_DEF]
+EV_T = [e["t"] for e in MARKS["ev"]]
+EV_OURS = [e["ours"] for e in MARKS["ev"]]
+MINUTE = {"lleno": "0'", "lineup": "0'", "g1": "5'", "r1": "12'", "g2": "20'", "r2": "31'", "g3": "44'", "r34": "60'",
+          "crowd": "70'", "g45": "75'", "r56": "81'", "g6": "85'", "win": "90+2'"}
 GALLOS = (240, 176, 30)
 
 
@@ -625,17 +654,17 @@ def scoreboard(c, a, b, label, flash=0.0, fcol=(255, 90, 90)):
 
 
 def score_at(t):
-    a = sum(1 for g, s in zip(MARKS["mont"], MONT_SIDE) if t >= g and s) + (1 if t >= MARKS["win"] else 0)
-    b = sum(1 for g, s in zip(MARKS["mont"], MONT_SIDE) if t >= g and not s)
+    a = sum(1 for g, o in zip(EV_T, EV_OURS) if t >= g and o)
+    b = sum(1 for g, o in zip(EV_T, EV_OURS) if t >= g and not o)
     return a, b
 
 
-def live_board(c, t):
+def live_board(c, t, minute="0'"):
     a, b = score_at(t)
-    evs = [(g, s) for g, s in zip(MARKS["mont"], MONT_SIDE)] + [(MARKS["win"], 1)]
-    last = max([(g, s) for g, s in evs if t >= g], default=None)
+    last = max([(g, o) for g, o in zip(EV_T, EV_OURS) if t >= g], default=None)
     fl = (t - last[0]) if last and t - last[0] < 0.5 else 0
-    scoreboard(c, a, b, f"GLOBAL {2 + a}-{2 + b}", flash=fl, fcol=(90, 230, 120) if last and last[1] else (255, 90, 90))
+    scoreboard(c, a, b, f"{minute} · GLOBAL {2 + a}-{2 + b}", flash=fl,
+               fcol=(90, 230, 120) if last and last[1] else (255, 90, 90))
 
 
 def sc_hook(c, lt, t, dur):
@@ -665,25 +694,33 @@ def sc_lineup(c, lt, t, dur):
     d.text((540, 215), "FC STUAT · vuelta de semifinal", 50)
 
 
-def sc_locura(c, lt, t, dur):
-    live_board(c, t)
-    paste(c, title_plate("¡LOCURA!", RED, 70), 220, 400, ease_back(lt / 0.3), rot=-6)
-    last = max([(g, s) for g, s in zip(MARKS["mont"], MONT_SIDE) if t >= g], default=None)
-    if last:
-        u = t - last[0]
-        paste(c, big_text("¡GOL!", 170, YEL if last[1] else (255, 90, 90), 14), 800, 480, ease_back(u / 0.18), rot=-6 + 12 * (len([1 for g in MARKS["mont"] if t >= g]) % 2))
+def sc_goal(c, lt, t, dur, name):
+    live_board(c, t, MINUTE.get(name, ""))
+    paste(c, title_plate(f"MIN {MINUTE.get(name, '')}", NAVY, 50), 190, 400, ease_back(lt / 0.3), rot=-5)
+    s0 = START[name]
+    s1 = s0 + dur
+    for i, (g, o) in enumerate(zip(EV_T, EV_OURS)):
+        if s0 <= g < s1 + 0.01 and t >= g:
+            u = t - g
+            if i == len(EV_T) - 1:
+                paste(c, big_text("¡7-6!", 220, YEL, 16), 540, 520, ease_back(u / 0.25), rot=-5)
+                paste(c, stamp("9 - 8", "GLOBAL", GREEN), 540, 1250, ease_back((u - 0.3) / 0.3), rot=4)
+                confetti(c, u)
+                continue
+            if any(s0 <= g2 < s1 + 0.01 and g < g2 <= t for g2 in EV_T):
+                continue  # a newer goal in this scene is on screen
+            a, b = score_at(t)
+            paste(c, big_text(f"¡{a}-{b}!", 190, YEL if o else (255, 90, 90), 16), 800, 480, ease_back(u / 0.25), rot=-6)
+            paste(c, title_plate(CAPS[i], GREEN if o else (210, 140, 10), 58), 540, 1300, ease_back((u - 0.1) / 0.3), rot=-3)
+            if o:
+                confetti(c, u)
 
 
-def sc_win(c, lt, t, dur):
-    live_board(c, t)
-    if t < MARKS["win"]:
-        paste(c, title_plate("ÚLTIMO MINUTO", RED, 66), 540, 420, ease_back(lt / 0.3), rot=-3)
-        paste(c, big_text("90'", 200, WHITE, 14), 540, 600, 1 + 0.05 * abs(math.sin(lt * 8)))
-    else:
-        u = t - MARKS["win"]
-        paste(c, big_text("¡7-6!", 220, YEL, 16), 540, 520, ease_back(u / 0.25), rot=-5)
-        paste(c, stamp("9 - 8", "GLOBAL", GREEN), 540, 1250, ease_back((u - 0.3) / 0.3), rot=4)
-        confetti(c, u)
+def sc_crowd(c, lt, t, dur):
+    live_board(c, t, MINUTE["crowd"])
+    b = abs(math.sin(lt * 5))
+    paste(c, big_text("¡STUAT!", 150, WHITE, 14), 540, 480, 1 + 0.08 * b, rot=-4)
+    paste(c, big_text("¡STUAT!", 150, YEL, 14), 540, 660, 1 + 0.08 * (1 - b), rot=4)
 
 
 def sc_final(c, lt, t, dur):
@@ -725,7 +762,7 @@ def sc_subs(c, lt, t, dur):
 
 
 SCENE_BG = {n: "night" for n in NAMES}
-FN = {"hook": sc_hook, "reveal": sc_reveal, "lleno": sc_lleno, "lineup": sc_lineup, "locura": sc_locura, "win": sc_win,
+FN = {"hook": sc_hook, "reveal": sc_reveal, "lleno": sc_lleno, "lineup": sc_lineup, "crowd": sc_crowd,
       "final": sc_final, "fiesta": sc_fiesta, "subs": sc_subs}
 
 
@@ -738,12 +775,15 @@ def frame(t):
         c = Image.open(BG3D / f"{int(round(t * FPS)):04d}.jpg").convert("RGB").resize((W * K, H * K), Image.BILINEAR)
     else:
         c = bg(SCENE_BG[name])
-    FN[name](c, lt, t, dur)
-    subtitles(c, t, 1620 if name in ("lineup", "locura", "win") else 1560)
+    if name in FN:
+        FN[name](c, lt, t, dur)
+    else:
+        sc_goal(c, lt, t, dur, name)
+    subtitles(c, t, 1620 if name not in FN or name == "lineup" else 1560)
     img = c.reduce(K)
-    for g in MARKS["mont"] + [MARKS["win"]]:
-        if 0 < t - g < 0.2:
-            k = (g + 0.2 - t) / 0.2
+    for g in EV_T:
+        if 0 < t - g < 0.3:
+            k = (g + 0.3 - t) / 0.3
             img = img.transform((W, H), Image.AFFINE, (1, 0, 12 * k * math.sin(t * 90), 0, 1, 8 * k * math.cos(t * 70)))
     z = 1 + (0 if BG3D else 0.04) * lt / max(dur, 0.1)
     img = img.transform((W, H), Image.AFFINE, (1 / z, 0, W / 2 * (1 - 1 / z), 0, 1 / z, H / 2 * (1 - 1 / z)),

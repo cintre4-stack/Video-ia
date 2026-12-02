@@ -71,12 +71,14 @@ def fr(k, f):
     return L[k][0] + (L[k][1] - L[k][0]) * f
 
 
-cuts = [L[f"s{i:02d}"][0] - 0.12 for i in range(2, 10)]   # reveal lleno lineup locura win final fiesta subs
-MONT = MK.get("mont") or [fr("s05", 0.4 + 0.55 * i / 11) for i in range(12)]
-MONT_SIDE = [1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0]
-WIN = MK.get("win", fr("s06", 0.62))
-a, b = int(cuts[4] * SR), int(WIN * SR)
-music[a:b] *= 0.45                                          # 6-6, last minute
+cuts = [L[f"s{i:02d}"][0] - 0.12 for i in range(2, 19)]   # reveal lleno lineup g1 r1 g2 r2 g3 r34 crowd g45 r56 g6 win final fiesta subs
+EVF = [("s05", 0.62, 1), ("s06", 0.62, 0), ("s07", 0.72, 1), ("s08", 0.45, 0), ("s09", 0.78, 1), ("s10", 0.45, 0),
+       ("s10", 0.82, 0), ("s12", 0.28, 1), ("s12", 0.78, 1), ("s13", 0.32, 0), ("s13", 0.85, 0), ("s14", 0.78, 1),
+       ("s15", 0.62, 1)]
+EV = MK.get("ev") or [{"t": fr(l, f), "ours": o} for l, f, o in EVF]
+WIN = EV[-1]["t"]
+a, b = int(cuts[13] * SR), int(WIN * SR)
+music[a:b] *= 0.45                                          # last minute
 music *= 0.85
 
 # ---------------- sfx
@@ -84,30 +86,40 @@ fx = np.zeros(N, np.float32)
 S = {n: load(SFX / f"{n}.wav") for n in ["whoosh", "ding", "boom", "roar", "kick", "whistle", "crowd", "groan",
                                          "heartbeat", "whistle-final"]}
 for c in cuts:
-    add(fx, S["whoosh"], c - 0.12, 0.5)
+    add(fx, S["whoosh"], c - 0.12, 0.45)
 add(fx, S["roar"], 0.0, 0.5)
 add(fx, S["ding"], 0.7, 0.8)                                        # $14.000
 for i in range(5):
     add(fx, S["boom"], cuts[0] + 0.3 + i * 0.35, 0.35)              # the stands rise
 add(fx, S["roar"], cuts[0] + 1.6, 0.5)
-crowd = S["crowd"][: int((TOTAL - cuts[1]) * SR)]
-add(fx, crowd, cuts[1], 0.45)                                       # full house from here on
+crowd = S["crowd"]
+reps = int(np.ceil((TOTAL - cuts[1]) / (len(crowd) / SR))) + 1
+crowd_bed = np.tile(crowd, reps)[: int((TOTAL - cuts[1]) * SR)]
+add(fx, crowd_bed, cuts[1], 0.42)                                   # full house from here on
 add(fx, S["roar"], cuts[1] + 0.2, 0.6)
 add(fx, S["whistle"], cuts[2] + 0.1, 0.5)
-for g, s in zip(MONT, MONT_SIDE):                                   # goal after goal
-    add(fx, S["kick"], g - 0.22, 0.5)
-    add(fx, S["ding"] if s else S["groan"], g, 0.45 if s else 0.3)
-add(fx, S["heartbeat"], cuts[4], 0.7)
-add(fx, S["kick"], WIN - 0.45, 0.8)
+for e in EV:                                                        # every goal
+    g = e["t"]
+    add(fx, S["kick"], g - 0.45, 0.6)
+    if e["ours"]:
+        add(fx, S["roar"], g, 0.7)
+        add(fx, S["ding"], g, 0.5)
+    else:
+        add(fx, S["boom"], g, 0.45)
+        add(fx, S["groan"], g + 0.05, 0.35)
+add(fx, S["whistle"], cuts[7] + 0.05, 0.4)                          # half time
+add(fx, S["roar"], cuts[8] + 0.2, 0.8)                              # the chant
+add(fx, S["roar"], cuts[8] + 1.4, 0.6)
+add(fx, S["heartbeat"], cuts[12], 0.7)                              # last minute
 add(fx, S["boom"], WIN, 0.8)
-add(fx, S["roar"], WIN, 1.0)                                        # 7-6
-add(fx, S["whistle-final"], cuts[5] + 0.05, 0.5)
+add(fx, S["roar"], WIN + 0.05, 1.0)
+add(fx, S["whistle-final"], cuts[14] + 0.05, 0.5)
 for i in range(6):
-    add(fx, S["boom"], cuts[5] + 0.3 + i * 0.45, 0.3)               # fireworks
-add(fx, S["roar"], cuts[5] + 0.2, 0.8)
+    add(fx, S["boom"], cuts[14] + 0.3 + i * 0.45, 0.3)              # fireworks
+add(fx, S["roar"], cuts[14] + 0.2, 0.8)
 for i in range(5):
-    add(fx, S["boom"], cuts[6] + 0.2 + i * 0.5, 0.25)
-add(fx, S["ding"], cuts[7] + 0.4, 0.6)                              # SUSCRIBIRSE
+    add(fx, S["boom"], cuts[15] + 0.2 + i * 0.5, 0.25)
+add(fx, S["ding"], cuts[16] + 0.4, 0.6)                             # SUSCRIBIRSE
 fx *= 0.55
 
 voice = load(VODIR / "voice.wav")
