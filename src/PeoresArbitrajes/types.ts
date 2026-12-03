@@ -6,6 +6,11 @@ export type MediaEntry = {
   start?: number;
   volume?: number;
   fit?: "cover" | "contain";
+  /** Lower-third name tag over the media. */
+  label?: string;
+  /** Attribution shown on screen (required by CC BY / CC BY-SA). */
+  credit?: string;
+  source?: string;
 };
 
 /** [fraction of the beat 0..1, text]. Words between *asterisks* are highlighted. */

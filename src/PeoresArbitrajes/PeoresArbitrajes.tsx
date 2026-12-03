@@ -63,6 +63,17 @@ const MediaLayer: React.FC<{ m: MediaEntry; dur: number; index: number }> = ({
   };
   return (
     <AbsoluteFill style={{ background: "#000" }}>
+      {m.type === "image" ? (
+        // Photos are often portrait: blurred fill behind, whole photo in front.
+        <AbsoluteFill
+          style={{ scale: "1.15", filter: "blur(40px) brightness(0.45)" }}
+        >
+          <Img
+            src={staticFile(m.file)}
+            style={{ ...style, objectFit: "cover" }}
+          />
+        </AbsoluteFill>
+      ) : null}
       <AbsoluteFill style={{ scale: `${z}`, translate: `${pan}px 0` }}>
         {m.type === "video" ? (
           <Video
@@ -72,7 +83,14 @@ const MediaLayer: React.FC<{ m: MediaEntry; dur: number; index: number }> = ({
             style={style}
           />
         ) : (
-          <Img src={staticFile(m.file)} style={style} />
+          <Img
+            src={staticFile(m.file)}
+            style={{
+              ...style,
+              objectFit: m.fit ?? "contain",
+              filter: "drop-shadow(0 30px 60px rgba(0,0,0,0.7))",
+            }}
+          />
         )}
       </AbsoluteFill>
       <AbsoluteFill
@@ -81,6 +99,44 @@ const MediaLayer: React.FC<{ m: MediaEntry; dur: number; index: number }> = ({
             "linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 25%, transparent 60%, rgba(0,0,0,0.7) 100%)",
         }}
       />
+      {m.label ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 60,
+            bottom: 230,
+            fontFamily: display,
+            fontSize: 64,
+            color: C.white,
+            background: C.red,
+            padding: "6px 30px",
+            borderRadius: 12,
+            rotate: "-2deg",
+            translate: `${interpolate(f, [4, 16], [-700, 0], clamp)}px 0`,
+            ...stroke(4),
+          }}
+        >
+          {m.label}
+        </div>
+      ) : null}
+      {m.credit ? (
+        <div
+          style={{
+            position: "absolute",
+            right: 30,
+            bottom: 22,
+            maxWidth: 820,
+            textAlign: "right",
+            fontFamily: body,
+            fontWeight: 700,
+            fontSize: 20,
+            color: "rgba(255,255,255,0.85)",
+            textShadow: "0 1px 3px #000",
+          }}
+        >
+          {m.credit}
+        </div>
+      ) : null}
     </AbsoluteFill>
   );
 };
