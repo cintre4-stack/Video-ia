@@ -140,7 +140,13 @@ Entre corchetes, los huecos de imagen de cada escena, en el orden en que aparece
   `python3 scripts/voiceover-piper.py <es-carlfm-x-low.onnx> guiones/polemicas-arbitrales.json public/voiceover/polemicas src/Polemicas/voiceover.generated.ts`
   (instalación de Piper en `scripts/generate-voiceover-piper.py`). Si cambias el texto, vuelve a generarla: la duración de cada
   escena se ajusta sola a la voz.
-- Para una voz más natural (ElevenLabs), el guion completo son ~9.000 caracteres.
+- **Voz de Marcos The Agent (ElevenLabs, `eEyWolF7iBpMA65GbtAm`)**: el guion completo son ~8.400 caracteres
+  (créditos). Con un plan que los cubra:
+  `ELEVENLABS_API_KEY=tu_clave npm run polemicas:voz-marcos`
+  Usa `guiones/polemicas-arbitrales-elevenlabs.json` (nombres con su ortografía real), guarda los mp3 en
+  `public/voiceover/polemicas-marcos` y cambia el video a esa voz automáticamente; las escenas se reajustan a la
+  duración de cada frase (el total puede quedar unos segundos por encima o por debajo de 10:00). Si se corta por
+  falta de créditos, vuelve a lanzarlo: continúa donde se quedó. Para volver a Piper, regenera con el comando de arriba.
 - Música: cama de tensión sintetizada con ffmpeg (`public/music/tension-bed.mp3`), sin derechos de terceros.
 - Efectos: `public/sfx` (silbato al inicio, *whoosh* al abrir cada expediente, golpe del sello).
 - Fondo de papel: `python3 scripts/make-paper-texture.py public/polemicas/_ui/papel.jpg [semilla]` (otra semilla = otras arrugas).

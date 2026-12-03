@@ -26,6 +26,7 @@ import {
   type TimedScene,
 } from "./timeline";
 import { H, W } from "./theme";
+import { VOICE_DIR } from "./voiceover.generated";
 import "./theme";
 
 /** Crumpled white paper, breathing very slightly so it doesn't look frozen. */
@@ -170,7 +171,7 @@ export const Polemicas: React.FC = () => {
           <SceneView scene={scene} />
           <Sequence from={scene.lead} layout="none" name={`voz ${scene.voice}`}>
             <Audio
-              src={staticFile(`voiceover/polemicas/${scene.voice}.mp3`)}
+              src={staticFile(`${VOICE_DIR}/${scene.voice}.mp3`)}
               volume={0.95}
             />
           </Sequence>

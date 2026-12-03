@@ -33,7 +33,8 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "polemicas:media": "node scripts/polemicas-media.mjs",
-    "polemicas:render": "node scripts/polemicas-media.mjs && remotion render Polemicas-Arbitrales out/polemicas-arbitrales.mp4"
+    "polemicas:render": "node scripts/polemicas-media.mjs && remotion render Polemicas-Arbitrales out/polemicas-arbitrales.mp4",
+    "polemicas:voz-marcos": "node scripts/voiceover-elevenlabs.mjs guiones/polemicas-arbitrales-elevenlabs.json public/voiceover/polemicas-marcos src/Polemicas/voiceover.generated.ts"
   },
   "allowScripts": {
     "esbuild": false

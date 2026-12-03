@@ -45,3 +45,4 @@ export const VOICE_FRAMES = {
   o01: 430,
   o02: 476,
 } as const;
+export const VOICE_DIR = "voiceover/polemicas";
