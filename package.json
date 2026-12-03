@@ -31,7 +31,9 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "polemicas:media": "node scripts/polemicas-media.mjs",
+    "polemicas:render": "node scripts/polemicas-media.mjs && remotion render Polemicas-Arbitrales out/polemicas-arbitrales.mp4"
   },
   "allowScripts": {
     "esbuild": false
