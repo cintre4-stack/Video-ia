@@ -7,7 +7,8 @@
 // Each slot is a narration line id (see guiones/peores-arbitrajes.json). The
 // first search result with an accepted licence wins. Credits are merged into
 // public/media/config.json ("credit") and listed in public/media/CREDITOS.md.
-// Then run `node scripts/scan-media.mjs` and re-render.
+// Then run `node scripts/scan-media.mjs` and re-render. Re-running skips slots
+// already downloaded. Node needs NODE_USE_ENV_PROXY=1 behind an HTTPS proxy.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const UA = "VideoIA-bot/1.0 (https://github.com/cintre4-stack/Video-ia)";
@@ -73,14 +74,15 @@ const LABELS = {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function api(params, tries = 6) {
+async function api(params, tries = 10) {
   const url = `${API}?${new URLSearchParams({ format: "json", origin: "*", ...params })}`;
   for (let i = 0; i < tries; i++) {
     const res = await fetch(url, { headers: { "User-Agent": UA } });
     if (res.ok) return res.json();
     if (res.status !== 429 && res.status < 500)
       throw new Error(`${res.status} ${url}`);
-    await sleep(5000 * (i + 1));
+    // Commons rate-limits shared cloud IPs; back off up to ~1 minute.
+    await sleep(Math.min(60000, 5000 * 2 ** i));
   }
   throw new Error(`Rate limited: ${url}`);
 }
@@ -138,11 +140,20 @@ const credits = [];
 
 for (const [slot, queries] of Object.entries(SLOTS)) {
   if (only.length && !only.includes(slot)) continue;
+  if (!only.length && config[slot]?.source) {
+    console.log(`${slot}: ya descargada`);
+    continue;
+  }
   let photo = null;
-  for (const q of queries) {
-    photo = await findPhoto(q);
-    if (photo) break;
-    await sleep(1500);
+  try {
+    for (const q of queries) {
+      photo = await findPhoto(q);
+      if (photo) break;
+      await sleep(1500);
+    }
+  } catch (e) {
+    console.log(`${slot}: ${e.message.split(":")[0]}, se reintentará en la próxima ejecución`);
+    continue;
   }
   if (!photo) {
     console.log(`${slot}: sin foto con licencia libre`);
