@@ -70,28 +70,36 @@ const Placeholder: React.FC<{ slot: SlotId }> = ({ slot }) => {
   );
 };
 
-/** Set SHOW_PLACEHOLDERS to true to see the editor's hatched "put X here" boxes instead. */
+/** Set SHOW_PLACEHOLDERS to true to see the editor's hatched "put X here" boxes instead of headline cards. */
 const SHOW_PLACEHOLDERS = false;
 
-const hash = (s: string) =>
-  [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-
 /**
- * Empty slot → reuse a real photo of the same case (or any photo for intro/outro slots).
- * Cases with no photo at all get a newspaper-style clipping with the match data.
+ * Moments with no real photo: a newspaper headline that says exactly what the narration says,
+ * instead of an unrelated picture. [kicker, headline]
  */
-const resolve = (slot: SlotId): string | null => {
-  if (MEDIA[slot]) return slot;
-  const m = /^c(\d)-/.exec(slot);
-  const keys = Object.keys(MEDIA).filter((k) =>
-    m ? k.startsWith(`c${m[1]}-`) : true,
-  );
-  return keys.length ? keys[hash(slot) % keys.length] : null;
+const HEADLINES: Partial<Record<string, [string, string]>> = {
+  "c1-essien": ["MINUTO 9", "ESSIEN: 1-0"],
+  "c1-ovrebo": ["EL ÁRBITRO", "TOM HENNING ØVREBØ"],
+  "c1-penaltis": ["CHELSEA RECLAMA", "4 PENALTIS SIN PITAR"],
+  "c2-totti": ["MINUTO 103", "TOTTI, EXPULSADO POR «SIMULAR»"],
+  "c2-tommasi": ["GOL DE ORO DE TOMMASI", "ANULADO"],
+  "c3-arbitro": ["EL ÁRBITRO", "GAMAL AL-GHANDOUR"],
+  "c3-baraja": ["GOL DE BARAJA", "ANULADO"],
+  "c3-penaltis": ["TANDA DE PENALTIS", "ESPAÑA, ELIMINADA"],
+  "c4-arbitro": ["ÁRBITRO: ALÍ BIN NASSER", "GOL VÁLIDO"],
+  "c5-repeticion": ["EL BALÓN BOTÓ DENTRO", "NO HAY GOL"],
+  "c5-tecnologia": ["DOS AÑOS DESPUÉS", "LLEGA LA TECNOLOGÍA DE GOL"],
+  "c7-knysna": ["5 MILLONES € A IRLANDA", "FRANCIA: MOTÍN Y ELIMINADA"],
+  "c8-copa": ["3-2 Y 4-2", "INGLATERRA, CAMPEONA DEL MUNDO"],
 };
 
 const Clipping: React.FC<{ slot: SlotId }> = ({ slot }) => {
   const m = /^c(\d)-/.exec(slot);
   const c = m ? CASES[Number(m[1]) - 1] : null;
+  const [kicker, headline] = HEADLINES[slot] ?? [
+    c ? c.date.toUpperCase() : "",
+    c ? c.match.toUpperCase() : "¿ROBO?",
+  ];
   return (
     <div
       style={{
@@ -102,28 +110,32 @@ const Clipping: React.FC<{ slot: SlotId }> = ({ slot }) => {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: 20,
-        padding: 60,
+        gap: 26,
+        padding: 70,
         textAlign: "center",
         color: C.ink,
-        borderTop: `14px double ${C.ink}`,
       }}
     >
       {c ? (
-        <>
-          <div style={{ fontFamily: typewriter, fontSize: 34, opacity: 0.7 }}>
-            EXPEDIENTE #{c.n} · {c.date.toUpperCase()}
-          </div>
-          <div style={{ fontFamily: marker, fontSize: 96, lineHeight: 1 }}>
-            {c.match.toUpperCase()}
-          </div>
-          <div style={{ fontFamily: marker, fontSize: 120, color: C.red }}>
-            {c.score}
-          </div>
-        </>
-      ) : (
-        <div style={{ fontFamily: marker, fontSize: 110 }}>¿ROBO?</div>
-      )}
+        <div
+          style={{
+            fontFamily: typewriter,
+            fontSize: 28,
+            opacity: 0.6,
+            borderBottom: `3px double ${C.ink}`,
+            paddingBottom: 12,
+            width: "100%",
+          }}
+        >
+          {c.match.toUpperCase()} · {c.date.slice(-4)}
+        </div>
+      ) : null}
+      <div style={{ fontFamily: typewriter, fontSize: 40, color: C.red }}>
+        {kicker}
+      </div>
+      <div style={{ fontFamily: marker, fontSize: 92, lineHeight: 1.05 }}>
+        {headline}
+      </div>
     </div>
   );
 };
@@ -133,10 +145,9 @@ const Content: React.FC<{ slot: SlotId; frames: number }> = ({
   frames,
 }) => {
   const frame = useCurrentFrame();
-  if (SHOW_PLACEHOLDERS && !MEDIA[slot]) return <Placeholder slot={slot} />;
-  const key = resolve(slot);
-  if (!key) return <Clipping slot={slot} />;
-  const file = MEDIA[key];
+  const file = MEDIA[slot];
+  if (!file)
+    return SHOW_PLACEHOLDERS ? <Placeholder slot={slot} /> : <Clipping slot={slot} />;
   const style: React.CSSProperties = {
     position: "absolute",
     inset: 0,

@@ -1,65 +1,217 @@
 {
   "note": "Huecos de imagen/clip del video Polémicas. Pon cada archivo en public/polemicas/<id>.<ext> (mp4, webm, mov, jpg, jpeg, png o webp) y ejecuta: npm run polemicas:media. 'kind' es solo una sugerencia: cualquier hueco acepta foto o clip.",
   "slots": {
-    "i01-mano": { "kind": "clip", "hint": "Maradona marca con la mano a Shilton (1986)" },
-    "i01-lampard": { "kind": "clip", "hint": "Balón de Lampard bota dentro tras el larguero (2010)" },
-    "i01-moreno": { "kind": "foto", "hint": "Byron Moreno, árbitro, sacando tarjeta (2002)" },
-    "i02-portada": { "kind": "foto", "hint": "Árbitro rodeado de jugadores protestando (cualquier partido de la lista)" },
-    "i03-grada": { "kind": "clip", "hint": "Afición protestando / pitando en la grada" },
-
-    "c1-portada": { "kind": "foto", "hint": "Stamford Bridge o alineaciones Chelsea–Barça, 6 mayo 2009" },
-    "c1-essien": { "kind": "clip", "hint": "Volea de Essien, 1-0 (min 9)" },
-    "c1-ovrebo": { "kind": "foto", "hint": "Primer plano del árbitro Tom Henning Øvrebø" },
-    "c1-penaltis": { "kind": "clip", "hint": "Penaltis no pitados: Abidal–Drogba, mano de Piqué, Alves–Malouda" },
-    "c1-etoo": { "kind": "clip", "hint": "Disparo de Ballack al brazo de Eto'o (descuento)" },
-    "c1-iniesta": { "kind": "clip", "hint": "Gol de Iniesta, min 93 (el 'Iniestazo')" },
-    "c1-ballack": { "kind": "clip", "hint": "Ballack persiguiendo a Øvrebø" },
-    "c1-drogba": { "kind": "clip", "hint": "Drogba gritando a la cámara: 'It's a disgrace!'" },
-
-    "c2-portada": { "kind": "foto", "hint": "Corea del Sur – Italia, Daejeon 2002 (alineaciones / estadio)" },
-    "c2-moreno": { "kind": "foto", "hint": "Byron Moreno en el partido" },
-    "c2-vieri": { "kind": "clip", "hint": "Gol de cabeza de Vieri, 0-1" },
-    "c2-totti": { "kind": "clip", "hint": "Totti cae en el área y Moreno le saca la roja" },
-    "c2-tommasi": { "kind": "clip", "hint": "Gol de oro de Tommasi anulado por fuera de juego" },
-    "c2-ahn": { "kind": "clip", "hint": "Gol de oro de Ahn Jung-hwan, min 117" },
-    "c2-detenido": { "kind": "foto", "hint": "Noticia/portada de la detención de Moreno (2010)" },
-
-    "c3-portada": { "kind": "foto", "hint": "Corea del Sur – España, Gwangju 2002" },
-    "c3-arbitro": { "kind": "foto", "hint": "El árbitro Gamal Al-Ghandour" },
-    "c3-baraja": { "kind": "clip", "hint": "Gol de cabeza de Baraja anulado" },
-    "c3-morientes": { "kind": "clip", "hint": "Centro de Joaquín y gol de Morientes anulado (el balón no sale)" },
-    "c3-penaltis": { "kind": "clip", "hint": "Tanda de penaltis: falla Joaquín, celebra Corea" },
-
-    "c4-portada": { "kind": "foto", "hint": "Argentina – Inglaterra, Estadio Azteca 1986" },
-    "c4-mano": { "kind": "clip", "hint": "La 'Mano de Dios': Maradona y Shilton saltan" },
-    "c4-arbitro": { "kind": "foto", "hint": "Ali Bin Nasser / protestas inglesas" },
-    "c4-golsiglo": { "kind": "clip", "hint": "El gol del siglo de Maradona" },
-
-    "c5-portada": { "kind": "foto", "hint": "Alemania – Inglaterra, Bloemfontein 2010" },
-    "c5-lampard": { "kind": "clip", "hint": "Disparo de Lampard: bota dentro y no es gol" },
-    "c5-repeticion": { "kind": "foto", "hint": "Repetición / foto del balón dentro de la portería" },
-    "c5-blatter": { "kind": "foto", "hint": "Sepp Blatter / tecnología de gol (Hawk-Eye, GoalControl)" },
-
-    "c6-portada": { "kind": "foto", "hint": "Argentina – México, Soccer City 2010" },
-    "c6-tevez": { "kind": "clip", "hint": "Gol de Tévez en fuera de juego clarísimo" },
-    "c6-pantalla": { "kind": "clip", "hint": "Mexicanos protestando a Rosetti / repetición en la pantalla gigante" },
-    "c6-rosetti": { "kind": "foto", "hint": "Roberto Rosetti, árbitro" },
-
-    "c7-portada": { "kind": "foto", "hint": "Francia – Irlanda, Stade de France 2009" },
-    "c7-henry": { "kind": "clip", "hint": "Mano de Henry y gol de Gallas" },
-    "c7-protestas": { "kind": "clip", "hint": "Irlandeses protestando / Henry sentado junto a Dunne" },
-    "c7-knysna": { "kind": "foto", "hint": "Francia en el Mundial 2010 (motín de Knysna)" },
-
-    "c8-portada": { "kind": "foto", "hint": "Final 1966 en Wembley, Inglaterra – Alemania Federal" },
-    "c8-hurst": { "kind": "clip", "hint": "Disparo de Hurst al larguero, bota en la línea" },
-    "c8-bahramov": { "kind": "foto", "hint": "Tofiq Bahramov, juez de línea" },
-    "c8-copa": { "kind": "foto", "hint": "Bobby Moore levantando la Copa del Mundo" },
-    "c8-estadio": { "kind": "foto", "hint": "Estadio Tofiq Bahramov de Bakú / estatua" },
-
-    "o01-lampard": { "kind": "clip", "hint": "Gol fantasma de Lampard (de nuevo) en paralelo con Hurst 1966" },
-    "o02-var": { "kind": "foto", "hint": "Árbitro revisando el VAR en el monitor" },
-
-    "mini-1": { "kind": "foto", "hint": "MINIATURA: la Mano de Dios (Maradona y Shilton en el aire)" },
-    "mini-2": { "kind": "foto", "hint": "MINIATURA: balón de Lampard dentro de la portería" }
+    "i01-mano": {
+      "kind": "clip",
+      "hint": "Maradona marca con la mano a Shilton (1986)"
+    },
+    "i01-lampard": {
+      "kind": "clip",
+      "hint": "Balón de Lampard bota dentro tras el larguero (2010)"
+    },
+    "i01-moreno": {
+      "kind": "foto",
+      "hint": "Byron Moreno, árbitro, sacando tarjeta (2002)"
+    },
+    "i02-portada": {
+      "kind": "foto",
+      "hint": "Árbitro rodeado de jugadores protestando (cualquier partido de la lista)"
+    },
+    "i03-grada": {
+      "kind": "clip",
+      "hint": "Afición protestando / pitando en la grada"
+    },
+    "c1-portada": {
+      "kind": "foto",
+      "hint": "Stamford Bridge o alineaciones Chelsea–Barça, 6 mayo 2009"
+    },
+    "c1-essien": {
+      "kind": "clip",
+      "hint": "Volea de Essien, 1-0 (min 9)"
+    },
+    "c1-ovrebo": {
+      "kind": "foto",
+      "hint": "Primer plano del árbitro Tom Henning Øvrebø"
+    },
+    "c1-penaltis": {
+      "kind": "clip",
+      "hint": "Penaltis no pitados: Abidal–Drogba, mano de Piqué, Alves–Malouda"
+    },
+    "c1-etoo": {
+      "kind": "clip",
+      "hint": "Disparo de Ballack al brazo de Eto'o (descuento)"
+    },
+    "c1-iniesta": {
+      "kind": "clip",
+      "hint": "Gol de Iniesta, min 93 (el 'Iniestazo')"
+    },
+    "c1-ballack": {
+      "kind": "clip",
+      "hint": "Ballack persiguiendo a Øvrebø"
+    },
+    "c1-drogba": {
+      "kind": "clip",
+      "hint": "Drogba gritando a la cámara: 'It's a disgrace!'"
+    },
+    "c2-portada": {
+      "kind": "foto",
+      "hint": "Corea del Sur – Italia, Daejeon 2002 (alineaciones / estadio)"
+    },
+    "c2-moreno": {
+      "kind": "foto",
+      "hint": "Byron Moreno en el partido"
+    },
+    "c2-vieri": {
+      "kind": "clip",
+      "hint": "Gol de cabeza de Vieri, 0-1"
+    },
+    "c2-totti": {
+      "kind": "clip",
+      "hint": "Totti cae en el área y Moreno le saca la roja"
+    },
+    "c2-tommasi": {
+      "kind": "clip",
+      "hint": "Gol de oro de Tommasi anulado por fuera de juego"
+    },
+    "c2-ahn": {
+      "kind": "clip",
+      "hint": "Gol de oro de Ahn Jung-hwan, min 117"
+    },
+    "c2-detenido": {
+      "kind": "foto",
+      "hint": "Noticia/portada de la detención de Moreno (2010)"
+    },
+    "c3-portada": {
+      "kind": "foto",
+      "hint": "Corea del Sur – España, Gwangju 2002"
+    },
+    "c3-arbitro": {
+      "kind": "foto",
+      "hint": "El árbitro Gamal Al-Ghandour"
+    },
+    "c3-baraja": {
+      "kind": "clip",
+      "hint": "Gol de cabeza de Baraja anulado"
+    },
+    "c3-morientes": {
+      "kind": "clip",
+      "hint": "Centro de Joaquín y gol de Morientes anulado (el balón no sale)"
+    },
+    "c3-penaltis": {
+      "kind": "clip",
+      "hint": "Tanda de penaltis: falla Joaquín, celebra Corea"
+    },
+    "c4-portada": {
+      "kind": "foto",
+      "hint": "Argentina – Inglaterra, Estadio Azteca 1986"
+    },
+    "c4-mano": {
+      "kind": "clip",
+      "hint": "La 'Mano de Dios': Maradona y Shilton saltan"
+    },
+    "c4-arbitro": {
+      "kind": "foto",
+      "hint": "Ali Bin Nasser / protestas inglesas"
+    },
+    "c4-golsiglo": {
+      "kind": "clip",
+      "hint": "El gol del siglo de Maradona"
+    },
+    "c5-portada": {
+      "kind": "foto",
+      "hint": "Alemania – Inglaterra, Bloemfontein 2010"
+    },
+    "c5-lampard": {
+      "kind": "clip",
+      "hint": "Disparo de Lampard: bota dentro y no es gol"
+    },
+    "c5-repeticion": {
+      "kind": "foto",
+      "hint": "Repetición / foto del balón dentro de la portería"
+    },
+    "c5-blatter": {
+      "kind": "foto",
+      "hint": "Sepp Blatter / tecnología de gol (Hawk-Eye, GoalControl)"
+    },
+    "c6-portada": {
+      "kind": "foto",
+      "hint": "Argentina – México, Soccer City 2010"
+    },
+    "c6-tevez": {
+      "kind": "clip",
+      "hint": "Gol de Tévez en fuera de juego clarísimo"
+    },
+    "c6-pantalla": {
+      "kind": "clip",
+      "hint": "Mexicanos protestando a Rosetti / repetición en la pantalla gigante"
+    },
+    "c6-rosetti": {
+      "kind": "foto",
+      "hint": "Roberto Rosetti, árbitro"
+    },
+    "c7-portada": {
+      "kind": "foto",
+      "hint": "Francia – Irlanda, Stade de France 2009"
+    },
+    "c7-henry": {
+      "kind": "clip",
+      "hint": "Mano de Henry y gol de Gallas"
+    },
+    "c7-protestas": {
+      "kind": "clip",
+      "hint": "Irlandeses protestando / Henry sentado junto a Dunne"
+    },
+    "c7-knysna": {
+      "kind": "foto",
+      "hint": "Francia en el Mundial 2010 (motín de Knysna)"
+    },
+    "c8-portada": {
+      "kind": "foto",
+      "hint": "Final 1966 en Wembley, Inglaterra – Alemania Federal"
+    },
+    "c8-hurst": {
+      "kind": "clip",
+      "hint": "Disparo de Hurst al larguero, bota en la línea"
+    },
+    "c8-bahramov": {
+      "kind": "foto",
+      "hint": "Tofiq Bahramov, juez de línea"
+    },
+    "c8-copa": {
+      "kind": "foto",
+      "hint": "Bobby Moore levantando la Copa del Mundo"
+    },
+    "c8-estadio": {
+      "kind": "foto",
+      "hint": "Estadio Tofiq Bahramov de Bakú / estatua"
+    },
+    "o01-lampard": {
+      "kind": "clip",
+      "hint": "Gol fantasma de Lampard (de nuevo) en paralelo con Hurst 1966"
+    },
+    "o02-var": {
+      "kind": "foto",
+      "hint": "Árbitro revisando el VAR en el monitor"
+    },
+    "mini-1": {
+      "kind": "foto",
+      "hint": "MINIATURA: la Mano de Dios (Maradona y Shilton en el aire)"
+    },
+    "mini-2": {
+      "kind": "foto",
+      "hint": "MINIATURA: balón de Lampard dentro de la portería"
+    },
+    "c4-regate": {
+      "kind": "foto",
+      "hint": "Maradona regatea a Shilton (gol del siglo)"
+    },
+    "c5-tecnologia": {
+      "kind": "foto",
+      "hint": "Tecnología de gol / sensor en la portería"
+    },
+    "c1-acoso": {
+      "kind": "foto",
+      "hint": "Jugadores del Chelsea rodean y persiguen al árbitro"
+    }
   }
 }

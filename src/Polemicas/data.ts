@@ -174,7 +174,7 @@ export const SCENES: Scene[] = [
   },
   {
     voice: "c1e",
-    media: ["c1-ballack", "c1-drogba"],
+    media: ["c1-acoso", "c1-drogba"],
     notes: [
       { text: '"It\'s a disgrace!"', big: true },
       { text: "Amenazas de muerte al árbitro", red: true },
@@ -265,7 +265,7 @@ export const SCENES: Scene[] = [
   },
   {
     voice: "c4d",
-    media: ["c4-golsiglo"],
+    media: ["c4-golsiglo", "c4-regate"],
     notes: [
       { text: "Min 55' · Gol del siglo" },
       { text: '"La mano de Dios"', red: true, big: true },
@@ -286,7 +286,7 @@ export const SCENES: Scene[] = [
   },
   {
     voice: "c5c",
-    media: ["c5-repeticion"],
+    media: ["c5-blatter"],
     notes: [
       { text: "Debió ser 2-2" },
       { text: "Final: 4-1", red: true, big: true },
@@ -295,7 +295,7 @@ export const SCENES: Scene[] = [
   },
   {
     voice: "c5d",
-    media: ["c5-blatter"],
+    media: ["c5-tecnologia"],
     notes: [
       { text: "2012: tecnología de gol" },
       { text: "Ese mismo día...", red: true },
