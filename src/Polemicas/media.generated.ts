@@ -28,5 +28,13 @@ export const MEDIA: Record<string, MediaFile> = {
   "i03-grada": {
     "src": "polemicas/i03-grada.jpg",
     "type": "image"
+  },
+  "mini-1": {
+    "src": "polemicas/mini-1.jpg",
+    "type": "image"
+  },
+  "mini-2": {
+    "src": "polemicas/mini-2.jpg",
+    "type": "image"
   }
 };

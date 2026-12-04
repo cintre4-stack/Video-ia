@@ -8,7 +8,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { SLOTS, type SlotId } from "./data";
+import { CASES, SLOTS, type SlotId } from "./data";
 import { MEDIA } from "./media.generated";
 import { C, typewriter, marker } from "./theme";
 
@@ -70,13 +70,73 @@ const Placeholder: React.FC<{ slot: SlotId }> = ({ slot }) => {
   );
 };
 
+/** Set SHOW_PLACEHOLDERS to true to see the editor's hatched "put X here" boxes instead. */
+const SHOW_PLACEHOLDERS = false;
+
+const hash = (s: string) =>
+  [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+/**
+ * Empty slot → reuse a real photo of the same case (or any photo for intro/outro slots).
+ * Cases with no photo at all get a newspaper-style clipping with the match data.
+ */
+const resolve = (slot: SlotId): string | null => {
+  if (MEDIA[slot]) return slot;
+  const m = /^c(\d)-/.exec(slot);
+  const keys = Object.keys(MEDIA).filter((k) =>
+    m ? k.startsWith(`c${m[1]}-`) : true,
+  );
+  return keys.length ? keys[hash(slot) % keys.length] : null;
+};
+
+const Clipping: React.FC<{ slot: SlotId }> = ({ slot }) => {
+  const m = /^c(\d)-/.exec(slot);
+  const c = m ? CASES[Number(m[1]) - 1] : null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        background: "#F4F0E6",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 20,
+        padding: 60,
+        textAlign: "center",
+        color: C.ink,
+        borderTop: `14px double ${C.ink}`,
+      }}
+    >
+      {c ? (
+        <>
+          <div style={{ fontFamily: typewriter, fontSize: 34, opacity: 0.7 }}>
+            EXPEDIENTE #{c.n} · {c.date.toUpperCase()}
+          </div>
+          <div style={{ fontFamily: marker, fontSize: 96, lineHeight: 1 }}>
+            {c.match.toUpperCase()}
+          </div>
+          <div style={{ fontFamily: marker, fontSize: 120, color: C.red }}>
+            {c.score}
+          </div>
+        </>
+      ) : (
+        <div style={{ fontFamily: marker, fontSize: 110 }}>¿ROBO?</div>
+      )}
+    </div>
+  );
+};
+
 const Content: React.FC<{ slot: SlotId; frames: number }> = ({
   slot,
   frames,
 }) => {
   const frame = useCurrentFrame();
-  const file = MEDIA[slot];
-  if (!file) return <Placeholder slot={slot} />;
+  if (SHOW_PLACEHOLDERS && !MEDIA[slot]) return <Placeholder slot={slot} />;
+  const key = resolve(slot);
+  if (!key) return <Clipping slot={slot} />;
+  const file = MEDIA[key];
   const style: React.CSSProperties = {
     position: "absolute",
     inset: 0,
