@@ -24,7 +24,7 @@ def load(path):
 
 
 def add(buf, clip, t, gain):
-    i = int(t * SR)
+    i = max(0, int(t * SR))
     if i >= len(buf):
         return
     clip = clip[: len(buf) - i]
