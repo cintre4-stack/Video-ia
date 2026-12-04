@@ -514,12 +514,12 @@ def confetti(canvas, lt):
 
 # ---------------------------------------------------------------- subtitles (word by word, Part 1 style)
 SUBS = {  # (text, weight) chunks; the weight is roughly the seconds each chunk is spoken, pauses included
-    "s01": [("¡*ALTO!*", 0.9), ("La *FINAL* ya se jugó...", 1.6), ("pero todavía *NO* la vas a *VER.*", 2.0)],
-    "s02": [("Antes, una *SORPRESA:*", 1.4), ("¡subimos nuestro *PRIMER* *VIDEO* *LARGO!*", 2.2)],
+    "s01": [("¡*ALTO!*", 1.1), ("La *FINAL* ya se jugó...", 2.0), ("pero todavía *NO* la vas a *VER.*", 1.85)],
+    "s02": [("Antes, una *SORPRESA:*", 1.7), ("¡subimos nuestro *PRIMER* *VIDEO* *LARGO!*", 1.93)],
     "s03": [("Y lo narra mi primo... ¡*PAULO!*", 1)],
-    "s04": [("Es sobre las *MAYORES* *POLÉMICAS* *ARBITRALES...*", 1.9), ("¡de la *HISTORIA!*", 0.9)],
-    "s05": [("Pero *OJO...*", 0.8), ("el short de la *FINAL* *NO* *SALE...*", 1.4)],
-    "s06": [("hasta que el video largo llegue a...", 1.3), ("¡*100* *LIKES!*", 0.8)],
+    "s04": [("Es sobre las *MAYORES* *POLÉMICAS* *ARBITRALES...*", 2.7), ("¡de la *HISTORIA!*", 0.97)],
+    "s05": [("Pero *OJO...*", 1.12), ("el short de la *FINAL* *NO* *SALE...*", 1.77)],
+    "s06": [("hasta que el video largo llegue a...", 2.37), ("¡*100* *LIKES!*", 0.98)],
     "s07": [("¡Corre a *VERLO,*", 0.8), ("dale *LIKE* y *COMENTA* *YA!*", 1.3)],
 }
 SUBSZ = 64
