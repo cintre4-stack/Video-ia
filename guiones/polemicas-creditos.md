@@ -69,3 +69,12 @@ Pega esto en la descripción de YouTube. Las licencias CC BY y CC BY-SA exigen c
 - c5-blatter: Sepp Blatter (2009).jpg (CC BY 3.0 br)
 - c8-estadio: Tofiq Bahramov Stadium Qarabağ Internazionale.jpg (CC BY-SA 4.0)
 - c8-bahramov: Tofiq Bahramov.jpg (CC BY-SA 3.0 nl)
+
+## Imágenes de Wikipedia en inglés (uso legítimo / fair use)
+
+```
+"Ghost Goal World Cup 1966.jpg" — Wikipedia (en) — uso legítimo — https://en.wikipedia.org/wiki/File:Ghost_Goal_World_Cup_1966.jpg
+"Bobby Charlton holding the Jules Rimet trophy after winning the 1966 FIFA World Cup with England.png" — Wikipedia (en) — uso legítimo — https://en.wikipedia.org/wiki/File:Bobby_Charlton_holding_the_Jules_Rimet_trophy_after_winning_the_1966_FIFA_World_Cup_with_England.png
+```
+
+Hueco → archivo: c8-hurst (gol fantasma), c8-copa (Charlton con la Copa).
