@@ -1,0 +1,16 @@
+{
+  "title": "Short Vice City · Capitulo 1 (resumen narrado, estilo muñeco cabezón)",
+  "note": "Texto para Piper: nombres en ingles escritos tal como suenan en espanol. Subtitulos en src/ShortViceCity/timeline.ts.",
+  "lines": [
+    ["s01", "Quince años en prisión. Y en su primer día de libertad, lo pierde todo."],
+    ["s02", "Mil novecientos ochenta y seis. Tomi Verchéti sale de la cárcel."],
+    ["s03", "Su jefe, Soni Foreli, lo manda a Váis Siti. Sol, palmeras, y un negocio muy sucio."],
+    ["s04", "Tomi llega con su abogado, Ken Róusenberg, y una maleta llena de dinero."],
+    ["s05", "Pero en mitad del trato... ¡emboscada! Disparos por todas partes."],
+    ["s06", "Tomi escapa con vida. Pero el dinero y la mercancía, desaparecen."],
+    ["s07", "Entonces suena el teléfono. Es Soni. Y está furioso. Quiere su dinero de vuelta."],
+    ["s08", "Solo, en una ciudad que no conoce, Tomi jura encontrar a los traidores."],
+    ["s09", "¿Quién le tendió la trampa? ¡Sígueme para la parte dos!"]
+  ],
+  "speed": { "s05": 0.85, "s09": 0.88 }
+}
