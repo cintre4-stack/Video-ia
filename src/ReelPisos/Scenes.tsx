@@ -6,6 +6,7 @@ import { blinking, camAt, idle, lerp, walk } from "../ReelPueblo/Scenes";
 import { C, font } from "../ReelPueblo/theme";
 import { Billboard, Cam, G, Stage3D } from "../ReelPueblo/three";
 import { Lamp, Plaza, Sidewalk, Sky, Tree } from "../ReelPueblo/Town";
+import { Birds, TownDressing } from "./Decor";
 import { Cheque, Clouds3D, Confetti, fmt, PlusOne, Stage, Tower, towerHeight } from "./Props";
 import { INTRO_POP, LEAD, MONTAGE_START, RACE_START, SPACE_POP, WIN_AT } from "./timeline";
 import { VOICE_CAPTIONS } from "./voiceover.generated";
@@ -86,9 +87,12 @@ const Street: React.FC<{
   chuyRoof?: React.ReactNode;
   /** How far the two tower counters are pushed apart (left / right). */
   spreadLabels?: number;
-}> = ({ my, chuy, myShake = 0, chuyShake = 0, labels = "none", labelSize = 110, myLabel, chuyLabel, neighbourBonus = 0, myRoof, chuyRoof, spreadLabels = 0 }) => (
+  /** Passers-by on the sidewalk (off for close shots, so nobody walks through the frame). */
+  people?: boolean;
+}> = ({ my, chuy, myShake = 0, chuyShake = 0, labels = "none", labelSize = 110, myLabel, chuyLabel, neighbourBonus = 0, myRoof, chuyRoof, spreadLabels = 0, people = true }) => (
   <>
     <Plaza w={9000} d={7000} />
+    <TownDressing people={people} />
     <Sidewalk w={9000} d={240} z={HZ + 260} />
     {NEIGHBOURS.map((n, i) => {
       const fl = n.floors + (i === 0 ? neighbourBonus : 0);
@@ -143,6 +147,7 @@ const Shot: React.FC<{ cam: Cam; children: React.ReactNode; sky?: "day" | "sunse
   return (
     <AbsoluteFill>
       <Sky variant={sky} shift={t * 0.6 - cam.yaw * 12} />
+      <Birds />
       <Stage3D cam={cam}>{children}</Stage3D>
       <Grade />
     </AbsoluteFill>
@@ -197,7 +202,7 @@ export const ShotChuy: React.FC<{ frames: number }> = ({ frames }) => {
   };
   return (
     <Shot cam={cam}>
-      <Street my={1} chuy={50000} chuyLabel={pisos(50000, 190, { appearAt: chunkAt("s02", 5) })} />
+      <Street my={1} chuy={50000} people={false} chuyLabel={pisos(50000, 190, { appearAt: chunkAt("s02", 5) })} />
       <Blocky
         x={CHUY_X - 60}
         z={HZ + 230}
@@ -215,7 +220,7 @@ export const ShotMe: React.FC<{ frames: number }> = ({ frames }) => {
   const lbl = chunkAt("s03", 3);
   return (
     <Shot cam={cam}>
-      <Street my={1} chuy={50000} myLabel={pisos(1, 120, { appearAt: lbl })} />
+      <Street my={1} chuy={50000} people={false} myLabel={pisos(1, 120, { appearAt: lbl })} />
       <Blocky x={MY_X} z={HZ + 230} look={ME} pose={{ ...idle(f), headPitch: 8 }} face={blinking(f, "sad", 20)} />
     </Shot>
   );
@@ -264,7 +269,7 @@ export const ShotMayor: React.FC<{ frames: number }> = ({ frames }) => {
   const cheque = interpolate(f, [chunkAt("s05", 4) - 2, chunkAt("s05", 4) + 6, chunkAt("s05", 4) + 10], [0, 1.15, 1], clamp);
   return (
     <Shot cam={cam}>
-      <Street my={1} chuy={50000} />
+      <Street my={1} chuy={50000} people={false} />
       <StageScene f={f} mayorWave={wave} cheque={cheque} crowd={false} />
     </Shot>
   );
@@ -278,7 +283,7 @@ export const ShotDecide: React.FC<{ frames: number }> = ({ frames }) => {
   const z = HZ + 230 - Math.max(0, f - go - 8) * 7;
   return (
     <Shot cam={cam}>
-      <Street my={1} chuy={50000} />
+      <Street my={1} chuy={50000} people={false} />
       <Blocky
         x={MY_X}
         z={Math.max(HZ + 130, z)}
@@ -333,7 +338,7 @@ export const ShotDare: React.FC<{ frames: number }> = ({ frames }) => {
   const point = lerp(f, [chunkAt("s09", 0), chunkAt("s09", 0) + 8], [0, 1]);
   return (
     <Shot cam={cam}>
-      <Street my={50000} chuy={50000} />
+      <Street my={50000} chuy={50000} people={false} />
       <Blocky x={170} z={HZ + 260} ry={60} look={ME} pose={idle(f)} face={blinking(f, "surprised")} />
       <Blocky
         x={520}
@@ -431,7 +436,7 @@ export const ShotWin: React.FC<{ frames: number }> = () => {
   return (
     <>
       <Shot cam={cam}>
-        <Street my={67000} chuy={66999} />
+        <Street my={67000} chuy={66999} people={false} />
         <Blocky x={-250} z={HZ + 300} look={ME} pose={{ ...idle(f), liftR: 150 + Math.sin(f / 3) * 15, liftL: 150 - Math.sin(f / 3) * 15, bob: -Math.abs(Math.sin(f / 4)) * 10 }} face="grin" />
         <Blocky x={420} z={HZ + 290} ry={-25} look={MAYOR} pose={idle(f)} face="happy" />
         <G x={60} y={-260} z={HZ + 330}>
