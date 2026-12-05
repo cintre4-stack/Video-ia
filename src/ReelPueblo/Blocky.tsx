@@ -17,13 +17,15 @@ export type Look = {
   shoes?: string;
   hair?: "short" | "long" | "bun" | "pigtails" | "sides" | "none";
   hairColor?: string;
-  hat?: "chef" | "flatcap" | "bow" | "sunhat" | "none";
+  hat?: "chef" | "flatcap" | "bow" | "sunhat" | "cap" | "tophat" | "none";
   hatColor?: string;
   glasses?: boolean;
   mustache?: string;
   blush?: boolean;
   apron?: string;
   brows?: string;
+  /** Diagonal sash across the chest, with a word on it. */
+  sash?: { color: string; text: string };
 };
 
 export type Pose = {
@@ -205,6 +207,21 @@ const Hat: React.FC<{ look: Look }> = ({ look }) => {
           <Box w={H.w + 70} h={6} d={H.d + 70} y={top + 2} color={c} radius={40} />
         </>
       );
+    case "cap":
+      return (
+        <>
+          <Box w={H.w + 8} h={20} d={H.d + 8} y={top - 6} color={c} />
+          <Box w={H.w - 4} h={6} d={40} y={top + 4} z={H.d / 2 + 20} color={c} />
+        </>
+      );
+    case "tophat":
+      return (
+        <>
+          <Box w={H.w + 50} h={8} d={H.d + 50} y={top - 2} color={c} radius={30} />
+          <Box w={H.w - 4} h={14} d={H.d - 4} y={top - 13} color={look.sash?.color ?? "#C9A23A"} />
+          <Box w={H.w - 4} h={70} d={H.d - 4} y={top - 55} color={c} />
+        </>
+      );
     case "bow":
       return (
         <>
@@ -269,6 +286,37 @@ export const Blocky: React.FC<{
         <G rx={pose.lean ?? 0}>
           <Box w={T.w} h={T.h} d={T.d} y={-T.h / 2} color={look.shirt} />
           {look.apron ? <Box w={T.w - 20} h={T.h - 18} d={4} y={-T.h / 2 + 9} z={T.d / 2 + 2} color={look.apron} /> : null}
+          {look.sash ? (
+            <G y={-T.h / 2} z={T.d / 2 + 3} rz={-38}>
+              <Box
+                w={26}
+                h={150}
+                d={4}
+                color={look.sash.color}
+                content={{
+                  front: (
+                    <div
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        writingMode: "vertical-rl",
+                        fontFamily: "Nunito, sans-serif",
+                        fontWeight: 900,
+                        fontSize: 15,
+                        color: "#FFFFFF",
+                        letterSpacing: 1,
+                      }}
+                    >
+                      {look.sash.text}
+                    </div>
+                  ),
+                }}
+              />
+            </G>
+          ) : null}
           {arm(-1, pose.armL ?? 0, pose.liftL ?? 0, holdL)}
           {arm(1, pose.armR ?? 0, pose.liftR ?? 0, holdR)}
           <G y={-T.h - 4} ry={pose.headYaw ?? 0} rx={pose.headPitch ?? 0}>
@@ -286,7 +334,7 @@ export const Blocky: React.FC<{
             </G>
           </G>
           {counter ? (
-            <Billboard y={-T.h - H.h - (look.hat === "chef" ? 150 : 110)}>
+            <Billboard y={-T.h - H.h - (look.hat === "chef" || look.hat === "tophat" ? 150 : 110)}>
               <Counter {...counter} />
             </Billboard>
           ) : null}

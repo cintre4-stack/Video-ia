@@ -1,6 +1,8 @@
 import { Composition, Folder } from "remotion";
 import { ReelAnfield } from "./ReelAnfield/ReelAnfield";
 import { REEL_ANFIELD_FRAMES } from "./ReelAnfield/timeline";
+import { ReelPisos } from "./ReelPisos/ReelPisos";
+import { REEL_PISOS_FRAMES } from "./ReelPisos/timeline";
 import { ReelPueblo } from "./ReelPueblo/ReelPueblo";
 import { REEL_PUEBLO_FRAMES } from "./ReelPueblo/timeline";
 import { Reel9320 } from "./Reel9320/Reel9320";
@@ -29,6 +31,14 @@ export const RemotionRoot: React.FC = () => {
         id="Reel-Pueblo-Numero"
         component={ReelPueblo}
         durationInFrames={REEL_PUEBLO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Reel-Pisos-Don-Chuy"
+        component={ReelPisos}
+        durationInFrames={REEL_PISOS_FRAMES}
         fps={30}
         width={1080}
         height={1920}

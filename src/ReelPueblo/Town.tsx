@@ -192,7 +192,7 @@ const Windows: React.FC<{ w: number; h: number; cols: number; rows: number; door
 };
 
 /** Gable roof (ridge along x). */
-const Roof: React.FC<{ w: number; d: number; rise: number; color: string; wall: string }> = ({ w, d, rise, color, wall }) => {
+export const Roof: React.FC<{ w: number; d: number; rise: number; color: string; wall: string }> = ({ w, d, rise, color, wall }) => {
   const half = d / 2 + 18;
   const len = Math.hypot(half, rise);
   const ang = (Math.atan2(rise, half) * 180) / Math.PI;

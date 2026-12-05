@@ -14,7 +14,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.bezier(0.45, 0, 0.25, 1);
 
 /** Interpolate between two camera states over a frame range. */
-const camAt = (frame: number, range: [number, number], a: Cam, b: Partial<Cam>): Cam => {
+export const camAt = (frame: number, range: [number, number], a: Cam, b: Partial<Cam>): Cam => {
   const t = interpolate(frame, range, [0, 1], { ...clamp, easing: ease });
   const out = { ...a };
   (Object.keys(b) as (keyof Cam)[]).forEach((k) => {
@@ -24,18 +24,18 @@ const camAt = (frame: number, range: [number, number], a: Cam, b: Partial<Cam>):
   return out;
 };
 
-const lerp = (frame: number, range: number[], values: number[]) =>
+export const lerp = (frame: number, range: number[], values: number[]) =>
   interpolate(frame, range, values, { ...clamp, easing: ease });
 
 /** Walk cycle pose for a given frame. */
-const walk = (f: number, speed = 0.32, amp = 30): Pose => {
+export const walk = (f: number, speed = 0.32, amp = 30): Pose => {
   const s = Math.sin(f * speed);
   return { legL: s * amp, legR: -s * amp, armL: -s * amp * 0.8, armR: s * amp * 0.8, bob: -Math.abs(Math.cos(f * speed)) * 5 };
 };
 
 /** Idle breathing + the odd blink. */
-const idle = (f: number, seed = 0): Pose => ({ bob: Math.sin((f + seed) / 12) * 1.5, armL: Math.sin((f + seed) / 15) * 2, armR: -Math.sin((f + seed) / 15) * 2 });
-const blinking = (f: number, e: React.ComponentProps<typeof Blocky>["face"], seed = 0) =>
+export const idle = (f: number, seed = 0): Pose => ({ bob: Math.sin((f + seed) / 12) * 1.5, armL: Math.sin((f + seed) / 15) * 2, armR: -Math.sin((f + seed) / 15) * 2 });
+export const blinking = (f: number, e: React.ComponentProps<typeof Blocky>["face"], seed = 0) =>
   (f + seed) % 70 < 3 ? "blink" : e;
 
 /** Local frame where a caption chunk of a line starts (line placed at LEAD). */
@@ -129,7 +129,7 @@ const Shot: React.FC<{ cam: Cam; evening?: boolean; children: React.ReactNode }>
 };
 
 /** Hearts drifting up in 3D around a point. */
-const FloatingHearts: React.FC<{ x: number; y: number; z: number; n?: number; spread?: number; size?: number }> = ({
+export const FloatingHearts: React.FC<{ x: number; y: number; z: number; n?: number; spread?: number; size?: number }> = ({
   x,
   y,
   z,

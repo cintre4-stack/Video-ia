@@ -40,7 +40,9 @@ export const Counter: React.FC<{
   hearts?: boolean;
   /** Frame at which it appears (pops in). */
   appearAt?: number;
-}> = ({ value, from, changeAt = 0, size = 84, hearts = false, appearAt }) => {
+  /** Text after the number, smaller (e.g. "pisos"). */
+  suffix?: string;
+}> = ({ value, from, changeAt = 0, size = 84, hearts = false, appearAt, suffix }) => {
   const frame = useCurrentFrame();
   const changed = from === undefined || frame >= changeAt;
   const shown = changed ? value : from;
@@ -58,6 +60,7 @@ export const Counter: React.FC<{
     <div style={{ position: "relative", transform: `translateY(${float}px) scale(${pop * enter})` }}>
       <div style={{ ...outlined(size * 0.16), fontSize: size, textShadow: `0 ${size * 0.06}px 0 rgba(0,0,0,0.25)` }}>
         {shown}
+        {suffix ? <span style={{ fontSize: size * 0.55, marginLeft: size * 0.15 }}>{suffix}</span> : null}
       </div>
       {hearts
         ? [-1, 1].map((s) => (
