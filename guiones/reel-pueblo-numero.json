@@ -1,0 +1,68 @@
+{
+  "title": "Reel Pueblo de bloques · El número del cariño",
+  "note": "Historia original. '|' separa los trozos de subtítulo que salen de uno en uno (estilo palabra a palabra).",
+  "lines": [
+    [
+      "s01",
+      "En este pueblo, | todo el mundo | tiene un número | encima | de la cabeza."
+    ],
+    [
+      "s02",
+      "Es el número | de personas | que te quieren | de verdad."
+    ],
+    [
+      "s03",
+      "El panadero | tiene | ochenta y siete."
+    ],
+    [
+      "s04",
+      "La maestra, | doscientos doce."
+    ],
+    [
+      "s05a",
+      "Pero el señor | del banco..."
+    ],
+    [
+      "s05b",
+      "tiene | un cero."
+    ],
+    [
+      "s06",
+      "Lleva | treinta años | sin hablar | con nadie."
+    ],
+    [
+      "s07",
+      "Un día, | una niña | se sienta | a su lado."
+    ],
+    [
+      "s08",
+      "No dice nada. | Solo le da | la mitad | de su bocadillo."
+    ],
+    [
+      "s09a",
+      "Y el cero..."
+    ],
+    [
+      "s09b",
+      "se convierte | en un uno."
+    ],
+    [
+      "s10a",
+      "Pero lo mejor | es que la niña, | que solo tenía | a su abuela..."
+    ],
+    [
+      "s10b",
+      "ahora | tiene dos."
+    ],
+    [
+      "s11",
+      "¿Cuántas personas | tendrías tú | encima? | Te leo | en comentarios."
+    ]
+  ],
+  "speed": {
+    "s05b": 1.2,
+    "s09a": 1.2,
+    "s10b": 1.15
+  },
+  "default_speed": 1.08
+}
