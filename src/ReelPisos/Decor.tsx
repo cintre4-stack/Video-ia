@@ -178,7 +178,7 @@ export const Passers: React.FC = () => {
     { z: 600, dir: 1, start: -400 },
     { z: 700, dir: -1, start: 2300 },
     { z: -1250, dir: 1, start: -900 },
-    { z: 1350, dir: -1, start: 600 },
+    { z: 780, dir: -1, start: 600 },
   ];
   const span = 5600;
   return (
