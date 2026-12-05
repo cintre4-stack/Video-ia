@@ -4,7 +4,7 @@ import { fade } from "@remotion/transitions/fade";
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, staticFile, useVideoConfig } from "remotion";
 import { Badge } from "./Parts";
 import { VhsOverlay } from "./Vapor";
 import {
@@ -18,7 +18,7 @@ import {
   SceneSalida,
   SceneTelefono,
 } from "./Scenes";
-import { SCENES, T, VOICE_LEAD, VOICE_WINDOWS } from "./timeline";
+import { NARRATION_FILE, SCENES, T, VOICE_WINDOWS } from "./timeline";
 
 const COMPONENTS: Record<string, React.FC> = {
   hook: SceneHook,
@@ -71,9 +71,6 @@ export const ShortViceCity: React.FC = () => {
           const seq = (
             <TransitionSeries.Sequence key={s.key} name={`${i + 1} ${s.key}`} durationInFrames={s.frames}>
               <Comp />
-              <Sequence name={`Voz ${s.line}`} from={VOICE_LEAD} layout="none">
-                <Audio src={staticFile(`voiceover/vicecity/${s.line}.mp3`)} volume={1} />
-              </Sequence>
             </TransitionSeries.Sequence>
           );
           return i < SCENES.length - 1
@@ -88,6 +85,7 @@ export const ShortViceCity: React.FC = () => {
             : [seq];
         })}
       </TransitionSeries>
+      <Audio name="Narración" src={staticFile(NARRATION_FILE)} volume={1} />
       <Badge />
       <VhsOverlay />
       <Audio name="Música de fondo" src={staticFile("music/vicecity-fondo.mp3")} volume={(f) => musicVolume(f, durationInFrames)} />

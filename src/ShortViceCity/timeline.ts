@@ -1,39 +1,58 @@
-import { VOICE_FRAMES } from "./voiceover.generated";
-
-export const VOICE_LEAD = 6;
-const VOICE_TAIL = 12;
+export const FPS = 30;
 export const T = 8;
 
-export type LineId = keyof typeof VOICE_FRAMES;
+/** Narración única (ElevenLabs, aportada por el usuario) y tramos de voz [inicio, fin] en segundos. */
+export const NARRATION_FILE = "voiceover/vicecity/narracion.mp3";
+export const NARRATION_SECONDS = 43.546;
+export const LINE_TIMES = {
+  s01: [0, 4.768],
+  s02: [5.265, 9.103],
+  s03: [9.455, 15.914],
+  s04: [16.35, 20.525],
+  s05: [20.881, 23.142],
+  s06: [23.445, 29.26],
+  s07: [29.713, 35.324],
+  s08: [35.681, 39.95],
+  s09: [40.273, 43.546],
+} as const;
 
-const fit = (base: number, id: LineId) => Math.max(base, VOICE_LEAD + VOICE_FRAMES[id] + VOICE_TAIL);
+export type LineId = keyof typeof LINE_TIMES;
+const IDS = Object.keys(LINE_TIMES) as LineId[];
+const KEYS = ["hook", "salida", "ciudad", "maleta", "emboscada", "huida", "telefono", "promesa", "cta"];
 
-/** Escenas en orden: id de la línea de voz y duración en frames. */
-export const SCENES: { key: string; line: LineId; frames: number }[] = [
-  { key: "hook", line: "s01", frames: fit(120, "s01") },
-  { key: "salida", line: "s02", frames: fit(110, "s02") },
-  { key: "ciudad", line: "s03", frames: fit(150, "s03") },
-  { key: "maleta", line: "s04", frames: fit(120, "s04") },
-  { key: "emboscada", line: "s05", frames: fit(110, "s05") },
-  { key: "huida", line: "s06", frames: fit(120, "s06") },
-  { key: "telefono", line: "s07", frames: fit(150, "s07") },
-  { key: "promesa", line: "s08", frames: fit(120, "s08") },
-  { key: "cta", line: "s09", frames: fit(90, "s09") + 45 },
-];
+/** Cada escena empieza en la pausa que precede a su frase, para que imagen y voz coincidan. */
+const boundary = (i: number) =>
+  i === 0 ? 0 : (LINE_TIMES[IDS[i - 1]][1] + LINE_TIMES[IDS[i]][0]) / 2;
+const TAIL_FRAMES = 24;
+const END = Math.round(NARRATION_SECONDS * FPS) + TAIL_FRAMES;
+
+export const SCENES: { key: string; line: LineId; frames: number }[] = IDS.map((line, i) => {
+  const a = Math.round(boundary(i) * FPS);
+  const b = i === IDS.length - 1 ? END : Math.round(boundary(i + 1) * FPS);
+  return { key: KEYS[i], line, frames: b - a + (i === IDS.length - 1 ? 0 : T) };
+});
 
 /** Frame global en que empieza cada escena (las transiciones se solapan T frames). */
-export const SCENE_START = SCENES.reduce<number[]>((acc, s, i) => {
+export const SCENE_START = SCENES.reduce<number[]>((acc, _s, i) => {
   acc.push(i === 0 ? 0 : acc[i - 1] + SCENES[i - 1].frames - T);
   return acc;
 }, []);
 
 export const SHORT_VICE_CITY_FRAMES = SCENE_START[SCENES.length - 1] + SCENES[SCENES.length - 1].frames;
 
-/** Ventanas [inicio, fin] de voz en frames globales, para bajar la música bajo el narrador. */
-export const VOICE_WINDOWS = SCENES.map((s, i) => [
-  SCENE_START[i] + VOICE_LEAD,
-  SCENE_START[i] + VOICE_LEAD + VOICE_FRAMES[s.line],
-]);
+/** Tiempos de subtítulos relativos al inicio de su escena: arranque y duración de la voz en frames. */
+export const SUB_TIMING = Object.fromEntries(
+  IDS.map((line, i) => [
+    line,
+    {
+      lead: Math.round(LINE_TIMES[line][0] * FPS) - SCENE_START[i],
+      frames: Math.round((LINE_TIMES[line][1] - LINE_TIMES[line][0]) * FPS),
+    },
+  ]),
+) as Record<LineId, { lead: number; frames: number }>;
+
+/** Ventana de voz global [inicio, fin] en frames, para bajar la música bajo el narrador. */
+export const VOICE_WINDOWS = [[0, Math.round(NARRATION_SECONDS * FPS)]];
 
 /** Subtítulos: bloques de 2-4 palabras por línea, repartidos por longitud dentro del audio. */
 export const SUBS: Record<LineId, string[]> = {

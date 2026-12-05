@@ -1,8 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, display } from "./theme";
-import { LineId, SUBS, VOICE_LEAD } from "./timeline";
-import { VOICE_FRAMES } from "./voiceover.generated";
+import { LineId, SUB_TIMING, SUBS } from "./timeline";
 
 /** Pop de entrada (escala 0 -> 1 con rebote) a partir de `delay` frames. */
 export const usePop = (delay = 0, damping = 9) => {
@@ -38,9 +37,9 @@ export const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 /** Subtítulos blancos, gruesos, borde negro; 2-4 palabras por bloque sincronizados con la voz. */
 export const Subs: React.FC<{ line: LineId; y?: number }> = ({ line, y = 1430 }) => {
-  const frame = useCurrentFrame() - VOICE_LEAD;
+  const frame = useCurrentFrame() - SUB_TIMING[line].lead;
   const chunks = SUBS[line];
-  const total = VOICE_FRAMES[line];
+  const total = SUB_TIMING[line].frames;
   const weights = chunks.map((c) => c.length + 4);
   const sum = weights.reduce((a, b) => a + b, 0);
   let acc = 0;
