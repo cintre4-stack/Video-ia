@@ -6,6 +6,7 @@ import { wipe } from "@remotion/transitions/wipe";
 import React from "react";
 import { AbsoluteFill, interpolate, Sequence, staticFile, useVideoConfig } from "remotion";
 import { Badge } from "./Parts";
+import { VhsOverlay } from "./Vapor";
 import {
   SceneCiudad,
   SceneCta,
@@ -88,6 +89,7 @@ export const ShortViceCity: React.FC = () => {
         })}
       </TransitionSeries>
       <Badge />
+      <VhsOverlay />
       <Audio name="Música de fondo" src={staticFile("music/vicecity-fondo.mp3")} volume={(f) => musicVolume(f, durationInFrames)} />
     </AbsoluteFill>
   );

@@ -70,7 +70,7 @@ export const Subs: React.FC<{ line: LineId; y?: number }> = ({ line, y = 1430 })
         color: hot ? C.yellow : C.white,
         WebkitTextStroke: `14px ${C.ink}`,
         paintOrder: "stroke fill",
-        textShadow: `0 10px 0 ${C.ink}`,
+        textShadow: `5px 0 0 ${C.cyan}, -5px 0 0 ${C.pink}, 0 10px 0 ${C.ink}`,
         transform: `scale(${pop}) rotate(${idx % 2 ? 1.5 : -1.5}deg)`,
         letterSpacing: 1,
       }}
@@ -97,12 +97,12 @@ export const Badge: React.FC = () => (
         fontFamily: display,
         fontSize: 52,
         color: C.white,
-        background: `linear-gradient(90deg, ${C.pink}, ${C.purple})`,
+        background: `linear-gradient(90deg, ${C.pink}, ${C.cyan})`,
         border: `7px solid ${C.ink}`,
         borderRadius: 40,
         padding: "8px 34px",
-        boxShadow: `0 8px 0 ${C.ink}`,
-        letterSpacing: 2,
+        boxShadow: `0 8px 0 ${C.ink}, 0 0 40px ${C.pink}`,
+        letterSpacing: 6,
       }}
     >
       VICE CITY · CAPÍTULO 1

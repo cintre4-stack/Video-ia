@@ -3,6 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { Muneco, MunecoProps } from "./Muneco";
 import { BigText, Bill, Camera, Glow, Palm, Skyline, Subs, Svg, usePop } from "./Parts";
 import { C, display } from "./theme";
+import { VaporBg } from "./Vapor";
 
 /** Protagonista original: chaqueta magenta, camiseta blanca, pelo peinado hacia atrás. */
 const HERO: Pick<MunecoProps, "jacket" | "shirt" | "hair" | "pants"> = {
@@ -28,11 +29,11 @@ export const SceneHook: React.FC = () => {
   const f = useCurrentFrame();
   const days = Math.floor(interpolate(f, [0, 50], [0, 15], clamp));
   return (
-    <AbsoluteFill style={{ background: "#232845" }}>
+    <AbsoluteFill>
+      <VaporBg palette="night" horizon={1300} />
       <Camera from={1.12} to={1}>
         <Svg>
-          <rect x={0} y={1300} width={1080} height={620} fill="#171a30" />
-          <Glow cx={540} cy={900} r={520} color="#6f7bd9" id="g1" />
+                    <Glow cx={540} cy={900} r={520} color="#6f7bd9" id="g1" />
           {/* tally marks on the wall */}
           {Array.from({ length: 3 }).map((_, i) => (
             <g key={i} transform={`translate(${120 + i * 110} 520)`} stroke="#9aa0c8" strokeWidth={8} strokeLinecap="round">
@@ -62,12 +63,11 @@ export const SceneSalida: React.FC = () => {
   const door = interpolate(f, [5, 35], [0, 380], clamp);
   const walk = interpolate(f, [20, 100], [540, 600], clamp);
   return (
-    <AbsoluteFill style={{ background: "linear-gradient(#7fd0ff, #ffe3a8)" }}>
+    <AbsoluteFill>
+      <VaporBg palette="miami" horizon={1320} shapes />
       <Camera from={1} to={1.1}>
         <Svg>
-          <circle cx={860} cy={520} r={110} fill="#fff3b0" />
-          <rect x={0} y={1300} width={1080} height={620} fill="#a3a3a3" />
-          <rect x={60} y={560} width={960} height={760} fill="#7c7f8f" stroke={C.ink} strokeWidth={10} />
+                              <rect x={60} y={560} width={960} height={760} fill="#5b4a9a" stroke={C.ink} strokeWidth={10} />
           {/* barbed wire */}
           <path d="M60 560 Q120 520 180 560 T300 560 T420 560 T540 560 T660 560 T780 560 T900 560 T1020 560" fill="none" stroke={C.ink} strokeWidth={6} />
           <rect x={300} y={760} width={480} height={560} fill="#232845" />
@@ -89,26 +89,10 @@ export const SceneCiudad: React.FC = () => {
   const insetOut = interpolate(f, [60, 75], [1, 0], clamp);
   return (
     <AbsoluteFill>
+      <VaporBg palette="dusk" horizon={1220} />
       <Camera from={1.05} to={1.15}>
         <Svg>
-          <defs>
-            <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#2b1055" />
-              <stop offset="0.45" stopColor={C.sunset2} />
-              <stop offset="0.7" stopColor={C.sunset1} />
-              <stop offset="1" stopColor="#ffd36e" />
-            </linearGradient>
-          </defs>
-          <rect width={1080} height={1920} fill="url(#sun)" />
-          <circle cx={540} cy={1000} r={260} fill="#ffe27a" />
-          {[930, 980, 1030, 1080].map((sy, i) => (
-            <rect key={sy} x={260} y={sy + i * 6} width={560} height={14 + i * 4} fill={C.sunset2} />
-          ))}
-          <Skyline y={1220} />
-          <rect x={0} y={1220} width={1080} height={700} fill="#1b6f8a" />
-          {[1260, 1320, 1400].map((wy, i) => (
-            <path key={wy} d={`M${(f * 3 + i * 200) % 300 - 300} ${wy} h1600`} stroke="#8ff2ff" strokeWidth={6} strokeDasharray="60 80" opacity={0.6} />
-          ))}
+          <Skyline y={1220} color="#2a0f5e" lit={C.cyan} />
           <Palm x={120} y={1500} s={1.1} />
           <Palm x={980} y={1460} s={0.95} sway={2} />
           <Muneco x={540} y={1400} scale={1.0} mood="happy" gesture="armsUp" shades {...HERO} />
@@ -146,15 +130,10 @@ export const SceneCiudad: React.FC = () => {
 export const SceneMaleta: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{ background: C.night }}>
+    <AbsoluteFill>
+      <VaporBg palette="night" horizon={1180} />
       <Camera from={1} to={1.08}>
         <Svg>
-          <rect width={1080} height={1920} fill={C.night} />
-          {Array.from({ length: 30 }).map((_, i) => (
-            <circle key={i} cx={(i * 337) % 1080} cy={300 + ((i * 211) % 600)} r={3} fill="#fff" opacity={0.5 + 0.5 * Math.sin(f * 0.2 + i)} />
-          ))}
-          <circle cx={880} cy={460} r={70} fill="#fff6d0" />
-          <rect x={0} y={1150} width={1080} height={770} fill="#16305a" />
           {/* dock */}
           <rect x={0} y={1290} width={1080} height={60} fill="#6b4a2f" stroke={C.ink} strokeWidth={8} />
           {[80, 380, 680, 980].map((px) => (
@@ -188,11 +167,12 @@ export const SceneEmboscada: React.FC = () => {
   const hit = f > 35;
   const flash = hit && f % 8 < 3;
   return (
-    <AbsoluteFill style={{ background: flash ? "#4a0c18" : "#120a1f" }}>
+    <AbsoluteFill>
+      <VaporBg palette="alarm" horizon={1290} />
+      {flash && <AbsoluteFill style={{ background: "rgba(255,30,80,0.5)" }} />}
       <Camera from={1.1} to={1.0} shake={hit ? 10 : 0}>
         <Svg>
-          <rect x={0} y={1290} width={1080} height={630} fill="#0b0614" />
-          {/* shadow gunmen */}
+                    {/* shadow gunmen */}
           {[
             [150, 1260, 0.7],
             [930, 1260, 0.7],
@@ -230,11 +210,12 @@ export const SceneHuida: React.FC = () => {
   const runX = interpolate(f, [0, 60], [260, 820], clamp);
   const after = f > 62;
   return (
-    <AbsoluteFill style={{ background: "#2a1b4a" }}>
+    <AbsoluteFill>
+      <VaporBg palette="hot" horizon={1100} />
       <Camera from={1} to={1.08}>
         <Svg>
           <Skyline y={1100} color="#1a1036" lit={C.cyan} />
-          <rect x={0} y={1100} width={1080} height={820} fill="#3a3550" />
+          <rect x={0} y={1100} width={1080} height={820} fill="rgba(30,8,70,0.55)" />
           {Array.from({ length: 6 }).map((_, i) => (
             <rect key={i} x={((i * 220 - f * 25) % 1320 + 1320) % 1320 - 120} y={1380} width={120} height={18} fill={C.yellow} />
           ))}
@@ -268,7 +249,8 @@ export const SceneTelefono: React.FC = () => {
   const split = f > 50;
   const ring = Math.sin(f * 1.6) * 8;
   return (
-    <AbsoluteFill style={{ background: C.night }}>
+    <AbsoluteFill>
+      <VaporBg palette="alarm" horizon={1250} />
       {!split ? (
         <Camera from={1} to={1.15}>
           <Svg>
@@ -287,11 +269,11 @@ export const SceneTelefono: React.FC = () => {
         </Camera>
       ) : (
         <>
-          <div style={{ position: "absolute", inset: 0, height: 960, background: "#8a0f22", overflow: "hidden" }}>
+          <div style={{ position: "absolute", inset: 0, height: 960, background: "#c2185b", overflow: "hidden" }}>
             <Svg>
-              <rect width={1080} height={1920} fill="#8a0f22" />
+              <rect width={1080} height={1920} fill="#c2185b" />
               {Array.from({ length: 10 }).map((_, i) => (
-                <path key={i} d={`M540 600 L${i * 120} 0`} stroke="#b3172e" strokeWidth={40} />
+                <path key={i} d={`M540 600 L${i * 120} 0`} stroke="#ff4fa3" strokeWidth={40} />
               ))}
               <Muneco x={540} y={820} scale={0.8} gesture="fist" shadow="#14060a" jacket="" shirt="" hair="slick" eyeColor={C.yellow} phase={5} />
               <text x={540} y={900} textAnchor="middle" fontFamily={display} fontSize={110} fill={C.white} stroke={C.ink} strokeWidth={12} paintOrder="stroke" transform={`rotate(${Math.sin(f) * 3} 540 900)`}>
@@ -299,9 +281,9 @@ export const SceneTelefono: React.FC = () => {
               </text>
             </Svg>
           </div>
-          <div style={{ position: "absolute", top: 960, left: 0, right: 0, height: 960, background: "#24305e", overflow: "hidden", borderTop: `12px solid ${C.ink}` }}>
+          <div style={{ position: "absolute", top: 960, left: 0, right: 0, height: 960, background: "#3a1f8a", overflow: "hidden", borderTop: `12px solid ${C.ink}` }}>
             <Svg>
-              <rect width={1080} height={1920} fill="#24305e" />
+              <rect width={1080} height={1920} fill="#3a1f8a" />
               <Muneco x={540} y={760} scale={1.05} mood="scared" gesture="phone" {...HERO} />
             </Svg>
           </div>
@@ -316,10 +298,11 @@ export const SceneTelefono: React.FC = () => {
 export const ScenePromesa: React.FC = () => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{ background: "#160d2e" }}>
+    <AbsoluteFill>
+      <VaporBg palette="night" horizon={1150} />
       <Camera from={1.15} to={1.0}>
         <Svg>
-          <Skyline y={1150} color="#0d0820" />
+          <Skyline y={1150} color="#1a0a3d" lit={C.pink} />
           {/* neon sign (generic) */}
           <g opacity={f % 40 < 3 ? 0.3 : 1}>
             <rect x={640} y={520} width={360} height={150} rx={24} fill="none" stroke={C.pink} strokeWidth={10} />
@@ -327,8 +310,7 @@ export const ScenePromesa: React.FC = () => {
               MOTEL
             </text>
           </g>
-          <rect x={0} y={1150} width={1080} height={770} fill="#221a3d" />
-          {/* rain */}
+                    {/* rain */}
           {Array.from({ length: 50 }).map((_, i) => {
             const rx = (i * 97) % 1080;
             const ry = ((i * 173 + f * 40) % 1900);
@@ -350,7 +332,8 @@ export const SceneCta: React.FC = () => {
   const btn = usePop(60, 7);
   const pulse = 1 + Math.sin(f * 0.3) * 0.04;
   return (
-    <AbsoluteFill style={{ background: `linear-gradient(${C.purple}, ${C.night})` }}>
+    <AbsoluteFill>
+      <VaporBg palette="miami" horizon={1200} />
       <Camera from={1} to={1.06}>
         <Svg>
           <Glow cx={540} cy={900} r={520} color={C.pink} id="g9" />
