@@ -1,0 +1,4 @@
+{
+  "note": "Segundos del audio completo (public/voiceover/pisos-dan-completo.mp3) donde acaba una linea y empieza la siguiente: punto medio de cada pausa larga. 12 lineas = 11 cortes.",
+  "cuts": [5.165, 11.6, 14.6, 17.55, 23.0, 25.99, 28.37, 30.25, 33.7, 35.42, 36.3]
+}

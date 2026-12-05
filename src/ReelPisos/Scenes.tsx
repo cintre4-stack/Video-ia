@@ -266,7 +266,7 @@ export const ShotMayor: React.FC<{ frames: number }> = ({ frames }) => {
   const f = useCurrentFrame();
   const cam = camAt(f, [0, frames], { x: 120, y: -290, z: 360, yaw: -6, pitch: -3, dist: 1000 }, { yaw: 2, dist: 860 });
   const wave = lerp(f, [4, 14], [0, 150]) + Math.sin(f / 3) * 10;
-  const cheque = interpolate(f, [chunkAt("s05", 4) - 2, chunkAt("s05", 4) + 6, chunkAt("s05", 4) + 10], [0, 1.15, 1], clamp);
+  const cheque = interpolate(f, [chunkAt("s05", 3) - 2, chunkAt("s05", 3) + 6, chunkAt("s05", 3) + 10], [0, 1.15, 1], clamp);
   return (
     <Shot cam={cam}>
       <Street my={1} chuy={50000} people={false} />

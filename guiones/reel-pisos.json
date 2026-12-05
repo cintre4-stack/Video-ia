@@ -2,19 +2,59 @@
   "title": "Reel Pueblo de bloques · Los pisos de don Chuy",
   "note": "Humor de doble sentido entre adultos, nada explícito en pantalla. '|' separa los trozos de subtítulo.",
   "lines": [
-    ["s01", "En este pueblo, | cada vez | que te haces | una paja, | tu casa | crece | un piso."],
-    ["s02", "Por ejemplo, | don Chuy | tiene la casa | más alta | del pueblo: | cincuenta mil pisos."],
-    ["s03", "Yo, | en cambio, | solo tenía | un piso. | El predeterminado."],
-    ["s04", "Pero un día, | el alcalde | dijo:"],
-    ["s05", "¡El que tenga | la casa | más alta, | se lleva | un millón | de dólares!"],
-    ["s06", "Al escuchar eso, | me puse | a darle | sin parar."],
-    ["s07", "Hasta que llegué | a las | cincuenta mil."],
-    ["s08", "Entonces | don Chuy | me dijo:"],
-    ["s09", "El primero | en llegar | a sesenta | y siete mil, | se lleva | el premio."],
-    ["s10", "Y empezó | la competencia."],
-    ["s11", "Y gané."],
-    ["s12", "Ahora | mi casa | se ve | desde el espacio."]
+    [
+      "s01",
+      "En este pueblo… | cada vez | que te haces | una paja… | tu casa | crece | un piso."
+    ],
+    [
+      "s02",
+      "Por ejemplo… | don Chuy | tiene la casa | más alta | del pueblo… | ¡cincuenta mil pisos!"
+    ],
+    [
+      "s03",
+      "Yo, | en cambio… | solo tenía | un piso. | El predeterminado."
+    ],
+    [
+      "s04",
+      "Pero un día… | el alcalde | dijo…"
+    ],
+    [
+      "s05",
+      "¡El que tenga… | la casa más alta… | se lleva | un millón | de dólares!"
+    ],
+    [
+      "s06",
+      "Al escuchar eso… | me puse | a darle | sin parar."
+    ],
+    [
+      "s07",
+      "Hasta que llegué… | a las | cincuenta mil."
+    ],
+    [
+      "s08",
+      "Entonces | don Chuy | me dijo…"
+    ],
+    [
+      "s09",
+      "El primero | en llegar | a sesenta | y siete mil… | se lleva | el premio."
+    ],
+    [
+      "s10",
+      "Y empezó | la competencia…"
+    ],
+    [
+      "s11",
+      "¡Y gané!"
+    ],
+    [
+      "s12",
+      "Ahora… | mi casa | se ve… | desde el espacio."
+    ]
   ],
   "default_speed": 1.05,
-  "speed": { "s05": 0.95, "s11": 1.15, "s10": 1.1 }
+  "speed": {
+    "s05": 0.95,
+    "s11": 1.15,
+    "s10": 1.1
+  }
 }
