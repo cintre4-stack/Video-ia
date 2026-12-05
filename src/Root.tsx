@@ -1,4 +1,5 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
+import { Logo } from "./Logo/Logo";
 import { ReelAnfield } from "./ReelAnfield/ReelAnfield";
 import { REEL_ANFIELD_FRAMES } from "./ReelAnfield/timeline";
 import { ShortViceCityClasico } from "./ShortViceCityClasico/ShortViceCity";
@@ -42,6 +43,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      <Still id="Logo-Canal" component={Logo} width={1080} height={1080} defaultProps={{ line1: "CAPÍTULO", line2: "UNO" }} />
     </Folder>
   );
 };
