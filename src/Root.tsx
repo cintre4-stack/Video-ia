@@ -3,6 +3,8 @@ import { ReelAnfield } from "./ReelAnfield/ReelAnfield";
 import { REEL_ANFIELD_FRAMES } from "./ReelAnfield/timeline";
 import { Reel9320 } from "./Reel9320/Reel9320";
 import { REEL_9320_FRAMES } from "./Reel9320/timeline";
+import { PuebloKeke } from "./Pueblo/PuebloKeke";
+import { PUEBLO_FRAMES } from "./Pueblo/timeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -19,6 +21,14 @@ export const RemotionRoot: React.FC = () => {
         id="Reel-Anfield-2019"
         component={ReelAnfield}
         durationInFrames={REEL_ANFIELD_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Pueblo-Keke"
+        component={PuebloKeke}
+        durationInFrames={PUEBLO_FRAMES}
         fps={30}
         width={1080}
         height={1920}
