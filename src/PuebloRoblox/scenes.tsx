@@ -76,7 +76,7 @@ export const SceneIntro: React.FC = () => {
         <div style={{ ...outlineText(120), lineHeight: 1 }}>EL PUEBLO</div>
         <div style={{ ...outlineText(170, "#FFD93B"), lineHeight: 1, transform: "rotate(-4deg)" }}>DEL KEKE</div>
       </div>
-      <Caption text="En este pueblo hay *UNA* regla..." from={66} to={120} y={1520} size={78} />
+      <Caption text="En mi pueblo hay *UNA* regla..." from={50} to={148} y={1520} size={78} />
     </AbsoluteFill>
   );
 };
@@ -102,21 +102,21 @@ const Rings: React.FC<{ p: V3; level: number; f: number }> = ({ p, level, f }) =
 export const SceneRegla: React.FC = () => {
   const f = useCurrentFrame();
   const lvl = env("queque", f - AUDIO_AT.quequeRegla);
-  const k = ease(lerp(f, [70, 105], [0, 1]));
+  const k = ease(lerp(f, [116, 150], [0, 1]));
   const cam: CamSpec = {
     pos: mix([9, 13, 6], [10, 9, -2], k),
     look: mix([16, 15, -21], [0, 3, -24], k),
   };
-  const walkT = lerp(f, [95, 165], [0, 1]);
+  const walkT = lerp(f, [122, 190], [0, 1]);
   const baker = mix([4, 0, 4], [0, 0, -19], walkT);
-  const carrying = f < 168;
-  const back = lerp(f, [176, 210], [0, 1]);
+  const carrying = f < 194;
+  const back = lerp(f, [204, 244], [0, 1]);
   const bakerBack = mix([0, 0, -19], [6, 0, -6], back);
-  const kekeOut = lerp(f, [172, 188], [1, 0]);
-  const eyes = f > 150 ? 0.5 + 0.3 * Math.sin(f * 0.3) : 0;
+  const kekeOut = lerp(f, [198, 214], [1, 0]);
+  const eyes = f > 176 ? 0.5 + 0.3 * Math.sin(f * 0.3) : 0;
   const [bx, by] = toScreen(cam, [SPEAKER[0], SPEAKER[1] + 3, SPEAKER[2]]);
   const [cx, cy] = toScreen(cam, [0, 8, -22]);
-  const nam = lerp(f, [176, 184, 200, 208], [0, 1, 1, 0]);
+  const nam = lerp(f, [202, 210, 232, 240], [0, 1, 1, 0]);
   return (
     <AbsoluteFill>
       <Canvas3D>
@@ -136,10 +136,10 @@ export const SceneRegla: React.FC = () => {
           ) : null}
         </Town>
       </Canvas3D>
-      <Bubble x={Math.min(800, Math.max(280, bx))} y={Math.max(560, by - 120)} text="¡QUIERO QUEQUE!" scale={lvl > 0.02 || (f > 18 && f < 70) ? 0.7 + lvl * 0.45 : 0} size={80} />
+      <Bubble x={Math.min(800, Math.max(280, bx))} y={Math.max(560, by - 120)} text="¡QUIERO QUEQUE!" scale={lvl > 0.02 || (f > 62 && f < 116) ? 0.7 + lvl * 0.45 : 0} size={80} />
       <Bubble x={cx} y={cy - 80} text="ÑAM ÑAM" scale={nam} size={70} rotate={4} />
-      <Caption text="Cada vez que suena *ESTO*..." from={8} to={120} y={260} />
-      <Caption text="...hay que llevarle un *KEKE*" from={122} to={210} y={260} />
+      <Caption text="Cada vez que suena *ESTO*..." from={6} to={112} y={260} />
+      <Caption text="...hay que llevarle un *KEKE*" from={118} to={268} y={260} />
     </AbsoluteFill>
   );
 };
@@ -155,7 +155,7 @@ export const SceneTurnos: React.FC = () => {
     [LOOKS.v3, "MIÉ"],
     [LOOKS.v4, "JUE"],
   ];
-  const yoStep = ease(lerp(f, [52, 72], [0, 1]));
+  const yoStep = ease(lerp(f, [88, 108], [0, 1]));
   const yoP: V3 = [0, 0, 12 + yoStep * 7];
   const [lx, ly] = toScreen(cam, [yoP[0], 6.4, yoP[2]]);
   return (
@@ -169,7 +169,7 @@ export const SceneTurnos: React.FC = () => {
             const x = [-7.6, -3.9, 3.9, 7.6][i];
             return <Avatar key={i} look={look} p={[x, (1 - pop) * -6, 12]} pose={{ mouth: 0.1 }} />;
           })}
-          <Avatar look={LOOKS.yo} p={yoP} pose={{ mouth: f > 70 ? 0.4 : 0, armR: f > 75 ? 1 : 0, walk: f * 0.4, walkAmp: yoStep > 0 && yoStep < 1 ? 1 : 0 }} />
+          <Avatar look={LOOKS.yo} p={yoP} pose={{ mouth: f > 96 ? 0.4 : 0, armR: f > 104 ? 1 : 0, walk: f * 0.4, walkAmp: yoStep > 0 && yoStep < 1 ? 1 : 0 }} />
         </Town>
       </Canvas3D>
       {line.map(([, label], i) => {
@@ -183,13 +183,13 @@ export const SceneTurnos: React.FC = () => {
           </div>
         );
       })}
-      {f > 60 ? (
-        <div style={{ position: "absolute", left: lx, top: ly - 110, transform: `translate(-50%,-50%) scale(${spring({ frame: f - 60, fps, config: { damping: 9 } })})` }}>
+      {f > 94 ? (
+        <div style={{ position: "absolute", left: lx, top: ly - 110, transform: `translate(-50%,-50%) scale(${spring({ frame: f - 94, fps, config: { damping: 9 } })})` }}>
           <div style={{ background: "#FFD93B", border: "9px solid #14100C", borderRadius: 18, padding: "4px 28px", ...outlineText(84, "#14100C"), WebkitTextStroke: "0px", whiteSpace: "nowrap" }}>HOY: YO</div>
         </div>
       ) : null}
-      <Caption text="Cada día le toca a un *ciudadano nuevo*" from={0} to={84} y={250} size={80} />
-      <Caption text="y hoy... *ME TOCABA A MÍ*" from={88} to={150} y={250} size={84} />
+      <Caption text="Cada día le toca a un *ciudadano nuevo*" from={0} to={90} y={250} size={80} />
+      <Caption text="y hoy... *ME TOCABA A MÍ*" from={92} to={158} y={250} size={84} />
     </AbsoluteFill>
   );
 };
@@ -228,7 +228,7 @@ const Bedroom: React.FC<{ f: number }> = ({ f }) => {
 
 export const SceneDormido: React.FC = () => {
   const f = useCurrentFrame();
-  const cam: CamSpec = { pos: [lerp(f, [0, 180], [9, 6]), lerp(f, [0, 180], [17, 14]), lerp(f, [0, 180], [4, 1])], look: [-5, 3.5, -6] };
+  const cam: CamSpec = { pos: [lerp(f, [0, 210], [9, 6]), lerp(f, [0, 210], [17, 14]), lerp(f, [0, 210], [4, 1])], look: [-5, 3.5, -6] };
   const lvl = env("queque", f - AUDIO_AT.quequeDormido);
   const [hx, hy] = toScreen(cam, [-5, 5.2, -7.2]);
   const [wx, wy] = toScreen(cam, [5, 11, -11]);
@@ -247,9 +247,9 @@ export const SceneDormido: React.FC = () => {
           </div>
         );
       })}
-      <Bubble x={Math.min(800, wx)} y={Math.max(520, wy - 40)} text="¡QUIERO QUEQUE!" scale={lvl > 0.02 || (f > 42 && f < 92) ? 0.6 + lvl * 0.3 : 0} size={64} rotate={5} />
-      <Caption text="...pero me quedé *DORMIDO*" from={80} to={134} y={260} />
-      <Caption text="y nadie le llevó *el keke*..." from={136} to={180} y={260} color="#FF6B5E" />
+      <Bubble x={Math.min(800, wx)} y={Math.max(520, wy - 40)} text="¡QUIERO QUEQUE!" scale={lvl > 0.02 || (f > 82 && f < 136) ? 0.6 + lvl * 0.3 : 0} size={64} rotate={5} />
+      <Caption text="...pero me quedé *DORMIDO*" from={4} to={76} y={260} />
+      <Caption text="y nadie le llevó *el keke*..." from={138} to={206} y={260} color="#FF6B5E" />
     </AbsoluteFill>
   );
 };
@@ -260,23 +260,23 @@ const COBRA_SCALE = 3.4;
 export const SceneDespertar: React.FC = () => {
   const f = useCurrentFrame();
   const lvl = env("bueee", f - AUDIO_AT.bueee);
-  const boomAt = 60;
+  const boomAt = 84;
   const explodeT = lerp(f, [boomAt, boomAt + 45], [0, 1]);
   const rise = ease(lerp(f, [boomAt + 4, boomAt + 40], [0, 1]));
   const cobraY = -19 + 19 * rise;
   const cam: CamSpec =
     f < boomAt
       ? { pos: [0, 9, lerp(f, [0, boomAt], [12, 2])], look: [0, 5, -23] }
-      : f < 110
+      : f < boomAt + 50
         ? { pos: [14, 16, 22], look: [0, 10, -28] }
-        : { pos: [lerp(f, [110, 240], [5, 3]), 15.5, lerp(f, [110, 240], [2, -6])], look: [0, 15.5, -28] };
+        : { pos: [lerp(f, [boomAt + 50, boomAt + 200], [5, 3]), 15.5, lerp(f, [boomAt + 50, boomAt + 200], [2, -6])], look: [0, 15.5, -28] };
   const rumble = f < boomAt ? lerp(f, [0, boomAt], [0.05, 0.4]) : f < boomAt + 25 ? 1.2 : lvl * 0.9;
   const shake: [number, number] = [Math.sin(f * 2.3) * rumble, Math.cos(f * 3.1) * rumble];
-  const eyes = f < boomAt ? lerp(f, [5, 40], [0.2, 1]) : 0;
+  const eyes = f < boomAt ? lerp(f, [10, 70], [0.2, 1]) : 0;
   const yelling = f >= AUDIO_AT.bueee;
-  const red = lerp(f, [0, boomAt, 110], [0, 0.5, 1]);
+  const red = lerp(f, [0, boomAt, boomAt + 50], [0, 0.5, 1]);
   const sky = red > 0.5 ? "#7A1E18" : red > 0.2 ? "#B05040" : "#8CCBFF";
-  const letters = Math.max(0, Math.min(14, Math.floor((f - 132) / 6)));
+  const letters = Math.max(0, Math.min(14, Math.floor((f - 134) / 6)));
   return (
     <AbsoluteFill>
       <Canvas3D>
@@ -295,8 +295,8 @@ export const SceneDespertar: React.FC = () => {
       </Canvas3D>
       <Flash at={boomAt} dur={16} />
       <Caption text="Entonces... se *despertó*" from={4} to={boomAt} y={260} color="#FF6B5E" />
-      <NamePlate name="LA COBRA" sub="¡Y SE DESPERTÓ CON HAMBRE!" from={boomAt + 8} to={130} color="#E0303A" y={1360} />
-      {f >= 132 ? (
+      <NamePlate name="LA COBRA" sub="¡Y SE DESPERTÓ CON HAMBRE!" from={boomAt + 8} to={boomAt + 52} color="#E0303A" y={1360} />
+      {f >= 134 ? (
         <div
           style={{
             position: "absolute",
@@ -362,13 +362,13 @@ const DAVO_P: V3 = [7, 0, 18];
 
 export const SceneDavo: React.FC = () => {
   const f = useCurrentFrame();
-  const land = 30;
+  const land = 66;
   const lvl = env("davo", f - AUDIO_AT.davo);
   const dy = f < land ? lerp(f, [0, land], [60, 0]) : 0;
   const cam: CamSpec =
     f < land + 4
       ? { pos: [12, 14, 48], look: [6, 14, 14] }
-      : { pos: [lerp(f, [land, 210], [10, 9]), 5.5, lerp(f, [land, 210], [34, 31])], look: [6.5, 5.5, 16] };
+      : { pos: [lerp(f, [land, 300], [10, 9]), 5.5, lerp(f, [land, 300], [34, 31])], look: [6.5, 5.5, 16] };
   const shake = f >= land && f < land + 14 ? (land + 14 - f) * 0.12 : 0;
   const destroyed = Object.fromEntries(HOUSES.map((h) => [h.id, h.id === "yo" ? 0 : 1]));
   const dust = f >= land && f < land + 24 ? (f - land) / 24 : -1;
@@ -399,8 +399,8 @@ export const SceneDavo: React.FC = () => {
         </Town>
       </Canvas3D>
       <Flash at={land} dur={10} color="#FFF6C8" />
-      <Caption text="Hasta que llegó..." from={0} to={34} y={260} />
-      <NamePlate name="DAVO" sub="EL PUERRO MERCENARIO" from={land + 6} to={260} color="#4DAE44" y={1420} />
+      <Caption text="Hasta que llegó..." from={0} to={80} y={260} />
+      <NamePlate name="DAVO" sub="EL PUERRO MERCENARIO" from={land + 6} to={296} color="#4DAE44" y={1420} />
     </AbsoluteFill>
   );
 };
@@ -463,7 +463,7 @@ export const ScenePelea: React.FC = () => {
   const fall = ko ? lerp(f, [FIGHT.koAt + 3, FIGHT.koAt + 26], [0, Math.PI / 2 - 0.05]) : flinch;
   const roaring = !ko && c > 30 && c < 50;
   const cam: CamSpec = ko
-    ? { pos: [lerp(f, [FIGHT.koAt, 270], [2, 8]), 15, lerp(f, [FIGHT.koAt, 270], [62, 68])], look: [-3, 4, 20] }
+    ? { pos: [lerp(f, [FIGHT.koAt, FIGHT.koAt + 70], [2, 8]), 15, lerp(f, [FIGHT.koAt, FIGHT.koAt + 70], [62, 68])], look: [-3, 4, 20] }
     : { pos: [0.5, 14, 80], look: [0.5, 8, 21] };
   const shk = (sinceHit < 12 ? (12 - sinceHit) * 0.1 : 0) + (ko && f > FIGHT.koAt + 24 && f < FIGHT.koAt + 40 ? 1 : 0);
   const [hx, hy] = toScreen(cam, [-4, 13, 21]);
@@ -562,9 +562,9 @@ export const ScenePaz: React.FC = () => {
             );
           })
         : null}
-      <Caption text="¡Y GANÓ *DAVO*!" from={0} to={110} y={260} size={110} color="#7BE36A" />
-      <Caption text="y el pueblo ahora está *EN PAZ*" from={112} to={300} y={260} size={90} />
-      <Caption text="(mañana le toca a otro ciudadano...)" from={190} to={300} y={1580} size={52} />
+      <Caption text="¡Y GANÓ *DAVO*!" from={0} to={38} y={260} size={110} color="#7BE36A" />
+      <Caption text="y el pueblo ahora está *EN PAZ*" from={40} to={126} y={260} size={90} />
+      <Caption text="(mañana le toca a otro ciudadano...)" from={130} to={250} y={1580} size={52} />
     </AbsoluteFill>
   );
 };
