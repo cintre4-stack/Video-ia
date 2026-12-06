@@ -5,6 +5,7 @@ import { Reel9320 } from "./Reel9320/Reel9320";
 import { REEL_9320_FRAMES } from "./Reel9320/timeline";
 import { PuebloKeke } from "./Pueblo/PuebloKeke";
 import { PUEBLO_FRAMES } from "./Pueblo/timeline";
+import { PuebloRoblox } from "./PuebloRoblox/PuebloRoblox";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -28,6 +29,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Pueblo-Keke"
         component={PuebloKeke}
+        durationInFrames={PUEBLO_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="Pueblo-Keke-3D"
+        component={PuebloRoblox}
         durationInFrames={PUEBLO_FRAMES}
         fps={30}
         width={1080}
