@@ -6,6 +6,7 @@ import { REEL_9320_FRAMES } from "./Reel9320/timeline";
 import { PuebloKeke } from "./Pueblo/PuebloKeke";
 import { PUEBLO_FRAMES } from "./Pueblo/timeline";
 import { PuebloRoblox } from "./PuebloRoblox/PuebloRoblox";
+import { PUEBLO3D_FRAMES } from "./PuebloRoblox/timeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -37,7 +38,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Pueblo-Keke-3D"
         component={PuebloRoblox}
-        durationInFrames={PUEBLO_FRAMES}
+        durationInFrames={PUEBLO3D_FRAMES}
         fps={30}
         width={1080}
         height={1920}

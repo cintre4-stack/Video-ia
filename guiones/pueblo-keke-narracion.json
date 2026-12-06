@@ -1,0 +1,17 @@
+{
+  "title": "El pueblo del keke · narrador en primera persona",
+  "note": "Una línea por escena. Si hay créditos de ElevenLabs, regenerar con la voz David (dmhH2prAmoohn8gIhBca) y los mismos ids.",
+  "lines": [
+    ["n1", "En mi pueblo hay una regla... muy simple."],
+    ["n2", "Cada vez que suena eso, alguien tiene que llevarle un keke a la cueva."],
+    ["n3", "Y cada día le toca a un ciudadano distinto. Y hoy... me tocaba a mí."],
+    ["n4", "Pero me quedé dormido. Y nadie, le llevó el keke."],
+    ["n5", "Entonces... se despertó. La Cobra."],
+    ["n6", "¡Y empezó a destruir todo el pueblo, casa por casa! Y yo, recién me estaba despertando."],
+    ["n7", "Hasta que, del cielo, llegó Davo. El puerro mercenario."],
+    ["n8", "¡La Cobra, contra Davo!"],
+    ["n9", "¡Y con un último puerrazo, la Cobra cayó!"],
+    ["n10", "Ganó Davo. Y el pueblo, por fin, volvió a estar en paz. Bueno... hasta mañana, que le toca a otro."]
+  ],
+  "speed": {"n6": 0.85, "n8": 0.85, "n9": 0.85}
+}

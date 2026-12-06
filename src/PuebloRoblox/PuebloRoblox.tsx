@@ -12,7 +12,7 @@ import {
   SceneRegla,
   SceneTurnos,
 } from "./scenes";
-import { AUDIO_AT, FIGHT, SCENES } from "../Pueblo/timeline";
+import { AUDIO_AT, FIGHT, NARRATION, SCENES } from "./timeline";
 
 const Clip: React.FC<{ name: string; file: string; at: number; volume?: number; dur?: number }> = ({ name, file, at, volume = 1, dur = 400 }) => (
   <Sequence name={name} from={at} durationInFrames={dur} layout="none">
@@ -40,6 +40,11 @@ export const PuebloRoblox: React.FC = () => {
       <Sequence name="8 Pelea" from={S.pelea.from} durationInFrames={S.pelea.dur}><ScenePelea /></Sequence>
       <Sequence name="9 Paz" from={S.paz.from} durationInFrames={S.paz.dur}><ScenePaz /></Sequence>
 
+      {/* Narrador */}
+      {NARRATION.map((n) => (
+        <Clip key={n.id} name={`Narrador ${n.id}`} file={`voiceover/pueblo/${n.id}.mp3`} at={S[n.scene].from + n.at} volume={1} />
+      ))}
+
       {/* Audios del usuario */}
       <Clip name="Audio 1: quiero queque" file="pueblo/queque.mp3" at={S.regla.from + AUDIO_AT.quequeRegla} />
       <Clip name="Audio 1 (de lejos)" file="pueblo/queque.mp3" at={S.dormido.from + AUDIO_AT.quequeDormido} volume={0.45} />
@@ -52,9 +57,9 @@ export const PuebloRoblox: React.FC = () => {
       <Clip name="ñam" file={sfx("kick")} at={S.regla.from + 176} volume={0.5} />
       <Clip name="ñam 2" file={sfx("kick")} at={S.regla.from + 186} volume={0.5} />
       {[8, 16, 24, 32, 52].map((t) => <Clip key={t} name="ding carta" file={sfx("ding")} at={S.turnos.from + t} volume={0.4} />)}
-      <Clip name="latido" file={sfx("heartbeat")} at={S.despertar.from} volume={0.7} dur={60} />
+      <Clip name="latido" file={sfx("heartbeat")} at={S.despertar.from} volume={0.45} dur={60} />
       <Clip name="explosión cueva" file={sfx("boom")} at={S.despertar.from + 60} volume={0.8} />
-      {[18, 48, 80, 112].map((t) => <Clip key={t} name="casa rota" file={sfx("boom")} at={S.destruye.from + t} volume={0.5} />)}
+      {[18, 34, 48, 64, 80, 96, 112].map((t) => <Clip key={t} name="casa rota" file={sfx("boom")} at={S.destruye.from + t} volume={0.4} />)}
       <Clip name="gritos" file={sfx("crowd")} at={S.destruye.from} volume={0.18} dur={S.destruye.dur} />
       <Clip name="whoosh davo" file={sfx("whoosh")} at={S.davo.from + 10} volume={0.6} />
       <Clip name="aterrizaje" file={sfx("boom")} at={S.davo.from + 30} volume={0.6} />
@@ -64,7 +69,7 @@ export const PuebloRoblox: React.FC = () => {
       {[0, 1].map((i) => <Clip key={i} name="contra" file={sfx("kick")} at={S.pelea.from + FIGHT.start + i * FIGHT.cycle + 48} volume={0.5} />)}
       <Clip name="caída cobra" file={sfx("boom")} at={S.pelea.from + FIGHT.koAt + 24} volume={0.8} />
       <Clip name="silbato" file={sfx("whistle-final")} at={S.pelea.from + FIGHT.koAt + 22} volume={0.5} />
-      <Clip name="festejo" file={sfx("crowd")} at={S.paz.from} volume={0.4} dur={S.paz.dur} />
+      <Clip name="festejo" file={sfx("crowd")} at={S.paz.from} volume={0.22} dur={S.paz.dur} />
     </AbsoluteFill>
   );
 };
