@@ -1,5 +1,5 @@
 import { Composition, Folder } from "remotion";
-import { EnEstePueblo, PUEBLO_FRAMES } from "./EnEstePueblo/EnEstePueblo";
+import { EPISODIOS } from "./EnEstePueblo/episodios";
 import { ReelAnfield } from "./ReelAnfield/ReelAnfield";
 import { REEL_ANFIELD_FRAMES } from "./ReelAnfield/timeline";
 import { Reel9320 } from "./Reel9320/Reel9320";
@@ -24,14 +24,17 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
-      <Composition
-        id="Pueblo-Gravedad"
-        component={EnEstePueblo}
-        durationInFrames={PUEBLO_FRAMES}
-        fps={30}
-        width={1080}
-        height={1920}
-      />
+      {Object.entries(EPISODIOS).map(([id, ep]) => (
+        <Composition
+          key={id}
+          id={id}
+          component={ep.Video}
+          durationInFrames={ep.frames}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      ))}
     </Folder>
   );
 };

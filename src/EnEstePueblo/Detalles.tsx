@@ -538,7 +538,7 @@ export const DetallesCalle: React.FC<{ night: boolean }> = ({ night }) => {
         range(19).map((k) => {
           const x = -8.1 + k * 0.9;
           return {
-            at: [x, 7.4 + (x * x) / 66 - 0.45, 19 - r * 23] as V3,
+            at: [x, 7.4 + (x * x) / 66 - 0.45, -4 - r * 23] as V3,
             scale: [0.75, 0.95, 0.12] as V3,
             rot: [Math.PI, 0, 0] as V3,
             color: ["#ff5252", "#ffd23f", "#38b6ff", "#4cd37b", "#ff8ad1"][
@@ -555,7 +555,7 @@ export const DetallesCalle: React.FC<{ night: boolean }> = ({ night }) => {
         range(18).map((k) => {
           const x = -7.65 + k * 0.9;
           return {
-            at: [x, 7.4 + (x * x) / 66, 19 - r * 23] as V3,
+            at: [x, 7.4 + (x * x) / 66, -4 - r * 23] as V3,
             scale: [0.96, 0.07, 0.07] as V3,
             rot: [0, 0, Math.atan(x / 33)] as V3,
             color: "#f7f3e6",

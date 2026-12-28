@@ -1,7 +1,10 @@
 {
   "title": "En este pueblo la gravedad se apaga a las nueve",
   "lines": [
-    ["s01", "En este pueblo, la gravedad se apaga todas las noches a las nueve."],
+    [
+      "s01",
+      "En este pueblo, la gravedad se apaga todas las noches a las nueve."
+    ],
     ["s02", "Por eso las casas están amarradas con cuerdas."],
     ["s03", "Todos duermen con un ancla en el pie."],
     ["s04", "Y al perro lo pasean como globo."],

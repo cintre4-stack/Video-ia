@@ -26,34 +26,37 @@ import {
 import { Calle, Cam, CasaAmarrada, Montes } from "./Pueblo";
 import { DetallesCuarto, DetallesMansion } from "./Detalles";
 import { cobble, sign } from "./textures";
-import type { VOICE_FRAMES } from "./voiceover.generated";
 
-type Vista = {
+export type Vista = {
   cam: Cam;
   night?: boolean;
+  cielo?: string;
   focus?: V3;
   reach?: number;
   node: React.ReactNode;
 };
 export type Plano = {
-  line: keyof typeof VOICE_FRAMES;
+  line: string;
   /** Fracción de la frase en la que empieza el plano. */
   at: number;
   /** t va de 0 a 1 durante el plano; f son cuadros desde su inicio. */
   ver: (t: number, f: number) => Vista;
 };
 
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const mix3 = (a: V3, b: V3, t: number): V3 => [
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+export const mix3 = (a: V3, b: V3, t: number): V3 => [
   mix(a[0], b[0], t),
   mix(a[1], b[1], t),
   mix(a[2], b[2], t),
 ];
-const ease = Easing.inOut(Easing.quad);
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const bob = (f: number, k = 0) => Math.sin(f * 0.09 + k) * 0.5;
+export const ease = Easing.inOut(Easing.quad);
+export const clamp = {
+  extrapolateLeft: "clamp",
+  extrapolateRight: "clamp",
+} as const;
+export const bob = (f: number, k = 0) => Math.sin(f * 0.09 + k) * 0.5;
 
-const G: React.FC<{
+export const G: React.FC<{
   at?: V3;
   rot?: V3;
   s?: number;
@@ -64,7 +67,7 @@ const G: React.FC<{
   </group>
 );
 
-const FLOTA = (f: number, k = 0) => ({
+export const FLOTA = (f: number, k = 0) => ({
   armL: [Math.sin(f * 0.12 + k) * 0.5, 1.7 + Math.sin(f * 0.2 + k) * 0.4] as [
     number,
     number,
@@ -77,7 +80,7 @@ const FLOTA = (f: number, k = 0) => ({
   legR: -Math.sin(f * 0.18 + k) * 0.6,
 });
 
-const HeroeEnCama: React.FC<{ f: number }> = ({ f }) => (
+export const HeroeEnCama: React.FC<{ f: number }> = ({ f }) => (
   <Cama>
     <G at={[0, 1.35, 0.1]}>
       <Avatar
@@ -89,7 +92,7 @@ const HeroeEnCama: React.FC<{ f: number }> = ({ f }) => (
   </Cama>
 );
 
-const RamonEnSillon: React.FC<{ f: number }> = ({ f }) => (
+export const RamonEnSillon: React.FC<{ f: number }> = ({ f }) => (
   <G
     at={[0, bob(f), 0]}
     rot={[0, Math.sin(f * 0.03) * 0.15, Math.sin(f * 0.05) * 0.06]}
@@ -111,7 +114,7 @@ const RamonEnSillon: React.FC<{ f: number }> = ({ f }) => (
 );
 
 /** Techo de la mansión con palanca y, si se pide, el pueblo detrás. */
-const Techo: React.FC<{
+export const Techo: React.FC<{
   night: boolean;
   on: number;
   children?: React.ReactNode;

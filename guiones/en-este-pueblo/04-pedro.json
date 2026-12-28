@@ -1,0 +1,24 @@
+{
+  "title": "En este pueblo: Todos se llaman Pedro",
+  "lines": [
+    ["s01", "En este pueblo, todos se llaman Pedro."],
+    ["s02", "El panadero es Pedro. La doctora es Pedro."],
+    ["s03", "El perro, también es Pedro."],
+    ["s04", "Si gritas Pedro, voltean todos."],
+    ["s05", "El cartero lleva nueve años perdido."],
+    ["s06", "Yo llegué, y dije: hola, soy Beto."],
+    ["s07", "Una señora se desmayó."],
+    ["s08", "Me llevaron con el alcalde."],
+    ["s09", "Y me enseñó la ley número uno: aquí todos son Pedro."],
+    ["s10", "¿Y por qué? Porque compró diez mil tazas."],
+    ["s11", "¡Y todas decían Pedro!"],
+    ["s12", "Así que agarré un marcador."],
+    ["s13", "Y en cada taza, escribí otro nombre."],
+    ["s14", "Ahora hay una Lupita, un Toño, y un perro que se llama Kevin."],
+    ["s15", "¿Y el alcalde? Resulta que se llamaba Rigoberto."],
+    ["s16", "Comenta tu nombre. Y si eres Pedro, corre."]
+  ],
+  "speed": {
+    "s11": 0.8
+  }
+}

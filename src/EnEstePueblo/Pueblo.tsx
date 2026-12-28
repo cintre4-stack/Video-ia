@@ -70,7 +70,7 @@ const Luces: React.FC<{ night: boolean; focus: V3; reach: number }> = ({
   );
 };
 
-const Nube: React.FC<{ at: V3; s: number }> = ({ at, s }) => (
+export const Nube: React.FC<{ at: V3; s: number }> = ({ at, s }) => (
   <group position={at} scale={s}>
     {(
       [
@@ -142,17 +142,20 @@ export const Escenario: React.FC<{
   night: boolean;
   focus?: V3;
   reach?: number;
+  cielo?: string;
   children: React.ReactNode;
-}> = ({ cam, night, focus = [0, 0, 0], reach = 45, children }) => {
+}> = ({ cielo, cam, night, focus = [0, 0, 0], reach = 45, children }) => {
   const { width, height } = useVideoConfig();
   return (
     <div
       style={{
         position: "absolute",
         inset: 0,
-        background: night
-          ? "linear-gradient(#0b1233, #1d2c63 60%, #34457f)"
-          : "linear-gradient(#5b9fe6, #a9d3f7 60%, #dff0fb)",
+        background:
+          cielo ??
+          (night
+            ? "linear-gradient(#0b1233, #1d2c63 60%, #34457f)"
+            : "linear-gradient(#5b9fe6, #a9d3f7 60%, #dff0fb)"),
       }}
     >
       <ThreeCanvas

@@ -1,0 +1,26 @@
+{
+  "title": "En este pueblo: El piso es lava de doce a una",
+  "lines": [
+    ["s01", "En este pueblo, el piso es lava de doce a una."],
+    ["s02", "Suena la campana, y todos se suben a algo."],
+    ["s03", "Los niños van a la escuela por los techos."],
+    ["s04", "El cartero reparte en zancos."],
+    ["s05", "Y el perro, tiene su propio sillón."],
+    ["s06", "Yo llegué a las once cincuenta y nueve."],
+    ["s07", "¡Y sin saber nada!"],
+    ["s08", "Brinqué a una banca. Luego a un bote. Luego, a una vaca."],
+    ["s09", "Pero vi algo raro. La lava olía a chile."],
+    ["s10", "Así que metí un totopo."],
+    ["s11", "¡Era salsa!"],
+    ["s12", "La taquería tenía una fuga desde mil novecientos ochenta."],
+    ["s13", "¿Y el alcalde? Lo sabía. Vendía las botas."],
+    ["s14", "Cerré la llave, y se acabó la lava."],
+    ["s15", "Pero la gente se puso triste."],
+    ["s16", "Así que la abrí otra vez. Ahora, con totopos."],
+    ["s17", "Dale like, antes de que den las doce."]
+  ],
+  "speed": {
+    "s07": 0.8,
+    "s11": 0.8
+  }
+}

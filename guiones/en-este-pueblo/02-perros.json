@@ -1,0 +1,26 @@
+{
+  "title": "En este pueblo: Los perros pasean a las personas",
+  "lines": [
+    ["s01", "En este pueblo, los perros pasean a las personas."],
+    ["s02", "Te sacan tres veces al día."],
+    ["s03", "Si te portas bien, te dan una galleta."],
+    ["s04", "Si te portas mal, duermes afuera."],
+    ["s05", "Yo llegué un lunes, y un chihuahua me puso correa."],
+    ["s06", "Se llamaba Licenciado Firulais."],
+    ["s07", "Me lanzó un palo. Y fui por él."],
+    ["s08", "¡Y lo peor es que me gustó!"],
+    ["s09", "Esa noche los seguí hasta la casa del alcalde."],
+    ["s10", "El alcalde estaba en el piso, haciéndose el muertito."],
+    ["s11", "Había perdido una apuesta."],
+    ["s12", "¡Contra un perro!"],
+    ["s13", "Así que saqué mi arma secreta. Una pelota."],
+    ["s14", "La lancé, y todos salieron corriendo."],
+    ["s15", "Ahora todo volvió a ser normal."],
+    ["s16", "¿Y el alcalde? Todavía pide que lo saquen a las seis."],
+    ["s17", "Dale like, y te doy una galleta."]
+  ],
+  "speed": {
+    "s08": 0.8,
+    "s12": 0.8
+  }
+}

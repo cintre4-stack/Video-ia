@@ -296,3 +296,30 @@ export const stripes = (color: string) =>
       ctx.fill();
     }
   });
+
+export const lava = () =>
+  make(
+    "lava",
+    512,
+    512,
+    (ctx) => {
+      ctx.fillStyle = "#d92a0c";
+      ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 90; i++) {
+        const x = random(`lx${i}`) * 512;
+        const y = random(`ly${i}`) * 512;
+        const r = 14 + random(`lr${i}`) * 46;
+        ctx.fillStyle = ["#ff5a14", "#ff8a1f", "#b71c08", "#ffb52e"][i % 4];
+        ctx.globalAlpha = 0.6;
+        // se repite en los bordes para que la textura empalme
+        for (const ox of [-512, 0, 512]) {
+          for (const oy of [-512, 0, 512]) {
+            ctx.beginPath();
+            ctx.ellipse(x + ox, y + oy, r, r * 0.5, i, 0, 7);
+            ctx.fill();
+          }
+        }
+      }
+    },
+    [2, 11],
+  );

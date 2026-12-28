@@ -491,10 +491,15 @@ export const Taxi: React.FC = () => (
   </group>
 );
 
-export const Perro: React.FC<{ f: number }> = ({ f }) => (
+export const Perro: React.FC<{
+  f: number;
+  color?: string;
+  orejas?: string;
+  children?: React.ReactNode;
+}> = ({ f, color = "#c98544", orejas = "#8a5426", children }) => (
   <group>
-    <Box size={[0.9, 0.9, 1.8]} at={[0, 1.3, 0]} r={0.2} color="#c98544" />
-    <Box size={[1, 0.95, 0.9]} at={[0, 2, 1.1]} r={0.2} color="#c98544" />
+    <Box size={[0.9, 0.9, 1.8]} at={[0, 1.3, 0]} r={0.2} color={color} />
+    <Box size={[1, 0.95, 0.9]} at={[0, 2, 1.1]} r={0.2} color={color} />
     <Box size={[0.55, 0.4, 0.5]} at={[0, 1.8, 1.7]} r={0.12} color="#f3dcc0" />
     <Ball r={0.12} at={[0, 1.95, 1.97]} color="#1b1b20" />
     <Box size={[0.25, 0.12, 0.4]} at={[0, 1.55, 1.8]} color="#ef6f86" />
@@ -503,12 +508,12 @@ export const Perro: React.FC<{ f: number }> = ({ f }) => (
       position={[0, 1.6, -0.9]}
       rotation={[0.8, 0, Math.sin(f * 0.6) * 0.6]}
     >
-      <Box size={[0.22, 0.9, 0.22]} at={[0, 0.4, 0]} color="#c98544" />
+      <Box size={[0.22, 0.9, 0.22]} at={[0, 0.4, 0]} color={color} />
     </group>
     {[-1, 1].map((s) => (
       <group key={s}>
         <Ball r={0.12} at={[s * 0.26, 2.15, 1.53]} color="#1b1b20" />
-        <Box size={[0.25, 0.55, 0.3]} at={[s * 0.52, 2.2, 1]} color="#8a5426" />
+        <Box size={[0.25, 0.55, 0.3]} at={[s * 0.52, 2.2, 1]} color={orejas} />
         {[-0.6, 0.6].map((z) => (
           <group
             key={z}
@@ -520,6 +525,7 @@ export const Perro: React.FC<{ f: number }> = ({ f }) => (
         ))}
       </group>
     ))}
+    {children}
   </group>
 );
 

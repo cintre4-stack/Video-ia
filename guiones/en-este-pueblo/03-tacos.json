@@ -1,0 +1,29 @@
+{
+  "title": "En este pueblo: Todos los martes llueven tacos",
+  "lines": [
+    ["s01", "En este pueblo, todos los martes llueven tacos."],
+    ["s02", "Nadie cocina. Solo abren la boca."],
+    ["s03", "Los paraguas se usan al revés."],
+    ["s04", "Y si el cielo se pone verde, viene la salsa."],
+    ["s05", "Yo llegué un martes, sin paraguas."],
+    ["s06", "Me cayó uno de pastor en la gorra."],
+    ["s07", "¡Con todo y piña!"],
+    ["s08", "Pero un martes, no cayó nada. Cero tacos."],
+    ["s09", "El pueblo entró en pánico."],
+    ["s10", "Así que amarré globos a mi cama, y subí."],
+    ["s11", "Arriba de las nubes, había una taquería."],
+    ["s12", "¡Era don Ramón!"],
+    ["s13", "Se le caían los tacos, porque su mesa estaba chueca."],
+    [
+      "s14",
+      "Y alguien se la arregló. El alcalde, para vender los tacos a quinientos pesos."
+    ],
+    ["s15", "Así que le quité una pata a la mesa."],
+    ["s16", "Y volvió a llover."],
+    ["s17", "Dale like, antes de que llegue la salsa."]
+  ],
+  "speed": {
+    "s07": 0.8,
+    "s12": 0.8
+  }
+}
