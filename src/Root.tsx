@@ -1,4 +1,5 @@
-import { Composition, Folder } from "remotion";
+import { Composition, Folder, Still } from "remotion";
+import { Muestra } from "./EnEstePueblo/Muestra";
 import { ReelAnfield } from "./ReelAnfield/ReelAnfield";
 import { REEL_ANFIELD_FRAMES } from "./ReelAnfield/timeline";
 import { Reel9320 } from "./Reel9320/Reel9320";
@@ -20,6 +21,12 @@ export const RemotionRoot: React.FC = () => {
         component={ReelAnfield}
         durationInFrames={REEL_ANFIELD_FRAMES}
         fps={30}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="EnEstePueblo-Muestra"
+        component={Muestra}
         width={1080}
         height={1920}
       />

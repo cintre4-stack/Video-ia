@@ -1,0 +1,80 @@
+{
+  "serie": "En este pueblo",
+  "episodios": [
+    {
+      "id": "01-whittier",
+      "titulo": "El pueblo que vive en un solo edificio",
+      "lugar": "Whittier, Alaska",
+      "lines": [
+        ["s01", "En este pueblo, casi todos viven en el mismo edificio."],
+        ["s02", "Se llama Whittier, está en Alaska, y tiene unos doscientos y pico habitantes."],
+        ["s03", "Catorce pisos. Tu maestra vive arriba. Tu ex... vive abajo."],
+        ["s04", "¿Y para ir a la escuela? Hay un túnel. Puedes llegar en pantuflas, aunque afuera haya tormenta."],
+        ["s05", "Y para entrar al pueblo en coche solo hay una forma: otro túnel, por dentro de la montaña."],
+        ["s06", "O sea que aquí no puedes decir: no fui porque vivo lejos."],
+        ["s07", "¿Tú aguantarías vivir con todos tus vecinos? Te leo."]
+      ],
+      "fuentes": ["https://www.snopes.com/fact-check/whittier-alaska-residents-building/", "https://www.npr.org/transcripts/378162264"]
+    },
+    {
+      "id": "02-nagoro",
+      "titulo": "El pueblo con más muñecos que personas",
+      "lugar": "Nagoro, Japón",
+      "lines": [
+        ["s01", "En este pueblo hay muchos más muñecos que personas."],
+        ["s02", "Se llama Nagoro, está en Japón, y casi todos sus vecinos se fueron o murieron."],
+        ["s03", "Hasta que Tsukimi Ayano volvió a casa e hizo un muñeco parecido a su papá."],
+        ["s04", "Luego hizo otro. Y otro. Muchos recuerdan a vecinos que ya no están."],
+        ["s05", "La escuela cerró en dos mil doce. Hoy, en los salones, los alumnos son muñecos."],
+        ["s06", "Suena a película de terror. Pero es su forma de que el pueblo no se quede solo."],
+        ["s07", "¿Te da miedo o ternura? Te leo."]
+      ],
+      "fuentes": ["https://en.wikipedia.org/wiki/Nagoro", "https://www.nationalgeographic.com/culture/article/japan-dolls-population-artist-nagoro-spd"]
+    },
+    {
+      "id": "03-rjukan",
+      "titulo": "El pueblo que se compró un sol",
+      "lugar": "Rjukan, Noruega",
+      "lines": [
+        ["s01", "En este pueblo no daba el sol durante casi medio año."],
+        ["s02", "Se llama Rjukan, está en Noruega, y las montañas le tapan la luz todo el invierno."],
+        ["s03", "¿La solución? Poner tres espejos gigantes en la montaña."],
+        ["s04", "Una computadora los mueve para seguir al sol y mandar la luz directo a la plaza."],
+        ["s05", "Lo mejor: la idea era de mil novecientos trece. La hicieron realidad en dos mil trece."],
+        ["s06", "Cien años tarde. Y tú preocupado por entregar la tarea el lunes."],
+        ["s07", "¿Podrías vivir medio año sin sol? Te leo."]
+      ],
+      "fuentes": ["https://www.nationalgeographic.com/science/article/131030-norway-town-rjukan-mirrors-heliostats-sunlight", "https://phys.org/news/2013-10-norwegian-village-giant-mirrors-capture.html"]
+    },
+    {
+      "id": "04-coober-pedy",
+      "titulo": "El pueblo que vive bajo tierra",
+      "lugar": "Coober Pedy, Australia",
+      "lines": [
+        ["s01", "En este pueblo, la mitad de la gente vive bajo tierra."],
+        ["s02", "Se llama Coober Pedy, está en el desierto de Australia, y el verano es brutal."],
+        ["s03", "Todo empezó en mil novecientos quince. Un adolescente acompañaba a su papá a buscar oro."],
+        ["s04", "Oro no encontró. Encontró ópalo, una piedra preciosa."],
+        ["s05", "Llegaron los mineros, vieron el calor que hacía, y convirtieron los hoyos en casas."],
+        ["s06", "Adentro se está fresco sin aire acondicionado. ¿Quieres otro cuarto? Pues... a cavar."],
+        ["s07", "¿Vivirías bajo tierra? Te leo."]
+      ],
+      "fuentes": ["https://en.wikipedia.org/wiki/Coober_Pedy", "https://www.nationalgeographic.com/photography/article/coober-pedy-opal-mining"]
+    },
+    {
+      "id": "05-longyearbyen",
+      "titulo": "¿El pueblo donde está prohibido morir?",
+      "lugar": "Longyearbyen, Svalbard (Noruega)",
+      "lines": [
+        ["s01", "En este pueblo está prohibido morirse. O eso dice internet."],
+        ["s02", "Se llama Longyearbyen, y está muy cerca del Polo Norte."],
+        ["s03", "La verdad: morirte no es ilegal. El problema es enterrarte."],
+        ["s04", "El suelo está congelado, y los cuerpos casi no se descomponen."],
+        ["s05", "En los noventa, unos científicos buscaron ahí restos del virus de la gripe de mil novecientos dieciocho."],
+        ["s06", "Por eso, si estás muy enfermo, te toca irte al continente. Ni morirte tranquilo puedes."],
+        ["s07", "¿Tú ya te habías creído el mito? Te leo."]
+      ],
+      "fuentes": ["https://www.mentalfloss.com/article/561935/is-it-illegal-to-die-longyearbyen-norway"]
+    }
+  ]
+}
