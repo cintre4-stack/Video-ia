@@ -273,3 +273,26 @@ export const clock = () =>
     ctx.lineTo(0, -84);
     ctx.stroke();
   });
+
+/** Degradado cálido para halos de luz. */
+export const halo = () =>
+  make("halo", 128, 128, (ctx) => {
+    const g = ctx.createRadialGradient(64, 64, 2, 64, 64, 64);
+    g.addColorStop(0, "rgba(255,214,130,.9)");
+    g.addColorStop(0.3, "rgba(255,190,90,.35)");
+    g.addColorStop(1, "rgba(255,170,60,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+  });
+
+/** Toldo a rayas de las tiendas. */
+export const stripes = (color: string) =>
+  make(`stripes${color}`, 512, 128, (ctx) => {
+    for (let i = 0; i < 12; i++) {
+      ctx.fillStyle = i % 2 ? "#ffffff" : color;
+      ctx.fillRect((i * 512) / 12, 0, 43, 104);
+      ctx.beginPath();
+      ctx.arc((i + 0.5) * (512 / 12), 104, 21, 0, Math.PI);
+      ctx.fill();
+    }
+  });

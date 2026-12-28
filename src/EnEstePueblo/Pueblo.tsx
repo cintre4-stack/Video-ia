@@ -14,6 +14,7 @@ import {
   Torre,
   V3,
 } from "./Bloques";
+import { DetallesCalle, Fachada, LuzFarol } from "./Detalles";
 import { cobble, grass } from "./textures";
 
 export type Cam = { pos: V3; look: V3; fov?: number; roll?: number };
@@ -91,47 +92,49 @@ const Nube: React.FC<{ at: V3; s: number }> = ({ at, s }) => (
   </group>
 );
 
-const Cielo: React.FC<{ night: boolean }> = ({ night }) => (
-  <>
-    {night ? (
-      <>
-        <mesh position={[70, 150, -260]}>
-          <sphereGeometry args={[22, 32, 24]} />
-          <meshBasicMaterial color="#fff8dc" fog={false} />
-        </mesh>
-        {Array.from({ length: 160 }, (_, i) => {
-          const a = random(`sa${i}`) * Math.PI * 2;
-          const h = 0.05 + random(`sh${i}`) * 1.35;
-          return (
-            <mesh
-              key={i}
-              position={[
-                Math.cos(a) * Math.cos(h) * 420,
-                Math.sin(h) * 420,
-                Math.sin(a) * Math.cos(h) * 420,
-              ]}
-            >
-              <sphereGeometry args={[0.6 + random(`sr${i}`) * 0.9, 6, 5]} />
-              <meshBasicMaterial color="#fff" fog={false} />
-            </mesh>
-          );
-        })}
-      </>
-    ) : (
-      Array.from({ length: 12 }, (_, i) => (
-        <Nube
-          key={i}
-          at={[
-            (random(`nx${i}`) - 0.5) * 260,
-            48 + random(`ny${i}`) * 40,
-            -170 + random(`nz${i}`) * 240,
-          ]}
-          s={2 + random(`ns${i}`) * 2.5}
-        />
-      ))
-    )}
-  </>
-);
+const Cielo = React.memo(function Cielo({ night }: { night: boolean }) {
+  return (
+    <>
+      {night ? (
+        <>
+          <mesh position={[70, 150, -260]}>
+            <sphereGeometry args={[22, 32, 24]} />
+            <meshBasicMaterial color="#fff8dc" fog={false} />
+          </mesh>
+          {Array.from({ length: 160 }, (_, i) => {
+            const a = random(`sa${i}`) * Math.PI * 2;
+            const h = 0.05 + random(`sh${i}`) * 1.35;
+            return (
+              <mesh
+                key={i}
+                position={[
+                  Math.cos(a) * Math.cos(h) * 420,
+                  Math.sin(h) * 420,
+                  Math.sin(a) * Math.cos(h) * 420,
+                ]}
+              >
+                <sphereGeometry args={[0.6 + random(`sr${i}`) * 0.9, 6, 5]} />
+                <meshBasicMaterial color="#fff" fog={false} />
+              </mesh>
+            );
+          })}
+        </>
+      ) : (
+        Array.from({ length: 12 }, (_, i) => (
+          <Nube
+            key={i}
+            at={[
+              (random(`nx${i}`) - 0.5) * 260,
+              48 + random(`ny${i}`) * 40,
+              -170 + random(`nz${i}`) * 240,
+            ]}
+            s={2 + random(`ns${i}`) * 2.5}
+          />
+        ))
+      )}
+    </>
+  );
+});
 
 /** Escenario 3D: cámara, luz, cielo y suelo, comunes a todos los planos. */
 export const Escenario: React.FC<{
@@ -222,105 +225,138 @@ const Cuerda: React.FC<{ a: V3; b: V3 }> = ({ a, b }) => {
   );
 };
 
-export const CasaAmarrada: React.FC<{
+export const CasaAmarrada = React.memo(function CasaAmarrada({
+  i,
+  night,
+  hole,
+  letrero,
+}: {
   i: number;
   night: boolean;
   hole?: boolean;
-}> = ({ i, night, hole }) => (
-  <group>
-    <Casa {...casaColor(i)} night={night} hole={hole} />
-    <Amarras />
-  </group>
-);
+  letrero?: string;
+}) {
+  return (
+    <group>
+      <Casa {...casaColor(i)} night={night} hole={hole} />
+      <Fachada i={i} night={night} letrero={letrero} />
+      <Amarras />
+    </group>
+  );
+});
+
+const LETREROS: Record<number, string> = {
+  1: "TACOS",
+  2: "PANADERÍA",
+  4: "ESCUELA",
+  5: "ANCLAS Y CUERDAS",
+  7: "BARBERÍA",
+  8: "FARMACIA",
+};
 
 /** La calle principal: va sobre el eje Z, con la torre del reloj al fondo. */
-export const Calle: React.FC<{ night: boolean; heroHole?: boolean }> = ({
-  night,
-  heroHole,
-}) => (
-  <group>
-    <mesh
-      rotation={[-Math.PI / 2, 0, 0]}
-      position={[0, 0.06, -30]}
-      receiveShadow
-    >
-      <planeGeometry args={[13, 160]} />
-      <meshStandardMaterial map={cobble(1, 12)} roughness={0.9} />
-    </mesh>
-    {[-1, 1].map((s) => (
-      <group key={s}>
-        <Box
-          size={[3, 0.4, 160]}
-          at={[s * 8, 0.12, -30]}
-          r={0}
-          color="#d4d6db"
-        />
-        {Array.from({ length: 5 }, (_, i) => (
-          <group key={i}>
-            <group
-              position={[s * 19, 0, 8 - i * 23]}
-              rotation={[0, -s * (Math.PI / 2), 0]}
-            >
-              <CasaAmarrada
-                i={i * 2 + (s > 0 ? 1 : 0)}
-                night={night}
-                hole={heroHole && s > 0 && i === 1}
-              />
+export const Calle = React.memo(function Calle({ night }: { night: boolean }) {
+  return (
+    <group>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, 0.06, -30]}
+        receiveShadow
+      >
+        <planeGeometry args={[13, 160]} />
+        <meshStandardMaterial map={cobble(1, 12)} roughness={0.9} />
+      </mesh>
+      {[-1, 1].map((s) => (
+        <group key={s}>
+          <Box
+            size={[3, 0.4, 160]}
+            at={[s * 8, 0.12, -30]}
+            r={0}
+            color="#d4d6db"
+          />
+          {Array.from({ length: 5 }, (_, i) => (
+            <group key={i}>
+              <group
+                position={[s * 19, 0, 8 - i * 23]}
+                rotation={[0, -s * (Math.PI / 2), 0]}
+              >
+                <CasaAmarrada
+                  i={i * 2 + (s > 0 ? 1 : 0)}
+                  night={night}
+                  letrero={LETREROS[i * 2 + (s > 0 ? 1 : 0)]}
+                />
+              </group>
+              <group position={[s * 8.6, 0.3, 19 - i * 23]}>
+                <Farol night={night} />
+                {night ? <LuzFarol /> : null}
+              </group>
+              <group position={[s * 34, 0, 16 - i * 23]}>
+                <Arbol s={1.2 + random(`t${s}${i}`) * 0.5} />
+              </group>
             </group>
-            <group position={[s * 8.6, 0.3, 19 - i * 23]}>
-              <Farol night={night} />
-            </group>
-            <group position={[s * 34, 0, 16 - i * 23]}>
-              <Arbol s={1.2 + random(`t${s}${i}`) * 0.5} />
-            </group>
-          </group>
-        ))}
+          ))}
+        </group>
+      ))}
+      <group position={[0, 0, -118]}>
+        <Torre />
       </group>
-    ))}
-    <group position={[0, 0, -118]}>
-      <Torre />
+      <DetallesCalle night={night} />
+      {/* segunda fila de casas */}
+      {[-1, 1].map((s) =>
+        [0, 1, 2, 3].map((i) => (
+          <group
+            key={`${s}${i}`}
+            position={[s * 50, 0, -4 - i * 25]}
+            rotation={[0, -s * (Math.PI / 2), 0]}
+          >
+            <Casa {...casaColor(i * 3 + (s > 0 ? 2 : 0))} night={night} />
+          </group>
+        )),
+      )}
+      <Montes />
     </group>
-    <Montes />
-  </group>
-);
+  );
+});
 
-export const Montes: React.FC = () => (
-  <>
-    {Array.from({ length: 11 }, (_, i) => {
-      const h = 50 + random(`mh${i}`) * 45;
-      const x = -200 + i * 40;
-      return (
+export const Montes = React.memo(function Montes() {
+  return (
+    <>
+      {Array.from({ length: 11 }, (_, i) => {
+        const h = 50 + random(`mh${i}`) * 45;
+        const x = -200 + i * 40;
+        return (
+          <group
+            key={i}
+            position={[x, 0, -235 - random(`mz${i}`) * 25]}
+            rotation={[0, i, 0]}
+          >
+            <mesh position={[0, h / 2, 0]}>
+              <coneGeometry args={[h * 0.75, h, 6]} />
+              <meshStandardMaterial color="#6e84a3" flatShading />
+            </mesh>
+            <mesh position={[0, h * 0.86, 0]}>
+              <coneGeometry args={[h * 0.225, h * 0.3, 6]} />
+              <meshStandardMaterial color="#fff" flatShading />
+            </mesh>
+          </group>
+        );
+      })}
+      {Array.from({ length: 46 }, (_, i) => (
         <group
           key={i}
-          position={[x, 0, -235 - random(`mz${i}`) * 25]}
-          rotation={[0, i, 0]}
+          position={[
+            (random(`px${i}`) - 0.5) * 300,
+            0,
+            -150 - random(`pz${i}`) * 45,
+          ]}
         >
-          <mesh position={[0, h / 2, 0]}>
-            <coneGeometry args={[h * 0.75, h, 6]} />
-            <meshStandardMaterial color="#6e84a3" flatShading />
-          </mesh>
-          <mesh position={[0, h * 0.86, 0]}>
-            <coneGeometry args={[h * 0.225, h * 0.3, 6]} />
-            <meshStandardMaterial color="#fff" flatShading />
+          <Ball r={0.1} />
+          <mesh position={[0, 7, 0]}>
+            <coneGeometry args={[4, 14, 7]} />
+            <meshStandardMaterial color="#2c6e4a" flatShading />
           </mesh>
         </group>
-      );
-    })}
-    {Array.from({ length: 46 }, (_, i) => (
-      <group
-        key={i}
-        position={[
-          (random(`px${i}`) - 0.5) * 300,
-          0,
-          -150 - random(`pz${i}`) * 45,
-        ]}
-      >
-        <Ball r={0.1} />
-        <mesh position={[0, 7, 0]}>
-          <coneGeometry args={[4, 14, 7]} />
-          <meshStandardMaterial color="#2c6e4a" flatShading />
-        </mesh>
-      </group>
-    ))}
-  </>
-);
+      ))}
+    </>
+  );
+});

@@ -718,39 +718,53 @@ export const Torre: React.FC = () => (
 );
 
 /** Mansión del alcalde: techo plano a y=14 y piscina al frente. */
-export const Mansion: React.FC<{ night: boolean }> = ({ night }) => (
-  <group>
-    <Box size={[26, 14, 16]} at={[0, 7, 0]} color="#f3ead9" r={0.1} />
-    <Box size={[27.4, 0.9, 17.4]} at={[0, 13.9, 0]} color="#c9a24b" />
-    {[-1, 1].map((s) => (
-      <group key={s}>
-        <Box size={[27.4, 0.9, 0.6]} at={[0, 14.7, s * 8.4]} color="#e8dcc0" />
-        <Box size={[0.6, 0.9, 17.4]} at={[s * 13.4, 14.7, 0]} color="#e8dcc0" />
-      </group>
-    ))}
-    {[-9.5, -4.8, 4.8, 9.5].map((x) =>
-      [4, 10].map((y) => (
-        <Box
-          key={`${x}${y}`}
-          size={[2.4, 3, 0.3]}
-          at={[x, y, 8.05]}
-          color={night ? "#ffc65c" : "#9fd4f5"}
-          glow={night ? 0.8 : 0.05}
-        />
-      )),
-    )}
-    {[-2.4, 2.4].map((x) => (
-      <Cyl key={x} rt={0.6} rb={0.6} h={9} at={[x, 4.5, 9.6]} color="#fff" />
-    ))}
-    <Box size={[7, 0.8, 4]} at={[0, 9, 9.6]} color="#c9a24b" />
-    <Box size={[3.4, 6, 0.3]} at={[0, 3, 8.1]} color="#6d3f24" />
-    <Box size={[15, 0.5, 10]} at={[0, 0.2, 19]} color="#f4f4f6" />
-    <Box
-      size={[13, 0.3, 8]}
-      at={[0, 0.42, 19]}
-      color="#35b6e8"
-      rough={0.1}
-      glow={night ? 0.25 : 0.05}
-    />
-  </group>
-);
+export const Mansion = React.memo(function Mansion({
+  night,
+}: {
+  night: boolean;
+}) {
+  return (
+    <group>
+      <Box size={[26, 14, 16]} at={[0, 7, 0]} color="#f3ead9" r={0.1} />
+      <Box size={[27.4, 0.9, 17.4]} at={[0, 13.9, 0]} color="#c9a24b" />
+      {[-1, 1].map((s) => (
+        <group key={s}>
+          <Box
+            size={[27.4, 0.9, 0.6]}
+            at={[0, 14.7, s * 8.4]}
+            color="#e8dcc0"
+          />
+          <Box
+            size={[0.6, 0.9, 17.4]}
+            at={[s * 13.4, 14.7, 0]}
+            color="#e8dcc0"
+          />
+        </group>
+      ))}
+      {[-9.5, -4.8, 4.8, 9.5].map((x) =>
+        [4, 10].map((y) => (
+          <Box
+            key={`${x}${y}`}
+            size={[2.4, 3, 0.3]}
+            at={[x, y, 8.05]}
+            color={night ? "#ffc65c" : "#9fd4f5"}
+            glow={night ? 0.8 : 0.05}
+          />
+        )),
+      )}
+      {[-2.4, 2.4].map((x) => (
+        <Cyl key={x} rt={0.6} rb={0.6} h={9} at={[x, 4.5, 9.6]} color="#fff" />
+      ))}
+      <Box size={[7, 0.8, 4]} at={[0, 9, 9.6]} color="#c9a24b" />
+      <Box size={[3.4, 6, 0.3]} at={[0, 3, 8.1]} color="#6d3f24" />
+      <Box size={[15, 0.5, 10]} at={[0, 0.2, 19]} color="#f4f4f6" />
+      <Box
+        size={[13, 0.3, 8]}
+        at={[0, 0.42, 19]}
+        color="#35b6e8"
+        rough={0.1}
+        glow={night ? 0.25 : 0.05}
+      />
+    </group>
+  );
+});

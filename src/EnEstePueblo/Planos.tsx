@@ -24,7 +24,8 @@ import {
   VECINOS,
 } from "./Bloques";
 import { Calle, Cam, CasaAmarrada, Montes } from "./Pueblo";
-import { sign } from "./textures";
+import { DetallesCuarto, DetallesMansion } from "./Detalles";
+import { cobble, sign } from "./textures";
 import type { VOICE_FRAMES } from "./voiceover.generated";
 
 type Vista = {
@@ -117,6 +118,7 @@ const Techo: React.FC<{
 }> = ({ night, on, children }) => (
   <group>
     <Mansion night={night} />
+    <DetallesMansion night={night} />
     <G at={[0, 14.35, -1]}>
       <Palanca on={on} />
     </G>
@@ -157,6 +159,7 @@ const Cuarto: React.FC<{ children: React.ReactNode }> = ({ children }) => (
       color="#ffdf94"
       glow={1}
     />
+    <DetallesCuarto />
     <pointLight
       position={[-4, 5, 0]}
       intensity={90}
@@ -297,7 +300,21 @@ export const PLANOS: Plano[] = [
           <G at={[-25, 0, -8]}>
             <CasaAmarrada i={2} night={false} />
           </G>
-          <G at={[4.8, 0, 8.5]} rot={[0, 0.9, 0]}>
+          <Box
+            size={[120, 0.4, 3.4]}
+            at={[0, 0.12, 12]}
+            r={0}
+            color="#d4d6db"
+          />
+          <mesh
+            rotation={[-Math.PI / 2, 0, Math.PI / 2]}
+            position={[0, 0.06, 20.2]}
+            receiveShadow
+          >
+            <planeGeometry args={[13, 160]} />
+            <meshStandardMaterial map={cobble(1, 12)} roughness={0.9} />
+          </mesh>
+          <G at={[4.6, 0.3, 12]} rot={[0, 0.9, 0]}>
             <Avatar
               look={VECINOS[2]}
               face="flat"
