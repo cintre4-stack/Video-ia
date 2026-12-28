@@ -1,0 +1,23 @@
+{
+  "title": "En este pueblo la gravedad se apaga a las nueve",
+  "lines": [
+    ["s01", "En este pueblo, la gravedad se apaga todas las noches a las nueve."],
+    ["s02", "Por eso las casas están amarradas con cuerdas."],
+    ["s03", "Todos duermen con un ancla en el pie."],
+    ["s04", "Y al perro lo pasean como globo."],
+    ["s05", "Yo llegué ayer. Y nadie me avisó."],
+    ["s06", "Dieron las nueve, y mi cama salió volando."],
+    ["s07", "¡Conmigo encima!"],
+    ["s08", "Arriba había de todo. Tres vacas. Un taxi."],
+    ["s09", "Y don Ramón, que lleva ahí desde el martes."],
+    ["s10", "Entonces la vi. Una palanca gigante, en el techo del alcalde."],
+    ["s11", "Él apagaba la gravedad. ¿Y para qué?"],
+    ["s12", "¡Para ahorrar luz!"],
+    ["s13", "Así que la subí de golpe."],
+    ["s14", "Y todo cayó. Las vacas, en su piscina. El taxi, en su sala."],
+    ["s15", "Ahora el alcalde paga el recibo."],
+    ["s16", "¿Y don Ramón? Sigue arriba. Dice que hay mejor vista."],
+    ["s17", "Dale like, antes de que den las nueve."]
+  ],
+  "speed": { "s07": 0.8, "s12": 0.8, "s13": 0.82 }
+}
