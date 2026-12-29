@@ -1,9 +1,12 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { clock, face, Face, planks, sign, tiles } from "./textures";
 
 export type V3 = [number, number, number];
+
+/** Hora que marca el reloj de la torre. */
+export const Hora = createContext(9);
 
 const boxes = new Map<string, THREE.BufferGeometry>();
 const boxGeo = (size: V3, r: number) => {
@@ -695,33 +698,36 @@ export const Farol: React.FC<{ night: boolean }> = ({ night }) => (
   </group>
 );
 
-export const Torre: React.FC = () => (
-  <group>
-    <Box size={[7, 22, 7]} at={[0, 11, 0]} color="#efe9dc" />
-    <Box size={[8, 0.8, 8]} at={[0, 22, 0]} color="#d9cfb8" />
-    <Cyl
-      rt={0}
-      rb={5.8}
-      h={7}
-      at={[0, 25.8, 0]}
-      rot={[0, Math.PI / 4, 0]}
-      seg={4}
-      color="#c8453b"
-    />
-    <Cyl
-      rt={2.9}
-      rb={2.9}
-      h={0.3}
-      at={[0, 17.5, 3.5]}
-      rot={[Math.PI / 2, 0, 0]}
-      color="#3a3a48"
-    />
-    <mesh position={[0, 17.5, 3.72]}>
-      <circleGeometry args={[2.6, 40]} />
-      <meshBasicMaterial map={clock()} />
-    </mesh>
-  </group>
-);
+export const Torre: React.FC = () => {
+  const hora = useContext(Hora);
+  return (
+    <group>
+      <Box size={[7, 22, 7]} at={[0, 11, 0]} color="#efe9dc" />
+      <Box size={[8, 0.8, 8]} at={[0, 22, 0]} color="#d9cfb8" />
+      <Cyl
+        rt={0}
+        rb={5.8}
+        h={7}
+        at={[0, 25.8, 0]}
+        rot={[0, Math.PI / 4, 0]}
+        seg={4}
+        color="#c8453b"
+      />
+      <Cyl
+        rt={2.9}
+        rb={2.9}
+        h={0.3}
+        at={[0, 17.5, 3.5]}
+        rot={[Math.PI / 2, 0, 0]}
+        color="#3a3a48"
+      />
+      <mesh position={[0, 17.5, 3.72]}>
+        <circleGeometry args={[2.6, 40]} />
+        <meshBasicMaterial map={clock(hora)} />
+      </mesh>
+    </group>
+  );
+};
 
 /** Mansión del alcalde: techo plano a y=14 y piscina al frente. */
 export const Mansion = React.memo(function Mansion({

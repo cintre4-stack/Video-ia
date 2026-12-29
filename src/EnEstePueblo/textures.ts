@@ -247,8 +247,8 @@ export const sign = (
     });
   });
 
-export const clock = () =>
-  make("clock", 256, 256, (ctx) => {
+export const clock = (hora: number) =>
+  make(`clock${hora}`, 256, 256, (ctx) => {
     ctx.fillStyle = "#fff6d8";
     ctx.fillRect(0, 0, 256, 256);
     ctx.translate(128, 128);
@@ -264,7 +264,8 @@ export const clock = () =>
     }
     ctx.lineWidth = 14;
     ctx.beginPath();
-    ctx.moveTo(-58, 0);
+    const a = (hora * Math.PI) / 6;
+    ctx.moveTo(Math.sin(a) * 58, -Math.cos(a) * 58);
     ctx.lineTo(0, 0);
     ctx.stroke();
     ctx.lineWidth = 9;

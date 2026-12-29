@@ -83,6 +83,7 @@ export const EPISODIOS = {
     voice: v5,
     audio: "lava",
     planos: PLANOS_LAVA,
+    hora: 12,
     pausa: { s07: 12, s11: 14, s17: 26 },
     clave:
       /lava|campana|techos|zancos|sillón|banca|bote|vaca|chile|totopos?|salsa|taquería|alcalde|botas|doce|like/i,

@@ -11,6 +11,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { Sfx } from "../Reel9320/Sfx";
+import { Hora } from "./Bloques";
 import type { Plano } from "./Planos";
 import { Escenario } from "./Pueblo";
 
@@ -43,6 +44,8 @@ export type Episodio = {
   clave: RegExp;
   sonidos?: Sonido[];
   destello?: { line: string; at: number };
+  /** Hora que marca el reloj de la torre (por defecto las 9). */
+  hora?: number;
 };
 
 const trocear = (text: string) => {
@@ -203,7 +206,9 @@ export const crearEpisodio = (ep: Episodio) => {
           reach={v.reach}
           cielo={v.cielo}
         >
-          <group key={idx}>{v.node}</group>
+          <Hora.Provider value={ep.hora ?? 9}>
+            <group key={idx}>{v.node}</group>
+          </Hora.Provider>
         </Escenario>
         <AbsoluteFill
           style={{
